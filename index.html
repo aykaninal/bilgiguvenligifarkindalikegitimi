@@ -642,10 +642,13 @@
       byId('issuer-preview').textContent = issuer.name ? 'Sertifikayı veren: ' + issuer.name : 'Eğitmen: ' + instructor;
     }
     const courseTitle = 'Bilgi Güvenliği Farkındalık Eğitimi';
-    const certificateStatement = [
-      instructor + ' tarafından verilen ' + courseTitle + '’ni ve bitirme sınavını',
-      'başarıyla tamamlayarak bu sertifikayı almaya hak kazanmıştır.'
-    ];
+    function certificateStatement(date) {
+      return [
+        instructor + ' tarafından ' + date + ' tarihinde verilen',
+        courseTitle + '’ne katılarak bu sertifikayı almaya hak kazandınız.',
+        'Sizi tebrik eder, gelişim yolculuğunuzda başarılar dileriz.'
+      ];
+    }
     let attempt = null;
     let timer = null;
     let pdfObjectURL = null;
@@ -774,24 +777,21 @@
       write('BAŞARI SERTİFİKASI',center,326,'bold 76px Georgia, serif',wine,1540);
       box(center-47,357,94,4,wine);
       fittedName();
-      certificateStatement.forEach((line,i) => write(line,center,729+i*53,'35px Arial, sans-serif',muted,1530));
+      certificateStatement(date).forEach((line,i) => write(line,center,727+i*45,'35px Arial, sans-serif',muted,1530));
       ctx.textAlign = 'left';
       box(118,903,1560,2,'#d5cdc4');
       const labelBaseline = 953, valueBaseline = 1013;
       const valueFont = 'bold 39px Georgia, serif';
-      const signatureCenter = issuer.name ? 1045 : 510;
-      const columns = [
-        { x:signatureCenter, align:'center', width:310, label:'EĞİTMEN', value:instructor },
-        { x:issuer.name ? 1320 : 1290, align:issuer.name ? 'left' : 'center', width:358, label:'SERTİFİKANIN VERİLİŞ TARİHİ', value:date }
-      ];
-      if (issuer.name) columns.unshift({ x:118, align:'left', width:740, label:'SERTİFİKAYI VEREN', value:issuer.name });
+      const signatureCenter = issuer.name ? 1290 : center;
       ctx.save();
       ctx.textBaseline = 'alphabetic';
-      columns.forEach(({x,align,width,label,value}) => {
-        ctx.textAlign = align;
-        write(label,x,labelBaseline,'600 22px Arial, sans-serif',muted,width);
-        write(value,x,valueBaseline,valueFont,ink,width);
-      });
+      ctx.textAlign = 'center';
+      if (issuer.name) {
+        write('SERTİFİKAYI VEREN',510,labelBaseline,'600 22px Arial, sans-serif',muted,740);
+        write(issuer.name,510,valueBaseline,valueFont,ink,740);
+      }
+      write('EĞİTMEN',signatureCenter,labelBaseline,'600 22px Arial, sans-serif',muted,310);
+      write(instructor,signatureCenter,valueBaseline,valueFont,ink,310);
       ctx.restore();
       const penScale = 0.76;
       ctx.save();
@@ -862,8 +862,8 @@
     function presentCertificate() {
       const award = attempt.award;
       const score = questions.length - missedQuestions().length;
-      const date = new Intl.DateTimeFormat('tr-TR', {
-        timeZone:'Europe/Istanbul',day:'numeric',month:'long',year:'numeric'
+      const date = new Intl.DateTimeFormat('en-GB', {
+        timeZone:'Europe/Istanbul',day:'2-digit',month:'2-digit',year:'numeric'
       }).format(new Date(award.date));
       const issuer = issuerFor(attempt.isEmployee);
       const brand = issuer.logo;
@@ -876,8 +876,8 @@
           const url = canvas.toDataURL('image/png');
           img.src = url;
           const issuerText = issuer.name ? 'Sertifikayı veren: ' + issuer.name + ' · ' : '';
-          img.alt = 'Başarı Sertifikası. Sayın ' + attempt.name + ', ' + certificateStatement.join(' ') + ' ' +
-            issuerText + issuer.website + '. Eğitmen: ' + instructor + ' (A. İ. parafı). ' + score + '/20 doğru. Sertifikanın veriliş tarihi: ' + date + '. Sertifika numarası: ' + award.id;
+          img.alt = 'Başarı Sertifikası. Sayın ' + attempt.name + ', ' + certificateStatement(date).join(' ') + ' ' +
+            issuerText + issuer.website + '. Eğitmen: ' + instructor + ' (A. İ. parafı). ' + score + '/20 doğru. Sertifika numarası: ' + award.id;
           const pngData = Uint8Array.from(atob(url.slice(url.indexOf(',')+1)), char => char.charCodeAt(0));
           const fileName = award.id + '.png';
           const pngBlob = new Blob([pngData],{type:'image/png'});
