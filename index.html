@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Uzaktan çalışanlar için Windows Hello, Microsoft 365, Teams, SharePoint, OneDrive ve Passbolt güvenlik eğitimi. Sekiz senaryo, açıklamalı sınav ve katılım belgesi.">
+  <title>Uzaktan çalışırken bilgi güvenliği · Aykan İnal</title>
+  <style>
+    :root { color-scheme:light; --ink:#172e32; --muted:#455c5e; --accent:#006953; --line:#c7d4ce; }
+    * { box-sizing:border-box }
+    html { scroll-padding-top:1rem }
+    body { margin:0; color:var(--ink); background:#f6f7f2; font:1rem/1.55 "Atkinson Hyperlegible Next","Segoe UI",sans-serif }
+    header, main, footer, #certificate { width:min(850px,calc(100% - 2rem)); margin:auto }
+    header, footer { padding:1rem 0; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap }
+    header { border-bottom:1px solid var(--line) }
+    a { color:var(--accent); text-underline-offset:.2em }
+    section { margin:2rem 0 }
+    h1,h2,h3,p { margin:0 0 .65rem }
+    h1,h2 { font-family:"Georgia",serif; line-height:1.1; font-weight:500 }
+    h1 { font-size:clamp(2.35rem,6.8vw,4.4rem); letter-spacing:-.045em; max-width:17ch }
+    h2 { font-size:clamp(1.7rem,4vw,2.4rem); margin-bottom:1rem }
+    .hero { padding:clamp(1.3rem,5vw,3rem); background:#143c3b; color:white; border-radius:1rem; margin-top:1.35rem }
+    .hero p { max-width:52ch; color:#deefea }
+    .hero .action { margin-top:.6rem; background:#c8f794; color:#16362f }
+    button,.action { display:inline-block; padding:.7rem 1rem; border:0; border-radius:.4rem; background:var(--accent); color:white; cursor:pointer; font:inherit; font-weight:650; text-decoration:none }
+    :focus-visible { outline:3px solid #bf5300; outline-offset:3px }
+    details, fieldset { border:1px solid var(--line); border-radius:.6rem; background:white; margin: .7rem 0 }
+    details { padding:0 1rem }
+    summary { padding:.9rem 0; font-weight:650; cursor:pointer }
+    details p { color:var(--muted) }
+    details p:last-child { font-size:.9rem; margin-bottom:1rem }
+    fieldset { padding:.8rem 1rem 1rem; min-width:0 }
+    legend { font-weight:650; max-width:100%; padding:0 .3rem }
+    fieldset label { display:flex; gap:.6rem; align-items:baseline; padding:.4rem .2rem; cursor:pointer }
+    input { font:inherit; accent-color:var(--accent) }
+    input[type=text] { color:var(--ink); padding:.65rem; border:1px solid #677e76; border-radius:.35rem; width:min(100%,25rem); display:block; margin:.5rem 0 1rem }
+    #result:not(:empty) { padding:1rem; background:#e0efdf; border-radius:.4rem; margin-top:1rem }
+    #certificate { padding:2rem; background:white; border:3px double var(--accent); overflow-wrap:anywhere }
+    footer { border-top:1px solid var(--line); margin-top:2rem }
+    [hidden] { display:none !important }
+    @media print {
+      body { background:white }
+      body:has(#certificate:not([hidden])) :is(header, main, footer) { display:none }
+      #certificate { margin:2cm auto; width:90%; padding:2cm 1cm; text-align:center }
+      #certificate h2 { font-size:30pt }
+      #certificate button { display:none }
+    }
+
+    html { scroll-padding-top:1.25rem }
+    body { font-family:"Atkinson Hyperlegible Next","Segoe UI",Arial,sans-serif }
+    .skip { position:absolute; left:.5rem; top:-7rem; z-index:2; background:white; padding:.65rem }
+    .skip:focus { top:.5rem }
+    .hero h1 { max-width:18ch }
+    .hero p { margin-top:.9rem }
+    .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:1.25rem }
+    .hero .action { margin:0 }
+    .secondary { color:#f0f6f1 }
+    .product { font-size:.83rem; font-weight:650; color:var(--accent); min-width:10rem; display:inline-block; margin-right:.75rem }
+    .lesson summary { font-size:1.05rem; }
+    .lesson[open] { border-color:#8daea1 }
+    .lesson-body { padding:.25rem 0 .4rem; max-width:73ch }
+    .lesson .scene { padding:.75rem 1rem; background:#eef4ed; border-left:3px solid var(--accent); color:var(--ink) }
+    .lesson .source { font-size:.9rem }
+    .quiz-intro { max-width:64ch }
+    .quiz-progress { color:var(--muted); font-size:.9rem }
+    fieldset { margin:1.25rem 0; padding-top:.6rem }
+    legend { line-height:1.45 }
+    fieldset label { padding:.55rem .4rem; border-radius:.3rem; align-items:baseline; }
+    fieldset label:hover, fieldset label:focus-within { background:#eef4ed }
+    #result ul { margin:.5rem 0 0; padding-left:1.25rem }
+    #result li + li { margin-top:.55rem }
+    .certificate-date { margin-top:1.3rem }
+    #certificate[hidden] { display:none }
+    @media(max-width:640px) {
+      .product { display:block; margin:0 0 .1rem 1.1rem; min-width:0 }
+      .lesson summary { list-style-position:outside; margin-left:1rem }
+      .lesson summary .product { margin-left:0 }
+    }
+    @media print {
+      body.has-certificate > :not(#certificate) { display:none !important }
+      #certificate { break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#egitim">Eğitim içeriğine geç</a>
+  <header><strong>Aykan İnal</strong><a href="https://www.aykaninal.com.tr/">aykaninal.com.tr</a></header>
+  <main>
+    <section class="hero" aria-labelledby="sayfa-basligi">
+      <h1 id="sayfa-basligi">Uzaktan çalışırken bilgi güvenliği</h1>
+      <p>Güne şirket bilgisayarında oturum açarak başlıyorsun. Gün içinde bir dosya paylaşacak, bir toplantıya katılacak ve bir iş parolası kullanacaksın. Bu kararlarda nelere dikkat edersin?</p>
+      <div class="hero-actions"><a class="action" href="#egitim">Eğitime başla</a><a class="secondary" href="#sinav">Sınava geç</a></div>
+    </section>
+    <section aria-labelledby="egitim">
+      <h2 id="egitim" tabindex="-1">Bir iş gününden sekiz senaryo</h2>
+      <details id="konu-windows" class="lesson" open>
+  <summary><span class="product">Windows Hello</span><span>İş bilgisayarını açarken</span></summary>
+  <div class="lesson-body">
+    <p class="scene">Sabah şirket bilgisayarını açtın. Windows ekranında iş hesabın görünüyor. PIN’ini girdikten sonra Teams de açıldı.</p>
+    <p>Windows oturumunu kendi iş hesabınla aç. Windows Hello PIN’i o cihazdaki oturum açma anahtarını kullanmanı sağlar. Kurumun ayarlarına bağlı olarak Teams ve diğer Microsoft 365 uygulamaları seni yeniden parola veya telefon onayı istemeden tanıyabilir.</p>
+    <p>Evde de masadan kalkarken Windows tuşu + L ile ekranını kilitle. PIN’ini destek görüşmesinde, sohbette veya e-postada kimseye verme.</p>
+    <p class="source"><a href="https://support.microsoft.com/tr-tr/windows/security/configure-windows-hello">Microsoft · Windows Hello</a></p>
+  </div>
+</details>
+<details id="konu-mfa" class="lesson">
+  <summary><span class="product">Microsoft Authenticator</span><span>Telefona onay isteği geldiğinde</span></summary>
+  <div class="lesson-body">
+    <p class="scene">Microsoft 365’i kendin açtın. Oturum açma ekranında bir sayı, telefonunda da Authenticator bildirimi göründü.</p>
+    <p>Çok faktörlü kimlik doğrulama (MFA) istendiğinde, işlemi o anda senin başlattığını ve hesap bilgisini kontrol et. Sayı eşleştirme isteniyorsa kendi giriş ekranında gördüğün sayıyı Authenticator’a gir.</p>
+    <p>Giriş başlatmadığın halde bildirim gelirse isteği reddet ve BT’ye bildir. Sana mesajla gönderilen bir sayıyı girme ve doğrulama kodunu paylaşma.</p>
+    <p class="source"><a href="https://learn.microsoft.com/tr-tr/entra/identity/authentication/how-to-mfa-number-match">Microsoft · Authenticator’da sayı eşleştirme</a></p>
+  </div>
+</details>
+<details id="konu-outlook" class="lesson">
+  <summary><span class="product">Outlook</span><span>Gelen kutusundaki acil talep</span></summary>
+  <div class="lesson-body">
+    <p class="scene">Bir tedarikçi, bugün yapılacak ödeme için yeni bir IBAN gönderdi. E-postanın altında tanıdığın kişinin imzası var.</p>
+    <p>Ödemeyi beklet. Tedarikçiye, daha önce doğrulanmış telefon numarasından ulaş. E-postadaki yeni numarayı aramak veya aynı yazışmaya yanıt vermek talebin gerçekliğini doğrulamaz.</p>
+    <p>Şüpheli iletiyi şirketinin bildirim süreciyle BT’ye ilet. Outlook’ta kimlik avı bildirme seçeneği açıksa onu kullanabilirsin.</p>
+    <p class="source"><a href="https://support.microsoft.com/tr-tr/security/protect-yourself-from-phishing">Microsoft · Kimlik avından korunma</a></p>
+  </div>
+</details>
+<details id="konu-teams" class="lesson">
+  <summary><span class="product">Teams</span><span>Uzaktan destek isteyen kişi</span></summary>
+  <div class="lesson-body">
+    <p class="scene">“BT Destek” adlı bir kişi Teams’ten yazdı. Kameranı düzeltmek için hemen aramaya katılmanı ve ekran kontrolünü vermeni istiyor. Sen destek kaydı açmadın.</p>
+    <p>İsteği beklet. Şirketin bilinen destek portalını kendin aç veya rehberindeki BT numarasını ara. Talep ve kişi doğrulanana kadar bağlantıyı açma, ekranını paylaşma ve uzaktan kontrol verme.</p>
+    <p>Doğrulanmış bir toplantıda yalnızca sunumu göstereceksen paylaşım menüsünden sunum penceresini seç. Şifre kasanı açman gerekirse önce paylaşımı durdur.</p>
+    <p class="source"><a href="https://support.microsoft.com/tr-tr/teams/chat/prevent-spam-or-phishing-attempts-from-external-chats-in-microsoft-teams">Microsoft · Teams’te şüpheli sohbetler</a></p>
+  </div>
+</details>
+<details id="konu-onedrive" class="lesson">
+  <summary><span class="product">OneDrive</span><span>Taslağı bir kişiyle paylaşırken</span></summary>
+  <div class="lesson-body">
+    <p class="scene">Şirket OneDrive’ında hazırladığın teklif taslağını yalnızca Ece okuyacak. Adres defterinde aynı isimli iki kişi var.</p>
+    <p>İş hesabındaki dosyanın paylaşım ayarlarını aç. Bağlantıyı belirli kişilerle sınırla, Ece’nin kurumsal adresini kontrol et ve görüntüleme izni ver. Göndermeden önce mevcut erişimleri de gözden geçir.</p>
+    <p>Yanlış kişiye erişim verdiysen dosyadaki erişim ayarlarını hemen kontrol et. Yetkin varsa ilgili erişimi kaldır ve özellikle hassas bilgi söz konusuysa BT’ye bildir. Sohbet mesajını silmek dosya iznini kaldırmaz.</p>
+    <p class="source"><a href="https://support.microsoft.com/tr-tr/onedrive/sharepoint/manage-sharing-and-permissions-in-onedrive-and-sharepoint">Microsoft · Paylaşımı ve erişimi yönetme</a></p>
+  </div>
+</details>
+<details id="konu-sharepoint" class="lesson">
+  <summary><span class="product">SharePoint</span><span>Ekibin ortak dosyasını güncellerken</span></summary>
+  <div class="lesson-body">
+    <p class="scene">Haftalık vardiya çizelgesini ekip birlikte güncelliyor. Yarın izinlisin ve çalışma arkadaşların aynı dosyayla devam edecek.</p>
+    <p>Çizelgeyi ilgili ekibin SharePoint belge kitaplığında tut. Teams’te ilgili kanalın dosyalar bölümünden de aynı belgeye ulaşabilirsiniz. Ekibe bağlantısını göndererek herkesin aynı dosyada çalışmasını sağla.</p>
+    <p>Yayımlamadan önce site veya kanalın kimlere açık olduğunu kontrol et. Özel bir personel belgesi için yalnızca ilgili kişilerin erişebildiği alanı kullan.</p>
+    <p class="source"><a href="https://support.microsoft.com/tr-tr/sharepoint/legacy/collaborating-with-teams-sharepoint-and-onedrive">Microsoft · Teams, SharePoint ve OneDrive ile çalışma</a></p>
+  </div>
+</details>
+<details id="konu-passbolt" class="lesson">
+  <summary><span class="product">Passbolt</span><span>İş parolasını kullanırken ve paylaşırken</span></summary>
+  <div class="lesson-body">
+    <p class="scene">Yeni bir iş uygulamasına hesap açıyorsun. Daha sonra bir ekip arkadaşın, ortak kullanılan tedarikçi portalına erişmesi gerektiğini söylüyor.</p>
+    <p>Yeni hesap için Passbolt’ta o hizmete özel güçlü bir parola üret. Parolayı hizmette ayarladıktan sonra doğru adres ve kullanıcı adıyla şirket kasasına kaydet. Kaydı kullanırken uygulamanın adresini kontrol et.</p>
+    <p>Kendi iş hesabının parolasını kendine sakla. Paylaşımı onaylı bir ekip hesabında kayıt sahibiysen Passbolt’tan yalnızca yetkili kişi veya gruba gereken izni ver. Yalnızca kullanacak biri için okuma izni yeterlidir. Paylaşma yetkin yoksa kayıt sahibinden erişim iste. Parolayı Teams’e, e-postaya veya destek kaydına yapıştırma.</p>
+    <p class="source"><a href="https://www.passbolt.com/docs/user/basic-features/browser/share-resource/">Passbolt · Kayıt paylaşımı ve izinler</a></p>
+  </div>
+</details>
+<details id="konu-bildirim" class="lesson">
+  <summary><span class="product">BT destek</span><span>Bir hata yaptıysan bildirirken</span></summary>
+  <div class="lesson-body">
+    <p class="scene">Toplantı arasında açtığın sayfaya iş parolanı girdin. Ardından adresin her zaman kullandığın adresten farklı olduğunu fark ettin.</p>
+    <p>Sayfayla etkileşimi kes. Şirketin bildiğin destek kanalından hemen BT’ye ulaş. Hangi iş hesabının etkilendiğini, yaklaşık saati, parolayı girdiğini ve varsa hangi onayı verdiğini söyle. Parolanı şirketin bilinen hesap yönetimi yolundan değiştir. BT ekibi etkin oturumları ve erişimleri de inceleyebilir.</p>
+    <p>Örnek bildirim: “Saat 15.10 civarında Teams’ten gelen bir bağlantıya iş parolamı girdim. Authenticator isteğini reddettim.” Bildirime parolanı, PIN’ini veya tek kullanımlık kodunu yazma.</p>
+    <p class="source"><a href="https://support.microsoft.com/tr-tr/security/protect-yourself-from-phishing">Microsoft · Kimlik avı sonrasında yapılacaklar</a></p>
+  </div>
+</details>
+    </section>
+    <section aria-labelledby="sinav">
+      <h2 id="sinav" tabindex="-1">Kendini sına</h2>
+      <p class="quiz-intro">Her soruda bir yanıt seç. Sekiz sorunun tamamını doğru yanıtladığında adına katılım belgesi oluşturabilirsin. Yanıtlarını gözden geçirip tekrar deneyebilirsin.</p>
+      <noscript><p>Sınav sonucunu görmek ve katılım belgesi oluşturmak için tarayıcında JavaScript’i etkinleştir.</p></noscript>
+      <form id="quiz">
+        <fieldset><legend>1. Bilgisayarına PIN ile girdin. Teams ek onay istemeden açıldı. Bu nasıl mümkün olur?</legend>
+<label><input type="radio" name="windows" value="0" required><span>PIN’im bütün Microsoft 365 uygulamalarında internet parolası olarak kullanılır.</span></label>
+<label><input type="radio" name="windows" value="1"><span>Kurumun ayarları, uygulamaların Windows’taki doğrulanmış iş oturumumu tanımasına izin verebilir.</span></label>
+<label><input type="radio" name="windows" value="2"><span>Teams açıldığına göre hesabımdaki MFA kapatılmıştır.</span></label>
+</fieldset>
+<fieldset><legend>2. Öğle molasındasın. Giriş başlatmadığın halde arka arkaya iki Authenticator bildirimi geldi. Ne yaparsın?</legend>
+<label><input type="radio" name="mfa" value="0" required><span>Bildirimler kesilsin diye sonuncusunu onaylarım.</span></label>
+<label><input type="radio" name="mfa" value="1"><span>Ekip sohbetine sayıyı yazıp kime ait olduğunu sorarım.</span></label>
+<label><input type="radio" name="mfa" value="2"><span>İsteği reddeder, olayı şirketin bilinen BT destek kanalına bildiririm.</span></label>
+</fieldset>
+<fieldset><legend>3. Tanıdık bir tedarikçinin imzasını taşıyan e-postada yeni ödeme bilgileri var. Nasıl teyit edersin?</legend>
+<label><input type="radio" name="outlook" value="0" required><span>Tedarikçiyi önceden kayıtlı ve doğrulanmış telefon numarasından ararım.</span></label>
+<label><input type="radio" name="outlook" value="1"><span>E-postanın sonundaki yeni cep numarasını ararım.</span></label>
+<label><input type="radio" name="outlook" value="2"><span>Aynı e-postaya cevap verip bir kez daha onay isterim.</span></label>
+</fieldset>
+<fieldset><legend>4. Teams’te kendisini BT çalışanı olarak tanıtan biri beklenmedik şekilde ekran kontrolü istiyor. İlk adımın ne olur?</legend>
+<label><input type="radio" name="teams" value="0" required><span>Kurum logosunu görürsem kontrolü veririm.</span></label>
+<label><input type="radio" name="teams" value="1"><span>Talebi şirketin bilinen destek kanalından bağımsız olarak doğrularım.</span></label>
+<label><input type="radio" name="teams" value="2"><span>Önce ekranımı paylaşır, kimliğini görüşme sırasında sorarım.</span></label>
+</fieldset>
+<fieldset><legend>5. Bir taslağı yalnızca Ece okuyacak. Dosya daha önce paylaşılmamış. Hangi ayarı seçersin?</legend>
+<label><input type="radio" name="onedrive" value="0" required><span>Kuruluşta bağlantıya sahip herkes görüntüleyebilir.</span></label>
+<label><input type="radio" name="onedrive" value="1"><span>Yalnızca Ece’nin hesabı düzenleyebilir.</span></label>
+<label><input type="radio" name="onedrive" value="2"><span>Ece’nin doğrulanmış iş adresi için görüntüleme izni veririm.</span></label>
+</fieldset>
+<fieldset><legend>6. Ekibin sen izindeyken de düzenleyeceği ortak çizelgeyi nerede tutarsın?</legend>
+<label><input type="radio" name="sharepoint" value="0" required><span>İlgili ekibin SharePoint kitaplığında, ekip erişimini kontrol ederek.</span></label>
+<label><input type="radio" name="sharepoint" value="1"><span>Kendi OneDrive’ımda tutup her gün bir kopyasını e-postayla göndererek.</span></label>
+<label><input type="radio" name="sharepoint" value="2"><span>Masaüstümde tutup değişiklik oldukça Teams sohbetine yükleyerek.</span></label>
+</fieldset>
+<fieldset><legend>7. Yetkili bir çalışma arkadaşın, ortak portal hesabını kullanacak. Passbolt kaydının sahibi sensin. Ne yaparsın?</legend>
+<label><input type="radio" name="passbolt" value="0" required><span>Parolayı Teams’ten yollar, giriş yaptıktan sonra mesajı silerim.</span></label>
+<label><input type="radio" name="passbolt" value="1"><span>Passbolt’ta doğru kişiyi seçip yalnızca kullanması için okuma izni veririm.</span></label>
+<label><input type="radio" name="passbolt" value="2"><span>Kasada kayıtlı bütün ekip parolalarını içeren klasörü paylaşırım.</span></label>
+</fieldset>
+<fieldset><legend>8. Şüpheli bir sayfaya iş parolanı girdin. Ardından gelen MFA isteğini reddettin. Şimdi ne yaparsın?</legend>
+<label><input type="radio" name="bildirim" value="0" required><span>MFA isteğini reddettiğim için başka bir işlem yapmam.</span></label>
+<label><input type="radio" name="bildirim" value="1"><span>Ekip sohbetinde parolamı paylaşarak kimin değiştirebileceğini sorarım.</span></label>
+<label><input type="radio" name="bildirim" value="2"><span>BT’ye hemen bildirir, parolamı şirketin bilinen hesap yönetimi yolundan değiştiririm.</span></label>
+</fieldset>
+        <p class="quiz-progress" id="progress">0 / 8 soru yanıtlandı.</p>
+        <button type="submit">Yanıtlarımı kontrol et</button>
+      </form>
+      <div id="result" tabindex="-1"></div>
+    </section>
+    <section id="award" aria-labelledby="belge" hidden>
+      <h2 id="belge">Katılım belgen</h2>
+      <form id="personalize">
+        <label for="full-name">Belgede görünecek ad ve soyad</label>
+        <input id="full-name" type="text" maxlength="90" autocomplete="name" required>
+        <button type="submit">Belgeyi oluştur</button>
+      </form>
+    </section>
+  </main>
+  <section id="certificate" aria-labelledby="certificate-title" hidden>
+    <h2 id="certificate-title" tabindex="-1">Katılım belgesi</h2>
+    <h3 id="participant"></h3>
+    <p>“Uzaktan çalışırken bilgi güvenliği” eğitimindeki sekiz senaryo sorusunu başarıyla tamamladı.</p>
+    <p class="certificate-date">Aykan İnal · <span id="date"></span></p>
+    <button id="print" type="button">Yazdır / PDF olarak kaydet</button>
+  </section>
+  <footer><span>Aykan İnal</span><a href="https://www.aykaninal.com.tr/">aykaninal.com.tr</a></footer>
+  <script>
+    const questions = [
+  {
+    "name": "windows",
+    "answer": "1",
+    "topic": "Windows Hello",
+    "explanation": "Windows Hello ile doğrulanan iş oturumun, kurumun ayarlarına bağlı olarak uygulamalarda da geçerli olabilir."
+  },
+  {
+    "name": "mfa",
+    "answer": "2",
+    "topic": "Microsoft Authenticator",
+    "explanation": "Beklenmedik bir bildirimi onaylamak başka birinin girişine izin verebilir. İsteği reddet ve BT’ye bildir."
+  },
+  {
+    "name": "outlook",
+    "answer": "0",
+    "topic": "Outlook",
+    "explanation": "Daha önce doğrulanmış bir numara, talebi e-postadan bağımsız bir yolla kontrol etmeni sağlar."
+  },
+  {
+    "name": "teams",
+    "answer": "1",
+    "topic": "Teams",
+    "explanation": "Görünen ad ve logo, gönderenin kimliğini doğrulamaz. Kontrol vermeden önce bilinen destek kanalını kullan."
+  },
+  {
+    "name": "onedrive",
+    "answer": "2",
+    "topic": "OneDrive",
+    "explanation": "Belirli alıcıyı seçmek erişimi sınırlar. Okuma işi için görüntüleme izni yeterlidir."
+  },
+  {
+    "name": "sharepoint",
+    "answer": "0",
+    "topic": "SharePoint",
+    "explanation": "Ekip kitaplığındaki tek dosya, üyelerin doğru izinlerle aynı kopya üzerinde çalışmasını sağlar."
+  },
+  {
+    "name": "passbolt",
+    "answer": "1",
+    "topic": "Passbolt",
+    "explanation": "İlgili kaydı doğru kişiyle paylaşmak erişimi gerekli hesapla sınırlar. Parola sohbet geçmişine girmez."
+  },
+  {
+    "name": "bildirim",
+    "answer": "2",
+    "topic": "BT destek",
+    "explanation": "MFA isteğini reddetsen de parolan açığa çıkmış olabilir. Hızlı bildirim BT’nin hesap ve oturumları incelemesini sağlar."
+  }
+];
+    const quiz = document.getElementById('quiz');
+    const result = document.getElementById('result');
+    const progress = document.getElementById('progress');
+    const award = document.getElementById('award');
+    const certificate = document.getElementById('certificate');
+    const nameInput = document.getElementById('full-name');
+
+    function hideCertificate() {
+      certificate.hidden = true;
+      document.body.classList.remove('has-certificate');
+    }
+    function refreshProgress() {
+      const answered = quiz.querySelectorAll('input:checked').length;
+      progress.textContent = answered + ' / ' + questions.length + ' soru yanıtlandı.';
+    }
+    quiz.addEventListener('change', () => {
+      refreshProgress();
+      result.textContent = '';
+      award.hidden = true;
+      hideCertificate();
+    });
+    window.addEventListener('pageshow', refreshProgress);
+    quiz.addEventListener('submit', event => {
+      event.preventDefault();
+      const choices = new FormData(quiz);
+      const missed = questions.filter(q => choices.get(q.name) !== q.answer);
+      const score = questions.length - missed.length;
+      result.textContent = '';
+      const heading = document.createElement('strong');
+      heading.textContent = score + ' / ' + questions.length + ' doğru. ' +
+        (missed.length ? 'Aşağıdaki konuları gözden geçirip yanıtlarını değiştirebilirsin.' : 'Tebrikler! Katılım belgeni aşağıda oluşturabilirsin.');
+      result.appendChild(heading);
+      if (missed.length) {
+        const list = document.createElement('ul');
+        missed.forEach(question => {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          const lesson = document.getElementById('konu-' + question.name);
+          link.href = '#' + lesson.id;
+          link.textContent = question.topic;
+          link.addEventListener('click', () => {
+            lesson.open = true;
+            lesson.querySelector('summary').focus();
+          });
+          item.append(link, ' · ' + question.explanation);
+          list.appendChild(item);
+        });
+        result.appendChild(list);
+      }
+      award.hidden = missed.length > 0;
+      result.focus();
+    });
+    nameInput.addEventListener('input', () => {
+      nameInput.setCustomValidity('');
+      hideCertificate();
+    });
+    document.getElementById('personalize').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = nameInput.value.trim();
+      if (!name) {
+        nameInput.setCustomValidity('Adını ve soyadını gir.');
+        nameInput.reportValidity();
+        return;
+      }
+      document.getElementById('participant').textContent = name;
+      document.getElementById('date').textContent = new Intl.DateTimeFormat('tr-TR', {
+        year:'numeric', month:'long', day:'numeric'
+      }).format(new Date());
+      document.body.classList.add('has-certificate');
+      certificate.hidden = false;
+      document.getElementById('certificate-title').focus();
+    });
+    document.getElementById('print').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
