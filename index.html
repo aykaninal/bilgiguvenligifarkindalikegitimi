@@ -440,14 +440,14 @@
     <img id="art" alt="" width="1800" height="1200">
     <section id="social" aria-labelledby="share-heading" hidden>
       <h3 id="share-heading">Sertifikanı paylaş veya indir</h3>
-      <p>Bir platform seçtiğinde gönderiye eklemen için PNG indirilir. E-posta seçildiğinde indirilen sertifikayı açılan taslağa ekle.</p>
+      <p>Sosyal medyada paylaşmak için önce PNG indir, ardından platformu seç ve görseli gönderine ekle. E-postayla göndermek için PDF indir ve dosyayı taslağa ekle.</p>
       <div class="share-platforms" role="group" aria-label="Sertifika paylaşımı ve indirme">
+        <a class="action" id="png" download>PNG indir</a>
+        <a class="action" id="pdf" download hidden>PDF indir</a>
         <a class="action" data-platform="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a class="action" data-platform="instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a class="action" data-platform="x" target="_blank" rel="noopener noreferrer">X</a>
         <a class="action" data-platform="email">E-posta</a>
-        <a class="action" id="png" download>PNG indir</a>
-        <a class="action" id="pdf" download hidden>PDF indir</a>
         <button type="button" class="subtle" id="print">Yazdır</button>
       </div>
       <div id="share-panel" hidden>
@@ -639,6 +639,7 @@
     let attempt = null;
     let timer = null;
     let pdfObjectURL = null;
+    let pngObjectURL = null;
     const platformGuides = {
       linkedin:'LinkedIn’de gönderiyi açıp fotoğraf simgesinden indirilen PNG’yi ekle. Bilgisayarda görseli kopyalayıp gönderiye yapıştırabilirsin.',
       instagram:'Instagram’da Oluştur (+) ve ardından Gönderi seçeneğini aç. İndirilen PNG’yi seç.',
@@ -847,7 +848,9 @@
           img.src = url;
           img.alt = attempt.name + ', ' + courseTitle + ' eğitim başarı sertifikası. ' +
             'Sertifikayı veren: ' + issuer.name + ' Eğitmen: ' + instructor + '. ' + score + '/20 doğru. ' + date + '. Sertifika numarası: ' + award.id;
-          byId('png').href = url;
+          const pngData = Uint8Array.from(atob(url.slice(url.indexOf(',')+1)), char => char.charCodeAt(0));
+          pngObjectURL = URL.createObjectURL(new Blob([pngData],{type:'image/png'}));
+          byId('png').href = pngObjectURL;
           const fileName = award.id + '.png';
           byId('png').download = fileName;
           byId('profile-title').textContent = courseTitle;
@@ -1139,7 +1142,10 @@
 
     const shareLinks = Array.from(document.querySelectorAll('[data-platform]'));
     function resetSharing() {
+      if (pngObjectURL) URL.revokeObjectURL(pngObjectURL);
       if (pdfObjectURL) URL.revokeObjectURL(pdfObjectURL);
+      pngObjectURL = null;
+      byId('png').removeAttribute('href');
       pdfObjectURL = null;
       byId('pdf').hidden = true;
       byId('pdf').removeAttribute('href');
@@ -1186,7 +1192,6 @@
       byId('copy-image').hidden = key !== 'linkedin' || !window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write;
       byId('copy-status').textContent = '';
       byId('share-panel').hidden = false;
-      fileLink.click();
     }
     // A normal link opens the chosen service even when the OS share sheet has no matching app.
     shareLinks.forEach(link => link.addEventListener('click',() => selectDestination(link)));
