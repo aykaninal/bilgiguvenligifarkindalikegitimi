@@ -1299,10 +1299,12 @@ License: OFL-1.1
       byId('issuer-preview').textContent = issuer.name ? 'Sertifikayı veren: ' + issuer.name : 'Eğitmen: ' + instructor;
     }
     const courseTitle = 'Bilgi Güvenliği Farkındalık Eğitimi';
-    function certificateStatement(date) {
+    function certificateStatement(date, moduleCount) {
+      const modules = Number.isSafeInteger(moduleCount) && moduleCount > 0 ? ' ' + moduleCount + ' modüllük' : '';
       return [
-        instructor + ' tarafından ' + date + ' tarihinde verilen',
-        courseTitle + '’ne katılarak bu sertifikayı almaya hak kazandınız.',
+        instructor + ' tarafından hazırlanan' + modules,
+        courseTitle + '’nin değerlendirme sınavını',
+        date + ' tarihinde başarıyla tamamlayarak bu sertifikayı almaya hak kazandınız.',
         'Sizi tebrik eder, gelişim yolculuğunuzda başarılar dileriz.'
       ];
     }
@@ -1336,7 +1338,7 @@ License: OFL-1.1
       const bytes = new Uint8Array(4);
       crypto.getRandomValues(bytes);
       const suffix = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
-      return { id:[prefix,dateParts(now),suffix].filter(Boolean).join('-'), date:now.toISOString() };
+      return { id:[prefix,dateParts(now),suffix].filter(Boolean).join('-'), date:now.toISOString(), moduleCount:practiceForms.length };
     }
     function missedQuestions() {
       return questions.filter(q => attempt.answers[q.name] !== q.answer);
@@ -1399,7 +1401,7 @@ License: OFL-1.1
         review.append(item);
       });
     }
-    function certificateImage(name, score, id, date, issuer) {
+    function certificateImage(name, score, id, statement, issuer) {
       const canvas = document.createElement('canvas');
       canvas.width = 2000;
       canvas.height = 1414;
@@ -1439,18 +1441,12 @@ License: OFL-1.1
         text(words.slice(0,split).join(' '),500,315,font,ink,'center',820);
         text(words.slice(split).join(' '),500,357,font,ink,'center',820);
       }
-      const [dateLine, achievement, congratulations] = certificateStatement(date);
+      const [intro, exam, achievement, congratulations] = statement;
       const regular = '400 15.75px '+sans, semi = '600 15.75px '+sans;
-      text(dateLine,500,389,regular,soft);
-      const title = courseTitle+'’ne';
-      const rest = achievement.slice(title.length);
-      ctx.font = semi;
-      const titleWidth = ctx.measureText(title).width;
-      ctx.font = regular;
-      const left = (1000-titleWidth-ctx.measureText(rest).width)/2;
-      text(title,left,417,semi,ink,'left');
-      text(rest,left+titleWidth,417,regular,ink,'left');
-      text(congratulations,500,445,regular,soft);
+      text(intro,500,385,regular,soft);
+      text(exam,500,410,semi,ink);
+      text(achievement,500,435,regular,soft);
+      text(congratulations,500,460,regular,soft);
       const logoCenterX = 265;
       if (issuer.name) {
         text('SERTİFİKAYI VEREN',logoCenterX,511,'600 10.6px '+sans,'#7e6133');
@@ -1520,11 +1516,12 @@ License: OFL-1.1
       function render() {
         if (!attempt || attempt.award !== award || cert.hidden || activePage() !== 'sonuc') return;
         try {
-          const canvas = certificateImage(attempt.name, score, award.id, date, issuer);
+          const statement = certificateStatement(date, award.moduleCount);
+          const canvas = certificateImage(attempt.name, score, award.id, statement, issuer);
           const url = canvas.toDataURL('image/png');
           img.src = url;
           const issuerText = issuer.name ? 'Sertifikayı veren: ' + issuer.name + ' · ' : '';
-          img.alt = 'Başarı Sertifikası. Sayın ' + attempt.name + ', ' + certificateStatement(date).join(' ') + ' ' +
+          img.alt = 'Başarı Sertifikası. Sayın ' + attempt.name + ', ' + statement.join(' ') + ' ' +
             issuerText + issuer.website + '. Eğitmen: ' + instructor + ' (A. İ. parafı). ' + score + '/' + questions.length + ' doğru. Sertifika numarası: ' + award.id;
           const pngData = Uint8Array.from(atob(url.slice(url.indexOf(',')+1)), char => char.charCodeAt(0));
           const fileName = award.id + '.png';
