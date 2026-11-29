@@ -767,9 +767,13 @@
       box(118,903,1560,2,'#d5cdc4');
       write('SERTİFİKAYI VEREN',118,970,'600 22px Arial, sans-serif',muted);
       write(issuer.name,118,1032,'bold 39px Georgia, serif',ink,725);
-      // Original A. İ. initials. Keep the pen strokes inside the instructor's column.
+      // Stack the instructor label, initials and printed name in the middle column.
       ctx.save();
-      ctx.translate(939,920);
+      ctx.textAlign = 'center';
+      write('EĞİTMEN',1045,945,'600 22px Arial, sans-serif',muted);
+      ctx.save();
+      ctx.translate(960,956);
+      ctx.scale(0.8,0.8);
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
       ctx.strokeStyle = '#174a9a';
@@ -784,7 +788,8 @@
       ctx.lineWidth = 1.65;
       ctx.stroke(new Path2D('M39 65 C63 60 118 49 160 42 C184 38 202 35 213 36'));
       ctx.restore();
-      write(instructor,935,1032,'bold 39px Georgia, serif',ink);
+      write(instructor,1045,1060,'bold 39px Georgia, serif',ink);
+      ctx.restore();
       write('SERTİFİKANIN VERİLİŞ TARİHİ',1320,970,'600 22px Arial, sans-serif',muted,360);
       write(date,1320,1032,'bold 37px Georgia, serif',ink,365);
       box(118,1101,1560,2,'#d5cdc4');
@@ -852,7 +857,7 @@
           const url = canvas.toDataURL('image/png');
           img.src = url;
           img.alt = courseTitle + ' başarı sertifikası. ' + attempt.name + ', sınavı başarıyla geçerek bu sertifikayı almaya hak kazanmıştır. ' +
-            'Sertifikayı veren: ' + issuer.name + ' · ' + issuer.website + '. Paraf: ' + instructor + '. ' + score + '/20 doğru. Sertifikanın veriliş tarihi: ' + date + '. Sertifika numarası: ' + award.id;
+            'Sertifikayı veren: ' + issuer.name + ' · ' + issuer.website + '. Eğitmen: ' + instructor + ' (A. İ. parafı). ' + score + '/20 doğru. Sertifikanın veriliş tarihi: ' + date + '. Sertifika numarası: ' + award.id;
           const pngData = Uint8Array.from(atob(url.slice(url.indexOf(',')+1)), char => char.charCodeAt(0));
           pngObjectURL = URL.createObjectURL(new Blob([pngData],{type:'image/png'}));
           byId('png').href = pngObjectURL;
