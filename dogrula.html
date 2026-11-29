@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Sertifika doğrulama · Aykan İnal</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#302529;font:1rem/1.55 "Segoe UI",Arial,sans-serif}
+    a{color:#81203a}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ae6519;outline-offset:3px}
+    header{background:#531112;color:white;padding:1rem max(1rem,calc((100% - 58rem)/2));line-height:1.45}
+    header a{color:inherit;text-decoration:none}main{margin:clamp(1rem,5vw,3rem) auto;padding:0 1rem;max-width:43rem}
+    section{background:white;border:1px solid #e3dade;border-radius:1rem;padding:clamp(1rem,4vw,2rem);margin-bottom:1rem}
+    h1,h2,p{margin:0 0 .8rem}h1{font-size:clamp(1.6rem,5vw,2.25rem);line-height:1.2}h2{font-size:1.35rem}
+    label{display:block;font-weight:650;margin:.9rem 0 .35rem}.row{display:flex;gap:.6rem;flex-wrap:wrap}
+    input,button{font:inherit;border-radius:.5rem;padding:.65rem .85rem}input{border:1px solid #a8949c;flex:1 1 13rem;min-width:0}
+    button{border:0;background:#852038;color:white;font-weight:650;cursor:pointer}.notice{margin:.8rem 0 0}.notice:empty{display:none}
+    #record{border-top:4px solid #852038}dl{margin:0}dl div{padding:.65rem 0;border-bottom:1px solid #eee8ea}dl div:last-child{border:0}
+    dt{color:#67565d;font-size:.88rem}dd{margin:0;font-weight:600;overflow-wrap:anywhere}#number{font-family:ui-monospace,monospace}
+  </style>
+</head>
+<body>
+<header><a href="./#giris"><strong>Aykan İnal</strong> · Bilgi Güvenliği Farkındalık Eğitimi</a></header>
+<main>
+  <section aria-labelledby="heading"><h1 id="heading">Sertifika doğrulama</h1>
+    <p>Sertifikadaki numarayı girerek kaydı sorgulayabilirsiniz.</p>
+    <form action="./dogrula.html" method="get"><label for="id">Sertifika numarası</label>
+      <div class="row"><input id="id" name="id" required maxlength="140" spellcheck="false" autocapitalize="characters" autocomplete="off">
+      <button type="submit">Doğrula</button></div></form>
+    <p id="status" class="notice" role="status" aria-live="polite"></p>
+    <noscript>Kaydı sorgulamak için tarayıcınızda JavaScript’i etkinleştirin.</noscript>
+  </section>
+  <section id="record" hidden aria-labelledby="result"><h2 id="result">Sertifika doğrulandı</h2>
+    <p>Aşağıdaki kayıtlı bilgileri elinizdeki sertifika ile karşılaştırın.</p>
+    <dl><div><dt>Ad soyad</dt><dd id="person"></dd></div><div><dt>Eğitim</dt><dd id="course"></dd></div>
+      <div><dt>Eğitmen</dt><dd id="instructor"></dd></div><div><dt>Sertifika veriliş tarihi</dt><dd id="date"></dd></div>
+      <div><dt>Sınav sonucu</dt><dd id="score"></dd></div><div><dt>Sertifika numarası</dt><dd id="number"></dd></div></dl>
+  </section>
+  <a href="./#giris">Eğitime dön</a>
+</main>
+<script>
+  const input=document.getElementById('id'),status=document.getElementById('status'),record=document.getElementById('record');
+  const id=(new URL(location.href).searchParams.get('id') || '').trim().toUpperCase();
+  input.value=id;
+  async function lookup() {
+    status.textContent='Sertifika kaydı sorgulanıyor…';
+    try {
+      const api=new URL('https://aykaninal-sertifika-paylasim.aykaninal.chatgpt.site/api/verify');
+      api.searchParams.set('id',id);
+      const response=await fetch(api,{referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
+      if(response.status===404) {
+        status.textContent='Bu numara için doğrulama kaydı bulunamadı. Numarayı kontrol edin. QR uygulamasından önce verilen sertifikalar kayıtlı olmayabilir.';
+        return;
+      }
+      if(!response.ok) throw Error('lookup');
+      const data=await response.json();
+      if(data.id!==id || data.registered!==true) throw Error('record');
+      const date=new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',year:'numeric',month:'long',day:'numeric'}).format(new Date(data.date));
+      const fields={person:data.name,course:data.course,instructor:data.instructor,date,score:data.score+' / '+data.total,number:data.id};
+      for(const [key,value] of Object.entries(fields)) document.getElementById(key).textContent=value;
+      status.textContent='Kayıt bulundu.';record.hidden=false;
+    } catch {
+      status.textContent='Doğrulama hizmetine şu anda ulaşılamıyor. Bağlantınızı kontrol edip Doğrula düğmesine tekrar basın.';
+    }
+  }
+  if(id) lookup();
+</script>
+</body></html>
