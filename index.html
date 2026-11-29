@@ -54,7 +54,7 @@
     .product { color:var(--accent); margin-right:1em }
     .lesson-body { max-width:75ch; padding:.25rem 0 }
     .lesson .scene,#result:not(:empty) { background:var(--accent-soft); padding:.8rem 1rem; border-radius:.45rem }
-    .exam-layout { display:grid; grid-template-columns:minmax(0,2.45fr) minmax(270px,1fr); align-items:start; gap:1.2rem }
+    .exam-layout { display:grid; grid-template-columns:minmax(0,2.35fr) minmax(19rem,1fr); align-items:start; gap:1.2rem }
     .question-card,.question-sidebar { padding:clamp(1rem,2.2vw,1.65rem) }
     .exam-status { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem }
     #position { color:var(--muted) }
@@ -67,27 +67,33 @@
     #quiz label:focus-within { outline:2px solid var(--accent); outline-offset:1px }
     #quiz input { position:absolute; width:1px; height:1px; opacity:0 }
     .letter { display:inline-flex; flex:none; align-items:center; justify-content:center; width:1.85rem; height:1.85rem; border-radius:50%; background:#e0e7ef; font-weight:700 }
-    .selected .letter,#jumps button.answered { background:var(--accent); color:white }
+    .selected .letter { background:var(--accent); color:white }
     .step-actions { margin-top:1rem }
     #mark[aria-pressed=true] { outline:2px solid #ac5816 }
     #exam-note:not(:empty) { margin:1rem 0 0 }
-    #exam-note:empty,.exam-name:empty,#render-status:empty { display:none }
+    #exam-note:empty,#render-status:empty { display:none }
     #meter { width:100%; height:.55rem; display:block; border:0; border-radius:10rem; background:#dbe4ee; overflow:hidden; appearance:none; -webkit-appearance:none }
     #meter::-webkit-progress-bar { background:#dbe4ee; border-radius:10rem }
     #meter::-webkit-progress-value { background:var(--accent); border-radius:10rem }
     #meter::-moz-progress-bar { background:var(--accent); border-radius:10rem }
-    #progress { margin:.85rem 0; font-size:.94rem }
-    #jumps { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.4rem }
-    #jumps button { padding:.3rem .1rem; background:white; color:var(--ink); border:1px solid var(--line); font-weight:550; min-height:2.15rem }
-    #jumps button.flagged { border:2px solid #b06316 }
-    #jumps button[aria-current=true] { outline:2px solid var(--brand-dark); outline-offset:1px }
-    .legend { margin:.9rem 0; font-size:.82rem }
+    #progress { margin:.9rem 0; font-size:.9rem; font-variant-numeric:tabular-nums }
+    #jumps { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:.35rem }
+    #jumps button { width:100%; min-width:0; min-height:1.8rem; aspect-ratio:1; padding:0; border:1px solid var(--line); border-radius:.5rem; background:white; color:var(--ink); font-weight:550; font-size:.9rem; font-variant-numeric:tabular-nums }
+    .question-sidebar { --flag-color:#ac560a; --current-color:#30272b }
+    #jumps button.answered,.legend-key.answered { background:var(--accent); color:white; border-color:var(--accent) }
+    #jumps button.flagged,.legend-key.flagged { box-shadow:inset 0 0 0 2px var(--flag-color) }
+    #jumps button.answered.flagged { box-shadow:inset 0 0 0 2px #ffbc64 }
+    #jumps button[aria-current=true] { outline:2px solid var(--current-color); outline-offset:1px }
+    #jumps button:focus-visible { outline:2px dashed var(--current-color); outline-offset:2px }
+    .legend { display:flex; flex-wrap:wrap; gap:.4rem .65rem; padding:0; margin:.95rem 0; list-style:none; font-size:.82rem }
+    .legend li { display:inline-flex; align-items:center; gap:.32rem }
+    .legend-key { display:inline-block; width:.85rem; height:.85rem; border:1px solid transparent; border-radius:.22rem }
+    .legend-key.current { border:2px solid var(--current-color) }
     #finish { width:100% }
     #finish-dialog { width:min(26rem,calc(100% - 2rem)); padding:1.5rem; color:var(--ink); border:1px solid var(--line); border-radius:1rem; box-shadow:0 .75rem 3rem #29151933 }
     #finish-dialog::backdrop { background:rgb(29 19 23 / 55%) }
     #finish-dialog h2 { margin:0 0 1.5rem; font-size:1.25rem }
     #finish-dialog form { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.75rem }
-    .exam-name { font-size:.8rem; color:var(--muted); margin:.85rem 0 0; text-align:center; overflow-wrap:anywhere }
     #answer-review { width:calc(100% - 2rem); max-width:var(--wide); margin:0 auto 1.5rem; padding:clamp(1.2rem,3vw,2.15rem); border:1px solid var(--line); border-radius:1rem; background:white }
     #answer-review h2 { margin-top:0 }
     #review article { padding:1rem 1.15rem; margin-top:1rem; border:1px solid var(--line); border-left:4px solid #a13c3f; border-radius:.7rem }
@@ -140,6 +146,7 @@
     footer a { color:#ffe4dd; font-weight:700 }
     @media(max-width:760px) {
       .exam-layout { grid-template-columns:1fr; gap:.8rem }
+      .question-sidebar { width:100%; max-width:23rem; justify-self:center }
       .topbar { min-height:56px; gap:.55rem }
       .header-clock { font-size:.83rem; padding:.25rem .45rem }
       .step-actions button { padding:.65rem .55rem }
@@ -983,10 +990,13 @@ License: OFL-1.1
       <aside class="question-sidebar" aria-label="Sınav ilerlemesi">
         <progress id="meter" max="30" value="0" aria-label="Yanıtlanan sorular"></progress>
         <p id="progress" role="status" aria-live="polite"></p>
-        <div id="jumps" aria-label="Soru seçimi"></div>
-        <p class="legend">Dolu kutu: yanıtlandı · ⚑: işaretli</p>
+        <div id="jumps" role="group" aria-label="Soru seçimi"></div>
+        <ul class="legend" aria-label="Soru durumları">
+          <li><span class="legend-key answered" aria-hidden="true"></span>Cevaplı</li>
+          <li><span class="legend-key flagged" aria-hidden="true"></span>İşaretli</li>
+          <li><span class="legend-key current" aria-hidden="true"></span>Şu an</li>
+        </ul>
         <button type="submit" form="quiz" id="finish">Sınavı bitir</button>
-        <p id="exam-name" class="exam-name"></p>
       </aside></div>
       <dialog id="finish-dialog" aria-labelledby="finish-prompt">
         <h2 id="finish-prompt">Sınavı bitirmek istiyor musunuz?</h2>
@@ -1573,7 +1583,7 @@ License: OFL-1.1
       const count = Object.keys(attempt.answers).length;
       byId('position').textContent = 'Soru ' + (index+1) + ' / ' + questions.length;
       byId('category').textContent = questions[index].topic;
-      byId('progress').textContent = count + ' yanıtlandı · ' + (questions.length-count) + ' soru kaldı';
+      byId('progress').textContent = count + ' / ' + questions.length + ' cevaplandı · ' + (questions.length-count) + ' soru kaldı';
       byId('meter').value = count;
       fields.forEach((field,i) => { field.hidden = i!==index; field.querySelectorAll('input').forEach(input => input.parentElement.classList.toggle('selected',input.checked)); });
       byId('prev').disabled = index===0;
@@ -1583,7 +1593,7 @@ License: OFL-1.1
       jumpButtons.forEach((button,i) => {
         const answered = attempt.answers[questions[i].name] !== undefined;
         const flagged = attempt.flags.includes(i);
-        button.textContent = (i+1) + (flagged ? ' ⚑' : '');
+        button.textContent = String(i+1);
         button.classList.toggle('answered',answered);
         button.classList.toggle('flagged',flagged);
         button.setAttribute('aria-current',String(i===index));
@@ -1634,7 +1644,6 @@ License: OFL-1.1
       if (page==='sinav') {
         if (tick()) return;
         timer = setInterval(tick,500);
-        byId('exam-name').textContent = attempt.name;
         updateQuestion();
 
       } else if (page==='sonuc') {
