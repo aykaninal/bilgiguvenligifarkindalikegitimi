@@ -611,7 +611,7 @@ const CourseLanguage = (() => {
     let messages = original;
     if (lang !== 'tr') {
       try {
-        const res = await fetch('./locale-'+lang+'.json');
+        const res = await fetch('./locale-'+lang+'.json?v=20261130-2');
         if (!res.ok) throw Error('language');
         messages = await res.json();
         if(Object.keys(original).some(key=>typeof messages[key]!=='string')) throw Error('language');
