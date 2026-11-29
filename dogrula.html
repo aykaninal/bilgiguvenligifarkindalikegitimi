@@ -53,7 +53,7 @@
 (async () => {
     const locale = await CourseLanguage.start('verify');
     if (!locale) return;
-    const {lang,t} = locale;
+    const {lang,t,formatDate} = locale;
 
   const input=document.getElementById('id'),status=document.getElementById('status'),record=document.getElementById('record');
   const id=(new URL(location.href).searchParams.get('id') || '').trim().toUpperCase();
@@ -75,7 +75,7 @@
       if(!response.ok) throw Error('lookup');
       const data=await response.json();
       if(data.id!==id || data.registered!==true) throw Error('record');
-      const date=new Intl.DateTimeFormat(lang,{timeZone:'Europe/Istanbul',year:'numeric',month:'long',day:'numeric'}).format(new Date(data.date));
+      const date=formatDate(data.date);
       const fields={person:data.name,course:t('course'),instructor:data.instructor,date,score:data.score+' / '+data.total,number:data.id};
       for(const [key,value] of Object.entries(fields)) document.getElementById(key).textContent=value;
       status.textContent=t('s488');record.hidden=false;

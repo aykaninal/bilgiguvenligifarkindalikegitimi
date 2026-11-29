@@ -629,7 +629,21 @@ const CourseLanguage = (() => {
     function t(key, values = {}) {
       return messages[key].replace(/\{(\w+)\}/g,(match,token)=>Object.hasOwn(values,token)?String(values[token]):match);
     }
-    return {lang,t};
+    function formatDate(value, certificate = false) {
+      const date = new Date(value);
+      const zone = {timeZone:'Europe/Istanbul'};
+      // Some browsers return an ISO-style M11 placeholder for Azerbaijani months.
+      if (lang==='az') {
+        const months = ['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'];
+        const fields = new Intl.DateTimeFormat('en-GB',{...zone,day:'numeric',month:'numeric',year:'numeric'}).formatToParts(date);
+        const parts = Object.fromEntries(fields.map(({type,value})=>[type,value]));
+        return Number(parts.day)+' '+months[Number(parts.month)-1]+' '+parts.year;
+      }
+      if (lang==='tr' && certificate)
+        return new Intl.DateTimeFormat('en-GB',{...zone,day:'2-digit',month:'2-digit',year:'numeric'}).format(date);
+      return new Intl.DateTimeFormat(lang,{...zone,day:'numeric',month:'long',year:'numeric'}).format(date);
+    }
+    return {lang,t,formatDate};
   }
   return {start};
 })();

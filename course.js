@@ -1,7 +1,7 @@
 (async () => {
     const locale = await CourseLanguage.start('course');
     if (!locale) return;
-    const {lang,t} = locale;
+    const {lang,t,formatDate} = locale;
     document.getElementById('pass-fact').textContent = '24 / 30 (' + new Intl.NumberFormat(lang,{style:'percent'}).format(0.8) + ')';
     const questionBank = [
   {
@@ -394,7 +394,14 @@
       }
       if (lang!=='tr') {
         text(t('certID').toLocaleUpperCase(lang),85,74,'600 10.2px '+sans,soft,'left',365);
-        text(t('certTitle').toLocaleUpperCase(lang),500,198,'700 49px '+serif,'#64182f','center',823);
+        const title = t('certTitle').toLocaleUpperCase(lang);
+        if (lang==='ru') {
+          const space = title.indexOf(' ');
+          text(title.slice(0,space),500,170,'700 43px '+serif,'#64182f','center',810);
+          text(title.slice(space+1),500,201,'600 22px '+sans,'#64182f','center',810);
+        } else {
+          text(title,500,198,'700 49px '+serif,'#64182f','center',823);
+        }
         text(t('certDear'),500,274,'italic 20px '+serif,soft,'center',750);
         text(t('trainer').toLocaleUpperCase(lang),738,511,'600 10.8px '+sans,'#7e6133','center',250);
       }
@@ -520,9 +527,7 @@
       const award = attempt.award;
       const lookupURL = award.registered ? certificateLookupURL(award.id) : '';
       const score = questions.length - missedQuestions().length;
-      const date = new Intl.DateTimeFormat(lang==='tr' ? 'en-GB' : lang, {
-        timeZone:'Europe/Istanbul',day:'2-digit',month:lang==='tr' ? '2-digit' : 'long',year:'numeric'
-      }).format(new Date(award.date));
+      const date = formatDate(award.date,true);
       const issuer = issuerFor(attempt.isEmployee);
       const brand = issuer.logo;
       const frame = byId('certificate-frame');
@@ -541,8 +546,8 @@
             byId('verify-link').href = lookupURL;
             byId('verify-note').hidden = false;
           }
-          img.alt = [t('certTitle'),attempt.name,...statement,issuer.name,issuer.website,t('trainer')+' · '+instructor,
-            t('certScore')+' · '+score+'/'+questions.length,t('certID')+' · '+award.id].filter(Boolean).join('. ');
+          img.alt = [t('certTitle'),attempt.name,statement.join(lang==='zh-Hans' ? '' : ' '),issuer.name,issuer.website,t('trainer')+' · '+instructor,
+            t('certScore')+' · '+score+'/'+questions.length,t('certID')+' · '+award.id].filter(Boolean).join(' — ');
           const pngData = Uint8Array.from(atob(url.slice(url.indexOf(',')+1)), char => char.charCodeAt(0));
           const fileName = award.id + '.png';
           const pngBlob = new Blob([pngData],{type:'image/png'});
