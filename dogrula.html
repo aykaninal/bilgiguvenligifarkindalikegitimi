@@ -19,9 +19,19 @@
     #record{border-top:4px solid #852038}dl{margin:0}dl div{padding:.65rem 0;border-bottom:1px solid #eee8ea}dl div:last-child{border:0}
     dt{color:#67565d;font-size:.88rem}dd{margin:0;font-weight:600;overflow-wrap:anywhere}#number{font-family:ui-monospace,monospace}
   </style>
+  <link rel="stylesheet" href="./languages.css">
+  <script>document.documentElement.setAttribute('data-language-pending','');</script>
+  <script src="./languages.js"></script>
 </head>
 <body>
-<header><a href="./#giris"><strong>Aykan İnal</strong> · Bilgi Güvenliği Farkındalık Eğitimi</a></header>
+  <dialog id="language-dialog" aria-labelledby="language-title" aria-describedby="language-subtitle">
+    <button type="button" class="language-close" aria-label="Close / Kapat" hidden>×</button>
+    <p class="language-owner">Aykan İnal</p>
+    <h1 id="language-title" tabindex="-1">Dil seçimi</h1>
+    <p class="language-subtitle" id="language-subtitle" lang="en">Choose your language</p>
+    <div class="language-options"></div><p role="status"></p>
+  </dialog>
+<header><div class="verify-top"><a href="./#giris"><strong>Aykan İnal</strong> · Bilgi Güvenliği Farkındalık Eğitimi</a><button type="button" id="language-toggle" aria-haspopup="dialog">Türkçe ▾</button></div></header>
 <main>
   <section aria-labelledby="heading"><h1 id="heading">Sertifika doğrulama</h1>
     <p>Sertifikadaki numarayı girerek kaydı sorgulayabilirsiniz.</p>
@@ -40,30 +50,40 @@
   <a href="./#giris">Eğitime dön</a>
 </main>
 <script>
+(async () => {
+    const locale = await CourseLanguage.start('verify');
+    if (!locale) return;
+    const {lang,t} = locale;
+
   const input=document.getElementById('id'),status=document.getElementById('status'),record=document.getElementById('record');
   const id=(new URL(location.href).searchParams.get('id') || '').trim().toUpperCase();
   input.value=id;
+  const languageField=document.createElement('input');
+  languageField.type='hidden';languageField.name='lang';languageField.value=lang;
+  input.form.append(languageField);
+  document.querySelectorAll('a[href="./#giris"]').forEach(a=>a.href='./?lang='+encodeURIComponent(lang)+'#giris');
   async function lookup() {
-    status.textContent='Sertifika kaydı sorgulanıyor…';
+    status.textContent=t('s486');
     try {
       const api=new URL('https://aykaninal-sertifika-paylasim.aykaninal.chatgpt.site/api/verify');
       api.searchParams.set('id',id);
       const response=await fetch(api,{referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
       if(response.status===404) {
-        status.textContent='Bu numara için doğrulama kaydı bulunamadı. Numarayı kontrol edin. QR uygulamasından önce verilen sertifikalar kayıtlı olmayabilir.';
+        status.textContent=t('s487');
         return;
       }
       if(!response.ok) throw Error('lookup');
       const data=await response.json();
       if(data.id!==id || data.registered!==true) throw Error('record');
-      const date=new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',year:'numeric',month:'long',day:'numeric'}).format(new Date(data.date));
-      const fields={person:data.name,course:data.course,instructor:data.instructor,date,score:data.score+' / '+data.total,number:data.id};
+      const date=new Intl.DateTimeFormat(lang,{timeZone:'Europe/Istanbul',year:'numeric',month:'long',day:'numeric'}).format(new Date(data.date));
+      const fields={person:data.name,course:t('course'),instructor:data.instructor,date,score:data.score+' / '+data.total,number:data.id};
       for(const [key,value] of Object.entries(fields)) document.getElementById(key).textContent=value;
-      status.textContent='Kayıt bulundu.';record.hidden=false;
+      status.textContent=t('s488');record.hidden=false;
     } catch {
-      status.textContent='Doğrulama hizmetine şu anda ulaşılamıyor. Bağlantınızı kontrol edip Doğrula düğmesine tekrar basın.';
+      status.textContent=t('s489');
     }
   }
   if(id) lookup();
+})();
 </script>
 </body></html>
