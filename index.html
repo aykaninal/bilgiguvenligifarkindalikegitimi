@@ -81,15 +81,33 @@
     .legend { margin:.9rem 0; font-size:.82rem }
     #finish { width:100% }
     .exam-name { font-size:.8rem; color:var(--muted); margin:.85rem 0 0; text-align:center; overflow-wrap:anywhere }
-    #result ul { padding-left:1.2rem }
-    #result li + li { margin-top:.4rem }
+    #review ul { padding-left:1.2rem }
+    #review li + li { margin-top:.4rem }
     #result-person,#retry,#timeout-notice { margin-top:.8rem }
     #certificate { margin-bottom:1.5rem }
     #art { display:block; width:100%; height:auto; border:1px solid var(--line) }
-    #social { margin:1.25rem 0; padding:1rem 0; border-top:1px solid var(--line) }
-    .share-platforms { display:flex; flex-wrap:wrap; gap:.55rem }
-    .share-platforms a[data-platform] { background:white; border:1px solid #aeb7bb; color:var(--ink) }
-    .share-platforms a[data-selected] { background:var(--brand-dark); border-color:var(--brand-dark); color:white }
+    .result-heading { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+    #results-title { margin:0 }
+    #social { display:flex; align-items:center; gap:.7rem; min-width:0 }
+    #share-heading { font-weight:650 }
+    @media(max-width:42rem) {
+      .result-heading,.result-heading #social { align-items:flex-start; gap:.5rem }
+      #results-title { font-size:clamp(1.2rem,4vw,1.6rem); padding-top:.45rem }
+      #social { flex:1 1 auto; justify-content:flex-end }
+      #share-heading { line-height:2.9rem }
+      #social .share-platforms { gap:.3rem; min-width:2.9rem; max-width:max-content }
+    }
+    .share-platforms { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center }
+    .share-platforms button { --mark:#4a363a; display:grid; place-items:center; flex:none; width:2.9rem; height:2.9rem; padding:0; border:1px solid #d6cbce; border-radius:.72rem; color:var(--mark); background:#fff }
+    .share-platforms svg { display:block; width:1.4rem; height:1.4rem; pointer-events:none }
+    .share-platforms [data-choice="linkedin"] { --mark:#0a66c2 }
+    .share-platforms [data-choice="instagram"] { --mark:#a52162 }
+    .share-platforms [data-choice="x"] { --mark:#131313 }
+    .share-platforms button:hover,.share-platforms button[aria-pressed="true"] { background:var(--mark); border-color:var(--mark); color:white }
+    .share-layout { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:1.25rem; align-items:start }
+    #share-preview { width:100%; height:auto; display:block; border:1px solid var(--line) }
+    #share-panel h4:focus { outline:none }
+    @media(max-width:700px) { .share-layout { grid-template-columns:1fr } }
     #share-panel { margin:1rem 0 0; padding:1rem; background:#f8f7f5; border-radius:.65rem }
     #share-platform-title { margin:0 0 .45rem }
     #share-status:empty { display:none }
@@ -100,9 +118,9 @@
     .credential-fields div { margin:.5rem 0 }
     .credential-fields dt { color:var(--muted); font-size:.9rem }
     .credential-fields dd { margin:0; overflow-wrap:anywhere }
-    #social textarea { resize:vertical }
+    #share-panel textarea { resize:vertical }
     .linkedin { background:#165d94 }
-    #social .certificate-actions { margin:.75rem 0 }
+    #share-panel .certificate-actions { margin:.75rem 0 }
     footer { padding:1.1rem 1rem; text-align:center; background:var(--brand-dark); color:white }
     footer span,footer a { display:block; font-size:.94rem }
     footer a { color:#8be6db; font-weight:700 }
@@ -429,49 +447,59 @@
       </aside></div>
     </section>
     <section id="results-page" hidden aria-labelledby="results-title">
-      <h1 class="page-heading" id="results-title" tabindex="-1">Sınav sonucun</h1>
+      <div class="result-heading">
+        <h1 class="page-heading" id="results-title" tabindex="-1">Sınav sonucun</h1>
+        <div id="social" hidden>
+          <span id="share-heading">Paylaş</span>
+          <div class="share-platforms" role="group" aria-labelledby="share-heading">
+            <button type="button" data-choice="linkedin" aria-label="LinkedIn’de paylaş" title="LinkedIn’de paylaş" aria-controls="share-panel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3ZM6.5 8.2a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.7c0-1.2 0-2.6-1.6-2.6s-1.9 1.3-1.9 2.6V19h-3V9.5h2.9v1.3h.04a3.18 3.18 0 0 1 2.87-1.58c3.05 0 3.69 2 3.69 4.53Z"/></svg></button>
+            <button type="button" data-choice="instagram" aria-label="Instagram’da paylaş" title="Instagram’da paylaş" aria-controls="share-panel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.1" y="3.1" width="17.8" height="17.8" rx="5" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke-width="2"/><circle cx="17.6" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg></button>
+            <button type="button" data-choice="x" aria-label="X’te paylaş" title="X’te paylaş" aria-controls="share-panel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.6L5.2 22H2.1l8.4-9.6L2.8 2H9l4.7 6.9L18.9 2Zm-1 18h1.8L8.2 3.9H6.3L17.9 20Z"/></svg></button>
+            <button type="button" data-choice="email" aria-label="E-postayla gönder" title="E-postayla gönder" aria-controls="share-panel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5" width="18.4" height="14" rx="2.2"/><path d="m3.5 6.3 8.5 6.5 8.5-6.5"/></svg></button>
+            <button type="button" id="print" data-choice="print" aria-label="Sertifikayı yazdır" title="Sertifikayı yazdır" aria-controls="share-panel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.3h10V8M6.5 17H4a1.4 1.4 0 0 1-1.4-1.4V10A2 2 0 0 1 4.6 8h14.8a2 2 0 0 1 2 2v5.6A1.4 1.4 0 0 1 20 17h-2.5"/><path d="M7 14.5h10v6H7zM17.7 11h.6"/></svg></button>
+            <button type="button" data-choice="save" aria-label="Sertifikayı kaydet" title="Sertifikayı kaydet" aria-controls="share-panel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M3.5 16.5v2.3a1.7 1.7 0 0 0 1.7 1.7h13.6a1.7 1.7 0 0 0 1.7-1.7v-2.3"/></svg></button>
+          </div>
+        </div>
+      </div>
       <p id="result-person"></p><p id="timeout-notice" hidden>30 dakika doldu. Süre içinde verdiğin yanıtlar değerlendirildi.</p>
       <div id="result"></div>
+      <div id="share-panel" hidden>
+        <h4 id="share-platform-title" tabindex="-1"></h4>
+        <div class="share-layout">
+          <img id="share-preview" width="1800" height="1200" alt="">
+          <div>
+            <p id="share-guide"></p>
+            <label for="caption" id="caption-label">Gönderi metni</label>
+            <textarea id="caption" rows="4" readonly></textarea>
+            <div class="certificate-actions">
+              <button type="button" id="native-file" hidden>Görseli ve metni cihazdan paylaş</button>
+              <button type="button" class="subtle" id="copy-image" hidden>Görseli kopyala</button>
+              <button type="button" class="subtle" id="copy">Metni kopyala</button>
+              <a class="action" id="open-platform" target="_blank" rel="noopener noreferrer" hidden></a>
+              <a class="action" id="eml" download hidden>Görselli e-posta taslağını indir</a>
+              <a class="action" id="png" download>PNG olarak kaydet</a>
+              <a class="action" id="pdf" download hidden>PDF olarak kaydet</a>
+            </div>
+            <p id="copy-status" role="status"></p>
+            <section id="profile-details" hidden aria-labelledby="profile-heading">
+              <h4 id="profile-heading">Eğitimi LinkedIn profilinde göster</h4>
+              <a class="action" id="profile-add" target="_blank" rel="noopener noreferrer">Lisanslar ve sertifikalara ekle</a>
+              <p>Açılan formda eğitim adını, veren kuruluşu, tarihi ve sertifika numaranı kontrol edip Kaydet’i seç.</p>
+              <details><summary>Kurslar bölümünde de göstermek istiyorum</summary>
+                <p>LinkedIn profilinde “Profil bölümü ekle” → “Önerilen” → “Kurs ekle” yolunu aç. Kurs adı olarak “Bilgi Güvenliği Farkındalık Eğitimi” yazıp kaydet.</p>
+                <a href="https://www.linkedin.com/in/me/" target="_blank" rel="noopener noreferrer">LinkedIn profilimi aç</a>
+              </details>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div id="review"></div>
       <button type="button" id="retry" hidden>Yeniden dene</button>
     </section>
   </main>
   <section id="certificate" aria-labelledby="certificate-title" hidden>
     <h2 id="certificate-title" tabindex="-1">Başarı sertifikan</h2>
     <img id="art" alt="" width="1800" height="1200">
-    <section id="social" aria-labelledby="share-heading" hidden>
-      <h3 id="share-heading">Sertifikanı paylaş veya indir</h3>
-      <p>LinkedIn için sertifika görselini kopyalayıp gönderiye yapıştırabilirsin. Instagram ve X için PNG, e-posta için PDF indir.</p>
-      <div class="share-platforms" role="group" aria-label="Sertifika paylaşımı ve indirme">
-        <a class="action" id="png" download>PNG indir</a>
-        <a class="action" id="pdf" download hidden>PDF indir</a>
-        <button class="subtle" type="button" id="copy-image" hidden>Sertifika görselini kopyala</button>
-        <a class="action" data-platform="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="action" data-platform="instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a class="action" data-platform="x" target="_blank" rel="noopener noreferrer">X</a>
-        <a class="action" data-platform="email">E-posta</a>
-        <button type="button" class="subtle" id="print">Yazdır</button>
-      </div>
-      <p id="image-copy-status" role="status"></p>
-      <div id="share-panel" hidden>
-        <h4 id="share-platform-title"></h4>
-        <p id="share-status" role="status"></p>
-        <p id="share-guide"></p>
-        <label for="caption" id="caption-label">Gönderi metni</label>
-        <textarea id="caption" rows="3" readonly></textarea>
-        <button class="subtle" id="copy" type="button">Metni kopyala</button>
-        <p id="copy-status" role="status"></p>
-        <details id="profile-details" hidden>
-          <summary>LinkedIn profilime sertifika olarak nasıl eklerim?</summary>
-          <p>Profilinde “Profil bölümü ekle” menüsünden “Lisanslar ve sertifikalar”ı seç. Açılan forma aşağıdaki bilgileri gir.</p>
-          <dl class="credential-fields">
-            <div><dt>Sertifika adı</dt><dd id="profile-title"></dd></div>
-            <div><dt>Sertifikayı veren</dt><dd id="profile-issuer"></dd></div>
-            <div><dt>Sertifikanın veriliş tarihi</dt><dd id="profile-date"></dd></div>
-            <div><dt>Sertifika numarası</dt><dd id="profile-number"></dd></div>
-          </dl>
-        </details>
-      </div>
-    </section>
     <p id="render-status" role="status"></p>
     <button type="button" class="restart" id="restart">Yeni katılımcıyla başla</button>
   </section>
@@ -635,15 +663,24 @@
       byId('issuer-preview').textContent = 'Sertifikayı veren: ' + issuerFor(byId('siontek-employee').checked).name;
     }
     const courseTitle = 'Bilgi Güvenliği Farkındalık Eğitimi';
+    const certificateStatement = [
+      'Çalışanlar için hazırlanan bilgi güvenliği farkındalık eğitimini tamamlamış',
+      've sınavı başarıyla geçerek bu sertifikayı almaya hak kazanmıştır.'
+    ];
     let attempt = null;
     let timer = null;
     let pdfObjectURL = null;
     let pngObjectURL = null;
-    const platformGuides = {
-      linkedin:'Sertifika görselini gönderiye yapıştır veya fotoğraf simgesinden PNG dosyanı ekle. Aykan İnal’ı etiketlemek için son satırdaki @aykaninal yerine @Aykan İnal yazıp listeden profilini seç.',
-      instagram:'Instagram’da Oluştur (+) ve ardından Gönderi seçeneğini aç. İndirilen PNG’yi seç.',
-      x:'X’te açılan gönderiye medya simgesinden indirilen PNG’yi ekle.',
-      email:'E-posta uygulamanda alıcıyı seç ve dosyayı ataç simgesinden ekle. Taslak açılmazsa e-postanı tarayıcıdan açıp aşağıdaki metni kopyalayabilirsin.'
+    let pngFile = null;
+    let draftURL = null;
+    let sharing = {};
+    const guides = {
+      linkedin:'LinkedIn taslağı metinle açılır. Sertifika görselini kopyalayıp gönderiye yapıştır veya PNG dosyasını fotoğraf olarak ekle. Etiket için son satırdaki @aykaninal yerine @Aykan İnal yazıp listeden profili seç.',
+      instagram:'PNG’yi kaydet. Instagram’da Oluştur → Gönderi adımında görseli seç ve paylaşım metnini açıklamaya yapıştır.',
+      x:'X taslağı metinle açılır. Sertifikayı eklemek için PNG’yi kaydet ve gönderideki medya simgesinden dosyayı seç.',
+      email:'Taslağı indirip .eml dosyalarını destekleyen e-posta uygulamanda aç. Metin ve sertifika görseli taslağa eklenmiştir. Alıcıyı seçerek gönderebilirsin.',
+      print:'Yazdırma önizlemesinde katılımcı adı, belge metni ve parafıyla sertifikanın tamamını görebilirsin.',
+      save:'PNG görselini veya tek sayfalık PDF belgesini cihazına kaydedebilirsin.'
     };
     function saveAttempt() {
       try { sessionStorage.setItem(storageKey, JSON.stringify(attempt)); }
@@ -671,6 +708,7 @@
     function showFeedback(missed) {
       const result = byId('result');
       result.textContent = '';
+      byId('review').textContent = '';
       const score = questions.length - missed.length;
       const summary = document.createElement('strong');
       summary.textContent = score + ' / ' + questions.length + ' doğru. ' + (score >= passMark
@@ -694,7 +732,7 @@
         item.append(link, ' — ' + q.explanation);
         list.appendChild(item);
       });
-      result.appendChild(list);
+      byId('review').appendChild(list);
     }
     function certificateImage(name, score, id, date, issuer) {
       const canvas = document.createElement('canvas');
@@ -760,19 +798,29 @@
       write('BAŞARI SERTİFİKASI',center,404,'600 32px Arial, sans-serif',wine);
       box(center-47,447,94,4,wine);
       fittedName();
-      write('Uzaktan çalışanlar için hazırlanan bilgi güvenliği eğitimini tamamlamış',center,729,'35px Arial, sans-serif',muted,1530);
-      write('ve sınavı başarıyla geçerek bu sertifikayı almaya hak kazanmıştır.',center,782,'35px Arial, sans-serif',muted,1530);
+      certificateStatement.forEach((line,i) => write(line,center,729+i*53,'35px Arial, sans-serif',muted,1530));
       ctx.textAlign = 'left';
       box(118,903,1560,2,'#d5cdc4');
-      write('SERTİFİKAYI VEREN',118,970,'600 22px Arial, sans-serif',muted);
-      write(issuer.name,118,1032,'bold 39px Georgia, serif',ink,725);
-      // Keep the printed name between the instructor label and the initials.
+      const labelBaseline = 953, valueBaseline = 1013;
+      const valueFont = 'bold 39px Georgia, serif';
+      const signatureCenter = 1045;
+      const columns = [
+        { x:118, align:'left', width:740, label:'SERTİFİKAYI VEREN', value:issuer.name },
+        { x:signatureCenter, align:'center', width:310, label:'EĞİTMEN', value:instructor },
+        { x:1320, align:'left', width:358, label:'SERTİFİKANIN VERİLİŞ TARİHİ', value:date }
+      ];
       ctx.save();
-      ctx.textAlign = 'center';
-      write('EĞİTMEN',1045,945,'600 22px Arial, sans-serif',muted);
-      write(instructor,1045,1004,'bold 39px Georgia, serif',ink);
-      ctx.translate(960,1021);
-      ctx.scale(0.8,0.8);
+      ctx.textBaseline = 'alphabetic';
+      columns.forEach(({x,align,width,label,value}) => {
+        ctx.textAlign = align;
+        write(label,x,labelBaseline,'600 22px Arial, sans-serif',muted,width);
+        write(value,x,valueBaseline,valueFont,ink,width);
+      });
+      ctx.restore();
+      const penScale = 0.76;
+      ctx.save();
+      ctx.translate(signatureCenter - 107 * penScale,1031);
+      ctx.scale(penScale,penScale);
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
       ctx.strokeStyle = '#174a9a';
@@ -787,8 +835,6 @@
       ctx.lineWidth = 1.65;
       ctx.stroke(new Path2D('M39 65 C63 60 118 49 160 42 C184 38 202 35 213 36'));
       ctx.restore();
-      write('SERTİFİKANIN VERİLİŞ TARİHİ',1320,970,'600 22px Arial, sans-serif',muted,360);
-      write(date,1320,1032,'bold 37px Georgia, serif',ink,365);
       box(118,1101,1560,2,'#d5cdc4');
       write(issuer.website,118,1150,'24px Arial, sans-serif',muted);
       ctx.textAlign = 'right';
@@ -853,19 +899,18 @@
           const canvas = certificateImage(attempt.name, score, award.id, date, issuer);
           const url = canvas.toDataURL('image/png');
           img.src = url;
-          img.alt = courseTitle + ' başarı sertifikası. ' + attempt.name + ', sınavı başarıyla geçerek bu sertifikayı almaya hak kazanmıştır. ' +
+          img.alt = courseTitle + ' başarı sertifikası. ' + attempt.name + '. ' + certificateStatement.join(' ') + ' ' +
             'Sertifikayı veren: ' + issuer.name + ' · ' + issuer.website + '. Eğitmen: ' + instructor + ' (A. İ. parafı). ' + score + '/20 doğru. Sertifikanın veriliş tarihi: ' + date + '. Sertifika numarası: ' + award.id;
           const pngData = Uint8Array.from(atob(url.slice(url.indexOf(',')+1)), char => char.charCodeAt(0));
-          pngObjectURL = URL.createObjectURL(new Blob([pngData],{type:'image/png'}));
-          byId('png').href = pngObjectURL;
-          byId('copy-image').hidden = !(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write);
           const fileName = award.id + '.png';
+          const pngBlob = new Blob([pngData],{type:'image/png'});
+          pngFile = typeof File === 'function' ? new File([pngBlob],fileName,{type:'image/png'}) : null;
+          pngObjectURL = URL.createObjectURL(pngBlob);
+          byId('png').href = pngObjectURL;
+          byId('share-preview').src = pngObjectURL;
+          byId('share-preview').alt = img.alt;
           byId('png').download = fileName;
-          byId('profile-title').textContent = courseTitle;
-          byId('profile-issuer').textContent = issuer.name;
-          byId('profile-date').textContent = date;
-          byId('profile-number').textContent = award.id;
-          prepareShareLinks(issuer.name, score, award.id);
+          prepareShareLinks(issuer.name, score, award);
           byId('social').hidden = false;
           byId('print').disabled = false;
           try {
@@ -951,6 +996,8 @@
       byId('exam-page').hidden = page!=='sinav';
       byId('results-page').hidden = page!=='sonuc';
       byId('certificate').hidden = true;
+      byId('social').hidden = true;
+      byId('share-panel').hidden = true;
       document.body.classList.remove('has-certificate');
       document.body.classList.toggle('exam-open',page==='sinav');
       clearInterval(timer);
@@ -1148,75 +1195,103 @@
       }
     }
 
-    const shareLinks = Array.from(document.querySelectorAll('[data-platform]'));
+    const choices = Array.from(document.querySelectorAll('[data-choice]'));
     function resetSharing() {
-      if (pngObjectURL) URL.revokeObjectURL(pngObjectURL);
-      if (pdfObjectURL) URL.revokeObjectURL(pdfObjectURL);
-      pngObjectURL = null;
-      byId('png').removeAttribute('href');
-      pdfObjectURL = null;
+      [pngObjectURL,pdfObjectURL,draftURL].forEach(url => { if (url) URL.revokeObjectURL(url); });
+      pngObjectURL = pdfObjectURL = draftURL = pngFile = null;
+      sharing = {};
+      ['png','pdf','eml','open-platform','profile-add'].forEach(id => byId(id).removeAttribute('href'));
+      byId('share-preview').removeAttribute('src');
       byId('pdf').hidden = true;
-      byId('pdf').removeAttribute('href');
       byId('social').hidden = true;
-      byId('image-copy-status').textContent = '';
-      byId('copy-image').hidden = true;
       byId('share-panel').hidden = true;
       byId('copy-status').textContent = '';
-      byId('profile-details').open = false;
-      shareLinks.forEach(link => {
-        link.removeAttribute('href');
-        link.removeAttribute('data-selected');
-        delete link.dataset.caption;
-      });
+      choices.forEach(button => button.setAttribute('aria-pressed','false'));
     }
-    function prepareShareLinks(issuer, score, number) {
+    function prepareShareLinks(issuer, score, award) {
       const summary = courseTitle + ' kapsamında sınavı ' + score + '/20 doğruyla tamamladım.';
-      const details = 'Sertifikayı veren: ' + issuer + '\nSertifika numaram: ' + number;
+      const details = 'Sertifikayı veren: ' + issuer + '\nSertifika numaram: ' + award.id;
       const caption = summary + '\n' + details + '\n#BilgiGüvenliği #Microsoft365';
-      const linkedinCaption = caption + '\n@aykaninal';
-      const emailBody = 'Merhaba,\n\n' + summary + '\n' + details + '\n\n' + attempt.name;
-      const mailSubject = courseTitle + ' – başarı sertifikası';
-      const destinations = {
-        linkedin:'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(linkedinCaption),
-        instagram:'https://www.instagram.com/',
-        x:'https://twitter.com/intent/tweet?text=' + encodeURIComponent(caption),
-        email:'mailto:?subject=' + encodeURIComponent(mailSubject) + '&body=' + encodeURIComponent(emailBody.replace(/\n/g,'\r\n'))
+      const linkedin = caption + '\n@aykaninal';
+      const description = attempt.name + '\n' + courseTitle + '\n' + details;
+      sharing = {
+        linkedin:{text:linkedin, url:'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(linkedin), action:'LinkedIn’de gönderi aç'},
+        instagram:{text:caption, url:'https://www.instagram.com/', action:'Instagram’ı aç'},
+        x:{text:caption, url:'https://twitter.com/intent/tweet?text=' + encodeURIComponent(caption), action:'X’te gönderi aç'},
+        email:{text:'Merhaba,\n\n' + summary + '\n' + details + '\n\n' + attempt.name},
+        print:{text:description}, save:{text:description}
       };
-      const captions = {linkedin:linkedinCaption, instagram:caption, x:caption, email:emailBody};
-      shareLinks.forEach(link => {
-        const key = link.dataset.platform;
-        link.href = destinations[key];
-        link.dataset.caption = captions[key];
+      const parts = dateParts(new Date(award.date));
+      const query = new URLSearchParams({
+        startTask:'CERTIFICATION_NAME', name:courseTitle, organizationName:issuer,
+        issueYear:parts.slice(0,4), issueMonth:String(Number(parts.slice(6,8))), certId:award.id
       });
+      byId('profile-add').href = 'https://www.linkedin.com/profile/add?' + query;
     }
-    function selectDestination(link) {
-      const key = link.dataset.platform;
-      const email = key === 'email';
-      const fileLink = email && !byId('pdf').hidden ? byId('pdf') : byId('png');
-      shareLinks.forEach(item => item.toggleAttribute('data-selected',item === link));
-      byId('share-platform-title').textContent = email ? 'E-posta taslağı' : link.textContent + ' paylaşımı';
-      byId('share-status').textContent = 'Eklenecek dosya: ' + fileLink.download;
-      byId('share-guide').textContent = platformGuides[key];
-      byId('caption-label').textContent = email ? 'E-posta metni' : 'Gönderi metni';
-      byId('caption').value = link.dataset.caption;
+    function emailDraft(text) {
+      const wrapped = base64 => base64.match(/.{1,76}/g).join('\r\n');
+      const encode = value => btoa(Array.from(new TextEncoder().encode(value), x => String.fromCharCode(x)).join(''));
+      const safe = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+      const id = attempt.award.id, related = 'cert-' + id, alternative = 'text-' + id;
+      const cid = id + '@sertifika';
+      const html = '<html><body><p>' + safe + '</p><img src="cid:' + cid + '" alt="Başarı sertifikası" width="720" style="max-width:100%;height:auto"></body></html>';
+      const mime = [
+        'X-Unsent: 1','MIME-Version: 1.0','Subject: =?UTF-8?B?' + encode(courseTitle) + '?=',
+        'Content-Type: multipart/related; boundary="' + related + '"','',
+        '--' + related,'Content-Type: multipart/alternative; boundary="' + alternative + '"','',
+        '--' + alternative,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',wrapped(encode(text)),
+        '--' + alternative,'Content-Type: text/html; charset=UTF-8','Content-Transfer-Encoding: base64','',wrapped(encode(html)),
+        '--' + alternative + '--','--' + related,'Content-Type: image/png; name="' + id + '.png"',
+        'Content-Transfer-Encoding: base64','Content-Disposition: inline; filename="' + id + '.png"',
+        'Content-ID: <' + cid + '>','',wrapped(byId('art').src.split(',')[1]),'--' + related + '--',''
+      ].join('\r\n');
+      return new Blob([mime],{type:'message/rfc822'});
+    }
+    function selectChoice(button) {
+      const key = button.dataset.choice, item = sharing[key];
+      if (!item) return;
+      choices.forEach(el => el.setAttribute('aria-pressed',String(button===el)));
+      byId('share-platform-title').textContent = button.getAttribute('aria-label');
+      byId('share-guide').textContent = guides[key];
+      byId('caption-label').textContent = {email:'E-posta metni',print:'Belge bilgileri',save:'Belge bilgileri'}[key] || 'Gönderi metni';
+      byId('caption').value = item.text;
+      const external = byId('open-platform');
+      external.hidden = !item.url;
+      if (item.url) { external.href = item.url; external.textContent = item.action; }
+      else external.removeAttribute('href');
       byId('profile-details').hidden = key !== 'linkedin';
-      byId('profile-details').open = false;
+      byId('copy-image').hidden = key !== 'linkedin' || !(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write);
+      byId('native-file').hidden = true;
+      if (['linkedin','instagram','x','email'].includes(key) && pngFile && navigator.share && navigator.canShare) {
+        try { byId('native-file').hidden = !navigator.canShare({files:[pngFile],text:item.text}); } catch (_) {}
+      }
+      const eml = byId('eml');
+      eml.hidden = key !== 'email';
+      if (key==='email' && !draftURL) {
+        draftURL = URL.createObjectURL(emailDraft(item.text));
+        eml.href = draftURL; eml.download = attempt.award.id + '.eml';
+      }
       byId('copy-status').textContent = '';
       byId('share-panel').hidden = false;
+      byId('share-platform-title').focus();
+      if (key==='print') window.print();
     }
-    // A normal link opens the chosen service even when the OS share sheet has no matching app.
-    shareLinks.forEach(link => link.addEventListener('click',() => selectDestination(link)));
-    byId('copy-image').addEventListener('click',async () => {
+    choices.forEach(button => button.addEventListener('click',() => selectChoice(button)));
+    byId('native-file').addEventListener('click',async () => {
+      const status = byId('copy-status');
       try {
-        const source = byId('png').href;
-        const png = fetch(source).then(response => response.blob());
-        await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);
-        byId('image-copy-status').textContent = 'Sertifika görseli kopyalandı. LinkedIn düğmesini seç, ardından gönderi alanına yapıştır (Windows: Ctrl+V, Mac: ⌘V).';
+        await navigator.share({files:[pngFile],text:byId('caption').value});
+        status.textContent = 'Dosya ve metin cihazın paylaşım menüsüne iletildi.';
       } catch (error) {
-        byId('image-copy-status').textContent = 'Görsel kopyalanamadı. PNG indir düğmesini kullanıp dosyayı LinkedIn’de fotoğraf olarak ekleyebilirsin.';
+        status.textContent = error.name==='AbortError' ? 'Paylaşım iptal edildi.' : 'Dosya paylaşılamadı. PNG olarak kaydedip seçtiğin uygulamada ekleyebilirsin.';
       }
     });
-    byId('print').addEventListener('click',() => window.print());
+    byId('copy-image').addEventListener('click',async () => {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({'image/png':fetch(pngObjectURL).then(response=>response.blob())})]);
+        byId('copy-status').textContent = 'Görsel kopyalandı. LinkedIn gönderisine yapıştırabilirsin.';
+      } catch (_) { byId('copy-status').textContent = 'Görsel kopyalanamadı. PNG olarak kaydedip dosyayı ekleyebilirsin.'; }
+    });
     byId('copy').addEventListener('click', async () => {
       const caption = byId('caption');
       try {
