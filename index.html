@@ -643,7 +643,7 @@
     }
     const courseTitle = 'Bilgi Güvenliği Farkındalık Eğitimi';
     const certificateStatement = [
-      courseTitle + '’ni ve bitirme sınavını',
+      instructor + ' tarafından verilen ' + courseTitle + '’ni ve bitirme sınavını',
       'başarıyla tamamlayarak bu sertifikayı almaya hak kazanmıştır.'
     ];
     let attempt = null;
@@ -724,6 +724,11 @@
         if (maxWidth) ctx.fillText(text,x,y,maxWidth);
         else ctx.fillText(text,x,y);
       }
+      function writeRecipient(lines, size) {
+        const baseline = lines.length === 1 ? 590 : 526;
+        write('Sayın',center,baseline-size-18,'italic 38px Georgia, serif',muted);
+        lines.forEach((line,i) => write(line,center,baseline+i*(size+28),'bold ' + size + 'px Georgia, serif',ink,1525));
+      }
       function fittedName() {
         const parts = name.split(' ');
         let size = 104;
@@ -737,13 +742,12 @@
             else lines[last] = next;
           }
           if (lines.length <= 2 && lines.every(line => ctx.measureText(line).width <= 1525)) {
-            const y = lines.length === 1 ? 590 : 530;
-            lines.forEach((line,i) => write(line,center,y+i*(size+7),ctx.font,ink));
+            writeRecipient(lines,size);
             return;
           }
           size -= 3;
         }
-        write(name,center,590,'bold 44px Georgia, serif',ink,1525);
+        writeRecipient([name],44);
       }
       box(0,0,1800,1200,'#ffffff');
       box(0,0,22,1200,wine);
@@ -767,9 +771,8 @@
       ctx.textAlign='left';
       box(118,205,1560,2,'#ded9d5');
       ctx.textAlign = 'center';
-      write(courseTitle,center,335,'76px Georgia, serif',ink,1540);
-      write('BAŞARI SERTİFİKASI',center,404,'600 32px Arial, sans-serif',wine);
-      box(center-47,447,94,4,wine);
+      write('BAŞARI SERTİFİKASI',center,326,'bold 76px Georgia, serif',wine,1540);
+      box(center-47,357,94,4,wine);
       fittedName();
       certificateStatement.forEach((line,i) => write(line,center,729+i*53,'35px Arial, sans-serif',muted,1530));
       ctx.textAlign = 'left';
@@ -873,7 +876,7 @@
           const url = canvas.toDataURL('image/png');
           img.src = url;
           const issuerText = issuer.name ? 'Sertifikayı veren: ' + issuer.name + ' · ' : '';
-          img.alt = courseTitle + ' başarı sertifikası. ' + attempt.name + '. ' + certificateStatement.join(' ') + ' ' +
+          img.alt = 'Başarı Sertifikası. Sayın ' + attempt.name + ', ' + certificateStatement.join(' ') + ' ' +
             issuerText + issuer.website + '. Eğitmen: ' + instructor + ' (A. İ. parafı). ' + score + '/20 doğru. Sertifikanın veriliş tarihi: ' + date + '. Sertifika numarası: ' + award.id;
           const pngData = Uint8Array.from(atob(url.slice(url.indexOf(',')+1)), char => char.charCodeAt(0));
           const fileName = award.id + '.png';
