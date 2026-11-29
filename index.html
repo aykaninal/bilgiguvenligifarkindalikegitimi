@@ -305,7 +305,7 @@
         <label for="full-name">Ad soyad</label>
         <input id="full-name" type="text" maxlength="100" autocomplete="name" placeholder="Örn. Deniz Yılmaz" required>
         <label class="entry-check"><input type="checkbox" id="siontek-employee" autocomplete="off" aria-describedby="issuer-preview"><span>Siontek çalışanıyım</span></label>
-        <p id="issuer-preview" aria-live="polite">Sertifikayı veren: Aykan İnal</p>
+        <p id="issuer-preview" aria-live="polite">Eğitmen: Aykan İnal</p>
         <label class="entry-check"><input type="checkbox" id="time-consent" required><span>Sınavın 30 dakika sürdüğünü ve başladıktan sonra sayacın işlemeye devam edeceğini biliyorum.</span></label>
         <div class="entry-actions"><button id="start-exam" type="submit" disabled>Sınava Başla</button></div>
       </form>
@@ -632,13 +632,14 @@
     const quiz = byId('quiz');
     const fields = Array.from(quiz.querySelectorAll('fieldset'));
     const instructor = 'Aykan İnal';
-    const personalIssuer = {name:instructor, logo:byId('personal-brand'), website:'www.aykaninal.com.tr'};
+    const personalIssuer = {name:null, logo:byId('personal-brand'), website:'www.aykaninal.com.tr'};
     const companyIssuer = {name:'Siontek Bilgi Teknolojileri Ltd. Şti.', logo:byId('siontek-brand'), website:'www.siontek.io'};
     function issuerFor(isEmployee) {
       return isEmployee ? companyIssuer : personalIssuer;
     }
     function updateIssuerPreview() {
-      byId('issuer-preview').textContent = 'Sertifikayı veren: ' + issuerFor(byId('siontek-employee').checked).name;
+      const issuer = issuerFor(byId('siontek-employee').checked);
+      byId('issuer-preview').textContent = issuer.name ? 'Sertifikayı veren: ' + issuer.name : 'Eğitmen: ' + instructor;
     }
     const courseTitle = 'Bilgi Güvenliği Farkındalık Eğitimi';
     const certificateStatement = [
@@ -775,12 +776,12 @@
       box(118,903,1560,2,'#d5cdc4');
       const labelBaseline = 953, valueBaseline = 1013;
       const valueFont = 'bold 39px Georgia, serif';
-      const signatureCenter = 1045;
+      const signatureCenter = issuer.name ? 1045 : 510;
       const columns = [
-        { x:118, align:'left', width:740, label:'SERTİFİKAYI VEREN', value:issuer.name },
         { x:signatureCenter, align:'center', width:310, label:'EĞİTMEN', value:instructor },
-        { x:1320, align:'left', width:358, label:'SERTİFİKANIN VERİLİŞ TARİHİ', value:date }
+        { x:issuer.name ? 1320 : 1290, align:issuer.name ? 'left' : 'center', width:358, label:'SERTİFİKANIN VERİLİŞ TARİHİ', value:date }
       ];
+      if (issuer.name) columns.unshift({ x:118, align:'left', width:740, label:'SERTİFİKAYI VEREN', value:issuer.name });
       ctx.save();
       ctx.textBaseline = 'alphabetic';
       columns.forEach(({x,align,width,label,value}) => {
@@ -871,8 +872,9 @@
           const canvas = certificateImage(attempt.name, score, award.id, date, issuer);
           const url = canvas.toDataURL('image/png');
           img.src = url;
+          const issuerText = issuer.name ? 'Sertifikayı veren: ' + issuer.name + ' · ' : '';
           img.alt = courseTitle + ' başarı sertifikası. ' + attempt.name + '. ' + certificateStatement.join(' ') + ' ' +
-            'Sertifikayı veren: ' + issuer.name + ' · ' + issuer.website + '. Eğitmen: ' + instructor + ' (A. İ. parafı). ' + score + '/20 doğru. Sertifikanın veriliş tarihi: ' + date + '. Sertifika numarası: ' + award.id;
+            issuerText + issuer.website + '. Eğitmen: ' + instructor + ' (A. İ. parafı). ' + score + '/20 doğru. Sertifikanın veriliş tarihi: ' + date + '. Sertifika numarası: ' + award.id;
           const pngData = Uint8Array.from(atob(url.slice(url.indexOf(',')+1)), char => char.charCodeAt(0));
           const fileName = award.id + '.png';
           const pngBlob = new Blob([pngData],{type:'image/png'});
@@ -1190,7 +1192,7 @@
     }
     function prepareShareLinks(issuer, score, award) {
       const summary = courseTitle + ' kapsamında sınavı ' + score + '/20 doğruyla tamamladım.';
-      const details = 'Sertifikayı veren: ' + issuer + '\nSertifika numaram: ' + award.id;
+      const details = (issuer ? 'Sertifikayı veren: ' + issuer : 'Eğitmen: ' + instructor) + '\nSertifika numaram: ' + award.id;
       shareCaption = summary + '\n' + details + '\n#BilgiGüvenliği #Microsoft365 @aykaninal';
       byId('share-instagram').href = 'https://www.instagram.com/create/select/';
       draftURL = URL.createObjectURL(emailDraft('Merhaba,\n\n' + shareCaption + '\n\n' + attempt.name));
@@ -1198,9 +1200,10 @@
       byId('eml').download = award.id + '.eml';
       const parts = dateParts(new Date(award.date));
       const query = new URLSearchParams({
-        startTask:'CERTIFICATION_NAME', name:courseTitle, organizationName:issuer,
+        startTask:'CERTIFICATION_NAME', name:courseTitle,
         issueYear:parts.slice(0,4), issueMonth:String(Number(parts.slice(6,8))), certId:award.id
       });
+      if (issuer) query.set('organizationName',issuer);
       byId('profile-add').href = 'https://www.linkedin.com/profile/add?' + query;
     }
     function emailDraft(text) {
