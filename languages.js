@@ -623,6 +623,7 @@ const CourseLanguage = (() => {
     document.documentElement.lang = lang;
     document.documentElement.removeAttribute('data-language-pending');
     const toggle = document.getElementById('language-toggle');
+    toggle.lang = lang;
     toggle.textContent = names[lang] + ' ▾';
     toggle.setAttribute('aria-label',chooserTitles[lang]+' · '+names[lang]);
     toggle.onclick = () => pick(lang,false);
