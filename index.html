@@ -1328,12 +1328,16 @@ License: OFL-1.1
       format.formatToParts(date).forEach(part => { parts[part.type] = part.value; });
       return parts.year + parts.day + parts.month + parts.hour + parts.minute;
     }
-    function issueAward() {
+    const awardIdPattern = /^(?:(?:AYKN|[BCÇDFGĞHJKLMNPQRSŞTVWXYZ]{1,100})-)?\d{12}-[A-F0-9]{8}$/u;
+    function issueAward(name) {
+      const firstName = name.trim().split(/\s+/u)[0].normalize('NFC').toLocaleUpperCase('tr-TR');
+      const prefix = Array.from(firstName, letter => 'ÇĞŞ'.includes(letter) ? letter : letter.normalize('NFD')[0])
+        .join('').replace(/[^BCÇDFGĞHJKLMNPQRSŞTVWXYZ]/gu,'').slice(0,100);
       const now = new Date();
       const bytes = new Uint8Array(4);
       crypto.getRandomValues(bytes);
       const suffix = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
-      return { id:'AYKN-' + dateParts(now) + '-' + suffix, date:now.toISOString() };
+      return { id:[prefix,dateParts(now),suffix].filter(Boolean).join('-'), date:now.toISOString() };
     }
     function missedQuestions() {
       return questions.filter(q => attempt.answers[q.name] !== q.answer);
@@ -1691,7 +1695,7 @@ License: OFL-1.1
       attempt.expired = expired;
       const passed = questions.length - missedQuestions().length >= passMark;
       attempt.phase = passed ? 'passed' : 'failed';
-      if (passed) attempt.award = issueAward();
+      if (passed) attempt.award = issueAward(attempt.name);
       saveAttempt();
       goTo('sonuc');
     }
@@ -1834,7 +1838,7 @@ License: OFL-1.1
         if(input.checked) attempt.answers[input.name]=input.value;
       }));
       if(raw.phase==='passed') {
-        if(raw.award && /^AYKN-\d{12}-[A-F0-9]{8}$/.test(raw.award.id) && Number.isFinite(Date.parse(raw.award.date)) && questions.length-missedQuestions().length>=passMark) {
+        if(raw.award && awardIdPattern.test(raw.award.id) && Number.isFinite(Date.parse(raw.award.date)) && questions.length-missedQuestions().length>=passMark) {
           attempt.award=raw.award;
           if (raw.linkedinCourse==='pending') attempt.linkedinCourse='pending';
         }
@@ -1878,8 +1882,11 @@ License: OFL-1.1
       const wrapped = base64 => base64.match(/.{1,76}/g).join('\r\n');
       const encode = value => btoa(Array.from(new TextEncoder().encode(value), x => String.fromCharCode(x)).join(''));
       const safe = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
-      const id = attempt.award.id, related = 'cert-' + id, alternative = 'text-' + id;
-      const cid = id + '@sertifika';
+      const id = attempt.award.id;
+      const mimeId = id.split('-').slice(-2).join('-');
+      const related = 'cert-' + mimeId, alternative = 'text-' + mimeId;
+      const cid = mimeId + '@sertifika';
+      const fileName = "UTF-8''" + encodeURIComponent(id + '.png');
       const html = '<html><body><p>' + safe + '</p><img src="cid:' + cid + '" alt="Başarı sertifikası" width="720" style="max-width:100%;height:auto"></body></html>';
       const mime = [
         'X-Unsent: 1','MIME-Version: 1.0','Subject: =?UTF-8?B?' + encode(courseTitle) + '?=',
@@ -1887,8 +1894,8 @@ License: OFL-1.1
         '--' + related,'Content-Type: multipart/alternative; boundary="' + alternative + '"','',
         '--' + alternative,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',wrapped(encode(text)),
         '--' + alternative,'Content-Type: text/html; charset=UTF-8','Content-Transfer-Encoding: base64','',wrapped(encode(html)),
-        '--' + alternative + '--','--' + related,'Content-Type: image/png; name="' + id + '.png"',
-        'Content-Transfer-Encoding: base64','Content-Disposition: inline; filename="' + id + '.png"',
+        '--' + alternative + '--','--' + related,'Content-Type: image/png; name*=' + fileName,
+        'Content-Transfer-Encoding: base64','Content-Disposition: inline; filename*=' + fileName,
         'Content-ID: <' + cid + '>','',wrapped(byId('art').src.split(',')[1]),'--' + related + '--',''
       ].join('\r\n');
       return new Blob([mime],{type:'message/rfc822'});
