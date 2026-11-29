@@ -1006,7 +1006,7 @@
       }
       if(page!=='giris' || attempt) byId(headings[page]).focus();
       window.scrollTo(0,0);
-      showCourseOfferOnReturn();
+      showCourseOffer(true);
     }
     function getName() {
       const input = byId('full-name');
@@ -1248,12 +1248,12 @@
       } finally { clearTimeout(deadline); }
     }
 
-    function showCourseOfferOnReturn() {
+    function showCourseOffer(focusTitle = false) {
       const offer = byId('course-offer');
-      if (document.hidden || byId('results-page').hidden || !offer.hidden ||
+      if (byId('results-page').hidden || !offer.hidden ||
           attempt?.phase!=='passed' || attempt.linkedinCourse!=='pending') return;
       offer.hidden = false;
-      byId('course-offer-title').focus();
+      if (focusTitle && !document.hidden) byId('course-offer-title').focus();
     }
     function dismissCourseOffer() {
       delete attempt.linkedinCourse;
@@ -1267,9 +1267,7 @@
       byId('profile-course').open = true;
       try { navigator.clipboard?.writeText(courseTitle).catch(()=>{}); } catch (_) {}
     });
-    window.addEventListener('focus',showCourseOfferOnReturn);
-    window.addEventListener('pageshow',showCourseOfferOnReturn);
-    document.addEventListener('visibilitychange',showCourseOfferOnReturn);
+    window.addEventListener('pageshow',() => showCourseOffer(true));
 
     async function shareCard(platform) {
       if (!certificatePNG || !attempt?.award) return;
@@ -1303,7 +1301,8 @@
           if (shareTab) shareTab.location.replace(targets.linkedin);
           attempt.linkedinCourse = 'pending';
           saveAttempt();
-          if (!shareTab) window.location.assign(targets.linkedin);
+          if (shareTab) showCourseOffer();
+          else window.location.assign(targets.linkedin);
           status.textContent = 'LinkedIn’de gönderini yayımladıktan sonra bu sayfaya dönebilirsin.';
         } else {
           window.location.assign(targets[platform]);
