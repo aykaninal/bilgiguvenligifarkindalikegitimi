@@ -6,7 +6,7 @@
   <meta name="description" content="Uzaktan çalışanlar için Windows Hello, Microsoft 365, Teams, SharePoint, OneDrive ve Passbolt güvenlik eğitimi. 30 soruluk sınav ve kişiye özel başarı sertifikası.">
   <title>Uzaktan çalışırken bilgi güvenliği · Aykan İnal</title>
   <style>
-    :root { color-scheme:light; --brand-dark:#531112; --ink:#31272a; --muted:#4d627b; --line:#d8e2ed; --accent:#007a73; --mint:#e9f8f6; --bg:#f3f6fa; --wide:1170px }
+    :root { color-scheme:light; --brand-dark:#531112; --ink:#31272a; --muted:#4d627b; --line:#d8e2ed; --accent:#852038; --accent-soft:#f8eef1; --accent-border:#a56473; --bg:#f3f6fa; --wide:1170px }
     * { box-sizing:border-box }
     html { scroll-padding-top:1rem }
     body { margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--bg); color:var(--ink); font:1rem/1.55 "Atkinson Hyperlegible Next","Segoe UI",Arial,sans-serif }
@@ -38,8 +38,11 @@
     .entry-check { display:flex; align-items:baseline; gap:.65rem }
     .entry-check input { width:1.15rem; height:1.15rem; flex:none; margin:0; align-self:flex-start; margin-top:.22rem; accent-color:var(--accent) }
     button,.action { display:inline-flex; align-items:center; justify-content:center; font:inherit; font-weight:650; line-height:1.3; border:1px solid transparent; padding:.75rem 1rem; border-radius:.55rem; background:var(--accent); color:white; text-decoration:none; cursor:pointer }
+    :where(button:not(:disabled),.action):hover { background:var(--brand-dark) }
     button:disabled { opacity:.48; cursor:default }
-    .subtle,.restart,#next { background:white; color:var(--ink); border-color:var(--line) }
+    .subtle,.restart,#next { background:white; color:var(--accent); border-color:var(--accent-border) }
+    .subtle:hover:not(:disabled),.restart:hover:not(:disabled),#next:hover:not(:disabled) { background:var(--accent-soft); color:var(--brand-dark) }
+    #jumps button:not(.answered):hover { background:var(--accent-soft); border-color:var(--accent-border) }
     .entry-actions,.certificate-actions,.step-actions,.course-nav { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem }
     .entry-actions,.certificate-actions { margin-top:1.2rem }
     .course-nav,.step-actions { justify-content:space-between }
@@ -50,18 +53,18 @@
     summary { cursor:pointer; font-weight:650; padding:.9rem 0 }
     .product { color:var(--accent); margin-right:1em }
     .lesson-body { max-width:75ch; padding:.25rem 0 }
-    .lesson .scene,#result:not(:empty) { background:var(--mint); padding:.8rem 1rem; border-radius:.45rem }
+    .lesson .scene,#result:not(:empty) { background:var(--accent-soft); padding:.8rem 1rem; border-radius:.45rem }
     .exam-layout { display:grid; grid-template-columns:minmax(0,2.45fr) minmax(270px,1fr); align-items:start; gap:1.2rem }
     .question-card,.question-sidebar { padding:clamp(1rem,2.2vw,1.65rem) }
     .exam-status { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem }
     #position { color:var(--muted) }
-    #category { padding:.2rem .7rem; background:#dff7f2; color:#006860; border-radius:2rem; font-size:.84rem; font-weight:700 }
+    #category { padding:.2rem .7rem; background:var(--accent-soft); color:var(--accent); border-radius:2rem; font-size:.84rem; font-weight:700 }
     #quiz fieldset { padding:0; margin:0; min-width:0; border:0 }
     #quiz legend { padding:0; max-width:100%; font-size:clamp(1.18rem,2.3vw,1.5rem); line-height:1.35; font-weight:700; margin:0 0 .7rem }
     #quiz label { display:flex; position:relative; align-items:center; gap:.8rem; min-height:3.7rem; padding:.8rem 1rem; margin:.65rem 0; background:white; border:1.5px solid var(--line); border-radius:.75rem; cursor:pointer }
-    #quiz label:hover { border-color:#8ba8bc }
-    #quiz label.selected { background:#edf9f6; border-color:var(--accent) }
-    #quiz label:focus-within { outline:2px solid #006766; outline-offset:1px }
+    #quiz label:hover { border-color:var(--accent-border) }
+    #quiz label.selected { background:var(--accent-soft); border-color:var(--accent) }
+    #quiz label:focus-within { outline:2px solid var(--accent); outline-offset:1px }
     #quiz input { position:absolute; width:1px; height:1px; opacity:0 }
     .letter { display:inline-flex; flex:none; align-items:center; justify-content:center; width:1.85rem; height:1.85rem; border-radius:50%; background:#e0e7ef; font-weight:700 }
     .selected .letter,#jumps button.answered { background:var(--accent); color:white }
@@ -133,7 +136,7 @@
     #course-offer h2 { font-size:1.2rem }
     footer { padding:1.1rem 1rem; text-align:center; background:var(--brand-dark); color:white }
     footer span,footer a { display:block; font-size:.94rem }
-    footer a { color:#8be6db; font-weight:700 }
+    footer a { color:#ffe4dd; font-weight:700 }
     @media(max-width:760px) {
       .exam-layout { grid-template-columns:1fr; gap:.8rem }
       .topbar { min-height:56px; gap:.55rem }
@@ -172,7 +175,7 @@
     .practice input { margin-right:.55rem; accent-color:var(--accent) }
     .practice button { margin-top:.5rem }
     .practice p { margin:.4rem 0 0 }
-    .lesson-complete { color:var(--accent); margin-left:.5rem; font-size:.83rem }
+    .lesson-complete { color:#146345; margin-left:.5rem; font-size:.83rem }
     .exam-facts { display:flex; gap:0; padding:.8rem .25rem; margin:1rem 0; border-block:1px solid #e5e2df; }
     .exam-facts div { flex:1; padding:0 .6rem; border-right:1px solid #e5e2df }
     .exam-facts div:first-child { padding-left:0 }
@@ -521,11 +524,11 @@ License: OFL-1.1
         <section id="training-card" aria-labelledby="training-title">
           <div class="training-intro">
             <h1 id="training-title" tabindex="-1">Bilgi güvenliği eğitimleri</h1>
-            <p>Uzaktan çalışırken karşılaşabileceğin sekiz senaryo. Bir konuyu seçerek eğitimini açabilirsin.</p>
+            <p>15 kısa modülde günlük iş hayatından örnekler ve alıştırmalar var. Başlamak için bir konu seç.</p>
           </div>
           <div class="training-body">
-            <div class="progress-line"><label for="learning-meter">Eğitim ilerlemen</label><span id="learning-label" role="status">0 / 8 modül tamamlandı.</span></div>
-            <progress class="training-progress" id="learning-meter" value="0" max="8"></progress>
+            <div class="progress-line"><label for="learning-meter">Eğitim ilerlemen</label><span id="learning-label" role="status">0 / 15 modül tamamlandı.</span></div>
+            <progress class="training-progress" id="learning-meter" value="0" max="15"></progress>
             <div class="modules">
 <details id="konu-windows" class="lesson">
   <summary><span class="product">Windows Hello</span><span>İş bilgisayarını açarken</span></summary>
@@ -641,6 +644,125 @@ License: OFL-1.1
     <form class="practice" data-key="bildirim" data-answer="0">
       <fieldset><legend>BT’ye bir olay bildirirken hangi bilgileri eklersin?</legend><label><input type="radio" name="practice-bildirim" value="0" required>Olayın yaklaşık saati, ilgili iş hesabı ve yaptığım işlem.</label>
 <label><input type="radio" name="practice-bildirim" value="1" required>Parolam ve gelen tek kullanımlık doğrulama kodu.</label></fieldset>
+      <button type="submit">Yanıtı kontrol et</button><p role="status"></p>
+    </form>
+  </div>
+</details>
+<details id="konu-sms-qr" class="lesson">
+  <summary><span class="product">SMS ve QR kodları</span><span>Telefonda bir bağlantı açarken</span></summary>
+  <div class="lesson-body">
+    <p class="scene">Telefonuna “Paketin teslim edilemedi” mesajı geldi. Başka bir gün, katıldığın etkinliğin programını açan QR kod seni bir oturum açma sayfasına götürdü.</p>
+    <p>Önce talebi düşün. Paket takibi ya da herkese açık bir program için senden hangi bilgiler isteniyor? Beklenmedik bir ödeme veya iş parolası talebi görürsen sayfayı kapat. Kargoyu zaten kullandığın uygulamadan, etkinlik programını organizatörün duyurduğu adresten kontrol et.</p>
+    <p>QR kodun açacağı adresi önizle. Tanıdık bir logo veya adresin HTTPS ile başlaması, sayfayı kimin yönettiğini tek başına doğrulamaz.</p>
+    <p class="source"><a href="https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information" target="_blank" rel="noopener noreferrer">FTC · QR kodlarla gelen dolandırıcılık girişimleri</a></p>
+    <form class="practice" data-key="sms-qr" data-answer="1">
+      <fieldset><legend>Etkinlik afişindeki QR kod iş hesabınla giriş istiyor. Programı nasıl bulursun?</legend>
+        <label><input type="radio" name="practice-sms-qr" value="0" required>Parolamı girdikten sonra adresi kontrol ederim.</label>
+        <label><input type="radio" name="practice-sms-qr" value="1" required>Organizatörün resmi duyurusundaki bağlantıyı kullanırım.</label>
+        <label><input type="radio" name="practice-sms-qr" value="2" required>Sayfada etkinliğin logosu varsa giriş yaparım.</label>
+      </fieldset>
+      <button type="submit">Yanıtı kontrol et</button><p role="status"></p>
+    </form>
+  </div>
+</details>
+<details id="konu-cihaz-kayip" class="lesson">
+  <summary><span class="product">Kayıp cihaz ve USB bellek</span><span>Sana ait bir cihaz kaybolduğunda veya bir bellek bulduğunda</span></summary>
+  <div class="lesson-body">
+    <p class="scene">Trenden indikten sonra iş telefonunun yanında olmadığını fark ettin. Ofise vardığında ise toplantı masasının üzerinde sahipsiz bir USB bellek gördün.</p>
+    <p>Kayıp iş cihazını fark ettiğin anda bilinen destek kanalından BT’ye bildir. Cihaz türünü, en son nerede ve ne zaman gördüğünü söyle. Kayıp eşya bürosuna da başvurabilirsin. Cihazın sonradan bulunursa aynı destek kaydını güncelle.</p>
+    <p>Bulduğun belleği sahibini öğrenmek amacıyla bilgisayara takma. Bulunduğu yeri belirterek yetkili kişiye teslim et.</p>
+    <p class="source"><a href="https://www.ncsc.gov.uk/sites/default/files/pdfs/publication/end-user-devices-advice-end-users.pdf" target="_blank" rel="noopener noreferrer">NCSC · İş cihazlarını güvenli kullanma</a></p>
+    <form class="practice" data-key="cihaz-kayip" data-answer="2">
+      <fieldset><legend>İş telefonun takside kalmış olabilir. Sürücüye ulaşmaya çalışırken ne yaparsın?</legend>
+        <label><input type="radio" name="practice-cihaz-kayip" value="0" required>Sürücü dönene kadar kurumla iletişime geçmem.</label>
+        <label><input type="radio" name="practice-cihaz-kayip" value="1" required>Telefon kilitliyse ertesi günü beklerim.</label>
+        <label><input type="radio" name="practice-cihaz-kayip" value="2" required>Kayıp cihazı hemen BT’ye bildirir, son gördüğüm yeri ve saati paylaşırım.</label>
+      </fieldset>
+      <button type="submit">Yanıtı kontrol et</button><p role="status"></p>
+    </form>
+  </div>
+</details>
+<details id="konu-ortak-ortam" class="lesson">
+  <summary><span class="product">Ortak çalışma alanları</span><span>Ekranı, kâğıdı ve konuşmayı korurken</span></summary>
+  <div class="lesson-body">
+    <p class="scene">Ortak ofiste bir çalışan listesi yazdırıyorsun. Yazıcı koridorun sonunda ve o sırada bir müşteri seni telefondan arıyor.</p>
+    <p>Yazdırmayı cihazın başında başlat veya varsa kişisel kodla baskıyı serbest bırak. Sayfaları hemen al. Bilgisayarından ayrılırken ekranı kilitle. Dönüşte listenin ekranda oturduğun yerin arkasından okunup okunmadığına bak.</p>
+    <p>Müşteri kişisel veya mali bilgileri görüşmek istiyorsa özel bir alana geç ya da görüşmeyi başka bir saate al. Kulaklığın olsa da çevredekiler senin söylediklerini duyabilir.</p>
+    <p class="source"><a href="https://www.ncsc.gov.uk/sites/default/files/pdfs/publication/end-user-devices-advice-end-users.pdf" target="_blank" rel="noopener noreferrer">NCSC · Ortak alanlarda iş cihazları</a></p>
+    <form class="practice" data-key="ortak-ortam" data-answer="0">
+      <fieldset><legend>Ortak masada otururken müşteri ödeme ayrıntılarını sordu. Nasıl yanıt verirsin?</legend>
+        <label><input type="radio" name="practice-ortak-ortam" value="0" required>Özel bir alana geçince konuşmayı öneririm.</label>
+        <label><input type="radio" name="practice-ortak-ortam" value="1" required>Müşterinin adını söylemeden ödeme bilgilerini okurum.</label>
+        <label><input type="radio" name="practice-ortak-ortam" value="2" required>Kamerayı kapatıp aynı masada konuşurum.</label>
+      </fieldset>
+      <button type="submit">Yanıtı kontrol et</button><p role="status"></p>
+    </form>
+  </div>
+</details>
+<details id="konu-yapay-zeka" class="lesson">
+  <summary><span class="product">Yapay zekâ araçları</span><span>İş belgesini bir araca yüklemeden önce</span></summary>
+  <div class="lesson-body">
+    <p class="scene">Bir müşteri başvurusuna hızlıca cevap hazırlamak istiyorsun. Kullanacağın sohbet aracına başvuruyu olduğu gibi yapıştırmak işini kolaylaştıracak gibi görünüyor.</p>
+    <p>Önce belgedeki adları, iletişim bilgilerini, müşteri numaralarını ve şirket içi ayrıntıları belirle. Kurumun bu araçta hangi bilgilerin kullanılmasına izin verdiğini kontrol et. Emin değilsen belgeyi yüklemeden sor.</p>
+    <p>Yalnızca bir cevap taslağı istiyorsan gerçek kaydı paylaşmadan, uydurma bilgilerle benzer bir örnek yazabilirsin. Hazırlanan cevabı müşteriye göndermeden önce doğruluğunu kontrol et.</p>
+    <p class="source"><a href="https://www.cyber.gov.au/publication/personal-cyber-security-handbook/secure-your-online-activity" target="_blank" rel="noopener noreferrer">ASD · Çevrim içi araçlarda bilgilerin korunması</a></p>
+    <form class="practice" data-key="yapay-zeka" data-answer="1">
+      <fieldset><legend>Yalnızca bir yanıt üslubu denemek istiyorsun. Hangi girdi uygundur?</legend>
+        <label><input type="radio" name="practice-yapay-zeka" value="0" required>Adı silinmiş ama müşteri numarası görünen gerçek başvuru.</label>
+        <label><input type="radio" name="practice-yapay-zeka" value="1" required>Gerçek kişiye veya kuruma ait bilgi içermeyen örnek bir başvuru.</label>
+        <label><input type="radio" name="practice-yapay-zeka" value="2" required>Gerçek yazışmanın ekran görüntüsü.</label>
+      </fieldset>
+      <button type="submit">Yanıtı kontrol et</button><p role="status"></p>
+    </form>
+  </div>
+</details>
+<details id="konu-sosyal-medya" class="lesson">
+  <summary><span class="product">Sosyal medya</span><span>Çalışma ortamından fotoğraf paylaşırken</span></summary>
+  <div class="lesson-body">
+    <p class="scene">Ekibinle bir başarıyı kutluyorsun. Paylaşacağın fotoğrafta arka ekranda açık bir destek talebi, masada da ziyaretçi kartı görünüyor.</p>
+    <p>Göndermeden önce fotoğrafı büyüt. Ekranları, beyaz tahtaları, kartları ve masadaki belgeleri kontrol et. Hassas içerik görünüyorsa kaldırıp temiz bir fotoğraf çek. Ekip arkadaşlarını veya şirket içi bilgileri paylaşırken ilgili izinleri gözet.</p>
+    <p>Bir paylaşımın erişimini bağlantılarınla sınırlasan bile görüntü kaydedilebilir. Gönderiyi silsen bile başka kişilerde kayıtlı kopyalar kalabilir.</p>
+    <p class="source"><a href="https://www.cyber.gov.au/publication/personal-cyber-security-handbook/secure-your-online-activity" target="_blank" rel="noopener noreferrer">ASD · Çevrim içi paylaşımlarda gizlilik</a></p>
+    <form class="practice" data-key="sosyal-medya" data-answer="2">
+      <fieldset><legend>Masa fotoğrafının köşesinde müşterinin adı okunuyor. En uygun seçim hangisi?</legend>
+        <label><input type="radio" name="practice-sosyal-medya" value="0" required>Gönderiyi yalnızca yakın çevreme açmak.</label>
+        <label><input type="radio" name="practice-sosyal-medya" value="1" required>Fotoğrafın açıklamasında müşterinin adını anmamak.</label>
+        <label><input type="radio" name="practice-sosyal-medya" value="2" required>Belgeyi kaldırıp fotoğrafı yeniden çekmek ve yeni kareyi kontrol etmek.</label>
+      </fieldset>
+      <button type="submit">Yanıtı kontrol et</button><p role="status"></p>
+    </form>
+  </div>
+</details>
+<details id="konu-guncelleme" class="lesson">
+  <summary><span class="product">Yazılım güncellemeleri</span><span>Gerçek güncelleme uyarısını ayırt ederken</span></summary>
+  <div class="lesson-body">
+    <p class="scene">Bir haber sayfasını okurken tarayıcı logolu bir pencere açılıyor ve hemen bir kurulum dosyası indirmeni istiyor.</p>
+    <p>Sayfadaki düğmeyi kullanmadan sekmeyi kapat. Tarayıcıyı kendi menüsünden kontrol et. Örneğin Edge’de Ayarlar ve diğer seçenekler → Yardım ve geri bildirim → Microsoft Edge hakkında yolunu açabilirsin. Yönetilen cihazlarda şirketinin belirlediği yazılım merkezini veya BT kanalını kullan.</p>
+    <p>Dosyayı yanlışlıkla indirdiysen açma. Çalıştırdıysan neyi, ne zaman açtığını hemen BT’ye bildir. Kurulum sırasında güvenlik araçlarını kapatman istenirse işlemi durdur.</p>
+    <p class="source"><a href="https://support.microsoft.com/en-us/edge/getting-the-latest-microsoft-edge-update-just-got-easier" target="_blank" rel="noopener noreferrer">Microsoft · Edge güncellemelerini kontrol etme</a></p>
+    <form class="practice" data-key="guncelleme" data-answer="0">
+      <fieldset><legend>İnternette gezinirken “Kuruluma devam etmek için korumayı kapat” mesajı çıktı. Ne yaparsın?</legend>
+        <label><input type="radio" name="practice-guncelleme" value="0" required>İşlemi durdurur, güncelleme gereksinimini kurumun onaylı kanalından kontrol ederim.</label>
+        <label><input type="radio" name="practice-guncelleme" value="1" required>Korumayı yalnızca kurulum süresince kapatırım.</label>
+        <label><input type="radio" name="practice-guncelleme" value="2" required>Dosyayı ev bilgisayarımda çalıştırıp denerim.</label>
+      </fieldset>
+      <button type="submit">Yanıtı kontrol et</button><p role="status"></p>
+    </form>
+  </div>
+</details>
+<details id="konu-is-ve-kisisel" class="lesson">
+  <summary><span class="product">İş ve kişisel hesaplar</span><span>Evden dosyalara erişirken</span></summary>
+  <div class="lesson-body">
+    <p class="scene">Akşam bir raporu tamamlaman gerekiyor. Kişisel bilgisayarında rapor açılmıyor ve kendine e-postayla bir kopya göndermek aklına geliyor.</p>
+    <p>Şirketin onayladığı cihazı, iş hesabını ve dosyanın bulunduğu ekip alanını kullan. İzin hatası görürsen belge sahibine veya BT’ye hangi dosyaya hangi iş için erişmen gerektiğini bildir. Bu sırada gereksiz kişisel bilgi göndermemeye dikkat et.</p>
+    <p>Kişisel e-posta, mesajlaşma uygulaması veya bulut depolama yeni bir kopya oluşturur. Kurumsal belgedeki izin değişiklikleri böyle bir kopyaya otomatik uygulanmaz.</p>
+    <p class="source"><a href="https://support.microsoft.com/en-us/sharepoint/lists/sharepoint-sharing-and-permissions/external-or-guest-sharing-in-onedrive-sharepoint-and-lists" target="_blank" rel="noopener noreferrer">Microsoft · OneDrive ve SharePoint paylaşım izinleri</a></p>
+    <form class="practice" data-key="is-ve-kisisel" data-answer="1">
+      <fieldset><legend>Ev bilgisayarında ekip bütçesini açamadın. Nasıl devam edersin?</legend>
+        <label><input type="radio" name="practice-is-ve-kisisel" value="0" required>Dosyayı kişisel adresime gönderip ertesi gün silerim.</label>
+        <label><input type="radio" name="practice-is-ve-kisisel" value="1" required>İş cihazı ve onaylı erişim yoluyla açarım, sorun sürerse destek isterim.</label>
+        <label><input type="radio" name="practice-is-ve-kisisel" value="2" required>Raporu kişisel bulutuma taşıyıp bağlantıyı kendime gönderirim.</label>
+      </fieldset>
       <button type="submit">Yanıtı kontrol et</button><p role="status"></p>
     </form>
   </div>
@@ -1074,70 +1196,70 @@ License: OFL-1.1
     "name": "kargo-sms",
     "answer": "2",
     "topic": "Oltalama",
-    "lesson": "outlook",
+    "lesson": "sms-qr",
     "explanation": "Paket bekliyor olmak mesajı doğrulamaz. Teslimat ve ücret bilgisini bağımsız bir kanaldan kontrol edebilirsin."
   },
   {
     "name": "kayip-cihaz",
     "answer": "3",
     "topic": "Fiziksel güvenlik",
-    "lesson": "bildirim",
+    "lesson": "cihaz-kayip",
     "explanation": "Erken bildirim BT’nin cihaz ve hesap için koruyucu işlem başlatmasını sağlar. Kayıp eşya başvurusunu da yapabilirsin."
   },
   {
     "name": "ortak-yazici",
     "answer": "0",
     "topic": "Fiziksel güvenlik",
-    "lesson": "windows",
+    "lesson": "ortak-ortam",
     "explanation": "Ortak yazıcıdaki çıktı, dosyanın ekrandaki erişim izinlerinden yararlanmaz. Varsa kişisel kodla baskı seçeneğini kullanabilirsin."
   },
   {
     "name": "yapay-zeka",
     "answer": "1",
     "topic": "Veri koruma",
-    "lesson": "onedrive",
+    "lesson": "yapay-zeka",
     "explanation": "Bir dosyayı dış hizmete yüklemek içindeki bilgileri o hizmetle paylaşır. Aracın bu veri türü için kullanımına izin verilmiş olmalı."
   },
   {
     "name": "usb-bellek",
     "answer": "3",
     "topic": "Cihaz güvenliği",
-    "lesson": "bildirim",
+    "lesson": "cihaz-kayip",
     "explanation": "Etiket, belleğin kaynağını doğrulamaz. Sahibini bulmak için bile belleği kendin açman gerekmez."
   },
   {
     "name": "kafe-gorusme",
     "answer": "0",
     "topic": "Uzaktan çalışma",
-    "lesson": "teams",
+    "lesson": "ortak-ortam",
     "explanation": "Kulaklık karşı tarafın sesini koruyabilir. Senin söylediklerini çevrendekiler yine duyabilir."
   },
   {
     "name": "ekran-fotografi",
     "answer": "2",
     "topic": "Veri koruma",
-    "lesson": "teams",
+    "lesson": "sosyal-medya",
     "explanation": "Ekrandaki adlar, yazışmalar ve kayıt numaraları fotoğrafla birlikte paylaşılabilir. Gönderinin hedef kitlesi bu verilerin paylaşım iznini belirlemez."
   },
   {
     "name": "sahte-guncelleme",
     "answer": "1",
     "topic": "Cihaz güvenliği",
-    "lesson": "windows",
+    "lesson": "guncelleme",
     "explanation": "Bir web sayfası güncelleme uyarısını taklit edebilir. Tarayıcının yerleşik menüsü veya kurumun belirlediği kaynak üzerinden kontrol et."
   },
   {
     "name": "qr-menu",
     "answer": "3",
     "topic": "Oltalama",
-    "lesson": "outlook",
+    "lesson": "sms-qr",
     "explanation": "QR kod bir bağlantı açar. Şifreli bağlantı, sayfanın iş hesabını istemeye yetkili olduğunu göstermez."
   },
   {
     "name": "kisisel-posta",
     "answer": "2",
     "topic": "Veri koruma",
-    "lesson": "sharepoint",
+    "lesson": "is-ve-kisisel",
     "explanation": "Kişisel posta veya buluta aktarılan kopyanın erişimi şirketin denetiminden çıkabilir. Sorunu onaylı erişim kanalı üzerinden çöz."
   }
 ];
@@ -1588,6 +1710,7 @@ License: OFL-1.1
       const count = completedModules.size;
       const total = practiceForms.length;
       const progressText = count + ' / ' + total + ' modül tamamlandı.';
+      byId('learning-meter').max = total;
       byId('learning-meter').value = count;
       byId('learning-label').textContent = progressText;
       practiceForms.forEach(form => {
