@@ -1331,8 +1331,7 @@ License: OFL-1.1
     const awardIdPattern = /^(?:(?:AYKN|[BCÇDFGĞHJKLMNPQRSŞTVWXYZ]{1,100})-)?\d{12}-[A-F0-9]{8}$/u;
     function issueAward(name) {
       const firstName = name.trim().split(/\s+/u)[0].normalize('NFC').toLocaleUpperCase('tr-TR');
-      const prefix = Array.from(firstName, letter => 'ÇĞŞ'.includes(letter) ? letter : letter.normalize('NFD')[0])
-        .join('').replace(/[^BCÇDFGĞHJKLMNPQRSŞTVWXYZ]/gu,'').slice(0,100);
+      const prefix = firstName.normalize('NFD').replace(/[^BCDFGHJKLMNPQRSTVWXYZ]/g,'').slice(0,100);
       const now = new Date();
       const bytes = new Uint8Array(4);
       crypto.getRandomValues(bytes);
