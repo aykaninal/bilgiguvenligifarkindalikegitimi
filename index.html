@@ -108,6 +108,8 @@
     #share-status:not(:empty) { margin:.65rem 0 0 }
     #share-status:empty { display:none }
     #certificate-links { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem 1.25rem; margin:.8rem 0 }
+    #course-offer { margin:1rem 0; padding:1rem 1.2rem; border:1px solid var(--line); border-left:4px solid var(--brand-dark); border-radius:.65rem }
+    #course-offer h2 { font-size:1.2rem }
     footer { padding:1.1rem 1rem; text-align:center; background:var(--brand-dark); color:white }
     footer span,footer a { display:block; font-size:.94rem }
     footer a { color:#8be6db; font-weight:700 }
@@ -453,6 +455,15 @@
       <div id="result"></div>
       <p id="public-share-note" class="privacy" hidden>Paylaşılan bağlantıyı açanlar adını, sınav puanını ve sertifikanı görebilir.</p>
       <p id="share-status" role="status"></p>
+      <section id="course-offer" aria-labelledby="course-offer-title" hidden>
+        <h2 id="course-offer-title" tabindex="-1">Gönderini yayımladın mı?</h2>
+        <p>İstersen Bilgi Güvenliği Farkındalık Eğitimi’ni LinkedIn profilindeki <strong>Kurslar</strong> bölümüne de ekleyebilirsin.</p>
+        <p>Profilinde <strong>Profil bölümü ekle → Önerilen → Kurs ekle</strong> yolunu izle. Kurs adını girip <strong>Kaydet</strong>’e bas.</p>
+        <div class="entry-actions">
+          <a id="accept-course" class="action" href="https://www.linkedin.com/in/me/" target="_blank" rel="noopener noreferrer">Paylaştım, kursu ekle</a>
+          <button id="skip-course" class="subtle" type="button">Şimdi değil</button>
+        </div>
+      </section>
       <div id="review"></div>
       <button type="button" id="retry" hidden>Yeniden dene</button>
     </section>
@@ -956,6 +967,7 @@
       byId('entry-page').hidden = page!=='giris' && page!=='egitim';
       byId('exam-page').hidden = page!=='sinav';
       byId('results-page').hidden = page!=='sonuc';
+      byId('course-offer').hidden = true;
       byId('certificate').hidden = true;
       byId('social').hidden = true;
       byId('public-share-note').hidden = true;
@@ -994,6 +1006,7 @@
       }
       if(page!=='giris' || attempt) byId(headings[page]).focus();
       window.scrollTo(0,0);
+      showCourseOfferOnReturn();
     }
     function getName() {
       const input = byId('full-name');
@@ -1151,7 +1164,10 @@
         if(input.checked) attempt.answers[input.name]=input.value;
       }));
       if(raw.phase==='passed') {
-        if(raw.award && /^AYKN-\d{12}-[A-F0-9]{8}$/.test(raw.award.id) && Number.isFinite(Date.parse(raw.award.date)) && questions.length-missedQuestions().length>=passMark) attempt.award=raw.award;
+        if(raw.award && /^AYKN-\d{12}-[A-F0-9]{8}$/.test(raw.award.id) && Number.isFinite(Date.parse(raw.award.date)) && questions.length-missedQuestions().length>=passMark) {
+          attempt.award=raw.award;
+          if (raw.linkedinCourse==='pending') attempt.linkedinCourse='pending';
+        }
         else attempt.phase='learning';
       }
     }
@@ -1232,11 +1248,42 @@
       } finally { clearTimeout(deadline); }
     }
 
+    function showCourseOfferOnReturn() {
+      const offer = byId('course-offer');
+      if (document.hidden || byId('results-page').hidden || !offer.hidden ||
+          attempt?.phase!=='passed' || attempt.linkedinCourse!=='pending') return;
+      offer.hidden = false;
+      byId('course-offer-title').focus();
+    }
+    function dismissCourseOffer() {
+      delete attempt.linkedinCourse;
+      saveAttempt();
+      byId('course-offer').hidden = true;
+      byId('share-linkedin').focus();
+    }
+    byId('skip-course').addEventListener('click',dismissCourseOffer);
+    byId('accept-course').addEventListener('click',() => {
+      dismissCourseOffer();
+      byId('profile-course').open = true;
+      try { navigator.clipboard?.writeText(courseTitle).catch(()=>{}); } catch (_) {}
+    });
+    window.addEventListener('focus',showCourseOfferOnReturn);
+    window.addEventListener('pageshow',showCourseOfferOnReturn);
+    document.addEventListener('visibilitychange',showCourseOfferOnReturn);
+
     async function shareCard(platform) {
       if (!certificatePNG || !attempt?.award) return;
       const image = certificatePNG, caption = shareCaption, status = byId('share-status');
+      let shareTab = null;
       if (platform==='linkedin') {
+        if (attempt.linkedinCourse) dismissCourseOffer();
         try { navigator.clipboard?.writeText(caption).catch(()=>{}); } catch (_) {}
+        shareTab = window.open('about:blank','_blank');
+        if (shareTab) {
+          shareTab.opener = null;
+          shareTab.document.title = 'LinkedIn’de paylaş';
+          shareTab.document.body.textContent = 'Sertifika görseli hazırlanıyor…';
+        }
       }
       status.textContent = 'Sertifika görseli paylaşım için hazırlanıyor…';
       const buttons = ['share-linkedin','share-x','share-whatsapp'].map(byId);
@@ -1244,16 +1291,27 @@
       try {
         if (!publicCard) publicCard = uploadCard(attempt.award,questions.length-missedQuestions().length,attempt.isEmployee);
         const link = await publicCard;
-        if (certificatePNG!==image) return;
+        if (certificatePNG!==image) { shareTab?.close(); return; }
         const targets = {
           linkedin:'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(link),
           x:'https://twitter.com/intent/tweet?text=' + encodeURIComponent(caption) + '&url=' + encodeURIComponent(link),
           whatsapp:'https://wa.me/?text=' + encodeURIComponent(caption+'\n'+link)
         };
         status.textContent = 'Sertifika bağlantısı hazır.';
-        window.location.assign(targets[platform]);
+        if (platform==='linkedin') {
+          if (shareTab?.closed) { status.textContent = 'Paylaşım penceresi kapatıldı.'; return; }
+          if (shareTab) shareTab.location.replace(targets.linkedin);
+          attempt.linkedinCourse = 'pending';
+          saveAttempt();
+          if (!shareTab) window.location.assign(targets.linkedin);
+          status.textContent = 'LinkedIn’de gönderini yayımladıktan sonra bu sayfaya dönebilirsin.';
+        } else {
+          window.location.assign(targets[platform]);
+        }
       } catch (_) {
+        shareTab?.close();
         if (certificatePNG!==image) return;
+        if (platform==='linkedin' && attempt.linkedinCourse==='pending') dismissCourseOffer();
         publicCard = null;
         status.textContent = 'Görselli bağlantı hazırlanamadı. Yeniden deneyebilir veya sertifikanın altındaki PNG indir bağlantısını kullanabilirsin.';
       } finally { buttons.forEach(b => b.disabled = false); }
