@@ -467,7 +467,7 @@
           <dl class="credential-fields">
             <div><dt>Sertifika adı</dt><dd id="profile-title"></dd></div>
             <div><dt>Sertifikayı veren</dt><dd id="profile-issuer"></dd></div>
-            <div><dt>Düzenleme tarihi</dt><dd id="profile-date"></dd></div>
+            <div><dt>Sertifikanın veriliş tarihi</dt><dd id="profile-date"></dd></div>
             <div><dt>Sertifika numarası</dt><dd id="profile-number"></dd></div>
           </dl>
         </details>
@@ -627,15 +627,15 @@
     const quiz = byId('quiz');
     const fields = Array.from(quiz.querySelectorAll('fieldset'));
     const instructor = 'Aykan İnal';
-    const personalIssuer = {name:instructor, logo:byId('personal-brand')};
-    const companyIssuer = {name:'Siontek Bilgi Teknolojileri Ltd. Şti.', logo:byId('siontek-brand')};
+    const personalIssuer = {name:instructor, logo:byId('personal-brand'), website:'www.aykaninal.com.tr'};
+    const companyIssuer = {name:'Siontek Bilgi Teknolojileri Ltd. Şti.', logo:byId('siontek-brand'), website:'www.siontek.io'};
     function issuerFor(isEmployee) {
       return isEmployee ? companyIssuer : personalIssuer;
     }
     function updateIssuerPreview() {
       byId('issuer-preview').textContent = 'Sertifikayı veren: ' + issuerFor(byId('siontek-employee').checked).name;
     }
-    const courseTitle = 'Uzaktan çalışırken bilgi güvenliği';
+    const courseTitle = 'Bilgi Güvenliği Farkındalık Eğitimi';
     let attempt = null;
     let timer = null;
     let pdfObjectURL = null;
@@ -702,6 +702,7 @@
       canvas.width = 1800;
       canvas.height = 1200;
       const ctx = canvas.getContext('2d');
+      const center = canvas.width / 2;
       const ink = '#242b32', muted = '#545b62', wine = '#8c202b';
       function box(x,y,w,h,color) {
         ctx.fillStyle=color;
@@ -726,13 +727,13 @@
             else lines[last] = next;
           }
           if (lines.length <= 2 && lines.every(line => ctx.measureText(line).width <= 1525)) {
-            const y = lines.length === 1 ? 623 : 570;
-            lines.forEach((line,i) => write(line,118,y+i*(size+7),ctx.font,ink));
+            const y = lines.length === 1 ? 590 : 530;
+            lines.forEach((line,i) => write(line,center,y+i*(size+7),ctx.font,ink));
             return;
           }
           size -= 3;
         }
-        write(name,118,623,'bold 44px Georgia, serif',ink,1525);
+        write(name,center,590,'bold 44px Georgia, serif',ink,1525);
       }
       box(0,0,1800,1200,'#ffffff');
       box(0,0,22,1200,wine);
@@ -755,12 +756,14 @@
       write(id,1680,142,'600 31px Arial, sans-serif',ink);
       ctx.textAlign='left';
       box(118,205,1560,2,'#ded9d5');
-      write('Eğitim Başarı Sertifikası',113,336,'82px Georgia, serif',ink);
-      write(courseTitle,118,406,'500 43px Arial, sans-serif',wine);
-      box(118,464,94,6,wine);
+      ctx.textAlign = 'center';
+      write(courseTitle,center,335,'76px Georgia, serif',ink,1540);
+      write('BAŞARI SERTİFİKASI',center,404,'600 32px Arial, sans-serif',wine);
+      box(center-47,447,94,4,wine);
       fittedName();
-      write('Eğitimi tamamlayarak 20 soruluk bilgi güvenliği sınavında',118,728,'36px Arial, sans-serif',muted);
-      write(score + ' doğru yanıtla başarı sertifikası almaya hak kazanmıştır.',118,782,'36px Arial, sans-serif',muted);
+      write('Uzaktan çalışanlar için hazırlanan bilgi güvenliği eğitimini tamamlamış',center,729,'35px Arial, sans-serif',muted,1530);
+      write('ve sınavı başarıyla geçerek bu sertifikayı almaya hak kazanmıştır.',center,782,'35px Arial, sans-serif',muted,1530);
+      ctx.textAlign = 'left';
       box(118,903,1560,2,'#d5cdc4');
       write('SERTİFİKAYI VEREN',118,970,'600 22px Arial, sans-serif',muted);
       write(issuer.name,118,1032,'bold 39px Georgia, serif',ink,725);
@@ -782,10 +785,12 @@
       ctx.stroke(new Path2D('M39 65 C63 60 118 49 160 42 C184 38 202 35 213 36'));
       ctx.restore();
       write(instructor,935,1032,'bold 39px Georgia, serif',ink);
-      write('DÜZENLEME TARİHİ',1320,970,'600 22px Arial, sans-serif',muted);
+      write('SERTİFİKANIN VERİLİŞ TARİHİ',1320,970,'600 22px Arial, sans-serif',muted,360);
       write(date,1320,1032,'bold 37px Georgia, serif',ink,365);
       box(118,1101,1560,2,'#d5cdc4');
-      write('www.aykaninal.com.tr',118,1150,'24px Arial, sans-serif',muted);
+      write(issuer.website,118,1150,'24px Arial, sans-serif',muted);
+      ctx.textAlign = 'right';
+      write('Sınav sonucu · ' + score + '/20',1680,1150,'24px Arial, sans-serif',muted);
       return canvas;
     }
     function certificatePDF(canvas) {
@@ -846,8 +851,8 @@
           const canvas = certificateImage(attempt.name, score, award.id, date, issuer);
           const url = canvas.toDataURL('image/png');
           img.src = url;
-          img.alt = attempt.name + ', ' + courseTitle + ' eğitim başarı sertifikası. ' +
-            'Sertifikayı veren: ' + issuer.name + ' Eğitmen: ' + instructor + '. ' + score + '/20 doğru. ' + date + '. Sertifika numarası: ' + award.id;
+          img.alt = courseTitle + ' başarı sertifikası. ' + attempt.name + ', sınavı başarıyla geçerek bu sertifikayı almaya hak kazanmıştır. ' +
+            'Sertifikayı veren: ' + issuer.name + ' · ' + issuer.website + '. Paraf: ' + instructor + '. ' + score + '/20 doğru. Sertifikanın veriliş tarihi: ' + date + '. Sertifika numarası: ' + award.id;
           const pngData = Uint8Array.from(atob(url.slice(url.indexOf(',')+1)), char => char.charCodeAt(0));
           pngObjectURL = URL.createObjectURL(new Blob([pngData],{type:'image/png'}));
           byId('png').href = pngObjectURL;
@@ -1160,7 +1165,7 @@
       });
     }
     function prepareShareLinks(issuer, score, number) {
-      const summary = '“' + courseTitle + '” eğitimini ' + score + '/20 doğruyla tamamladım.';
+      const summary = courseTitle + ' kapsamında sınavı ' + score + '/20 doğruyla tamamladım.';
       const details = 'Sertifikayı veren: ' + issuer + '\nSertifika numaram: ' + number;
       const caption = summary + '\n' + details + '\n#BilgiGüvenliği #Microsoft365';
       const emailBody = 'Merhaba,\n\n' + summary + '\n' + details + '\n\n' + attempt.name;
