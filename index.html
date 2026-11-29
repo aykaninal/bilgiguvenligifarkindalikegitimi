@@ -785,7 +785,7 @@ License: OFL-1.1
       <form id="start-form">
         <label for="full-name">Ad soyad</label>
         <input id="full-name" type="text" maxlength="100" autocomplete="name" placeholder="Örn. Deniz Yılmaz" required>
-        <label class="entry-check"><input type="checkbox" id="siontek-employee" autocomplete="off" aria-describedby="issuer-preview"><span>Siontek çalışanıyım</span></label>
+        <label class="entry-check" hidden><input type="checkbox" id="siontek-employee" autocomplete="off" aria-describedby="issuer-preview"><span>Siontek çalışanıyım</span></label>
         <p id="issuer-preview" aria-live="polite">Eğitmen: Aykan İnal</p>
         <label class="entry-check"><input type="checkbox" id="time-consent" required><span>Sınavın 30 dakika sürdüğünü ve başladıktan sonra sayacın işlemeye devam edeceğini biliyorum.</span></label>
         <div class="entry-actions"><button id="start-exam" type="submit" disabled>Sınava Başla</button></div>
@@ -1290,8 +1290,12 @@ License: OFL-1.1
     function issuerFor(isEmployee) {
       return isEmployee ? companyIssuer : personalIssuer;
     }
+    function employeeOptionSelected() {
+      const option = byId('siontek-employee');
+      return !option.closest('label').hidden && option.checked;
+    }
     function updateIssuerPreview() {
-      const issuer = issuerFor(byId('siontek-employee').checked);
+      const issuer = issuerFor(employeeOptionSelected());
       byId('issuer-preview').textContent = issuer.name ? 'Sertifikayı veren: ' + issuer.name : 'Eğitmen: ' + instructor;
     }
     const courseTitle = 'Bilgi Güvenliği Farkındalık Eğitimi';
@@ -1766,7 +1770,7 @@ License: OFL-1.1
       const name = getName();
       if (!name || !byId('time-consent').checked) return;
       configureExam(questionBank.length);
-      attempt = newAttempt(name, byId('siontek-employee').checked);
+      attempt = newAttempt(name, employeeOptionSelected());
       attempt.phase = 'exam';
       attempt.endsAt = Date.now() + duration;
       quiz.reset();
