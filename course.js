@@ -896,7 +896,47 @@
       link.title = t('saveAs',{format});
       link.setAttribute('aria-label',link.title);
     }
+    let linkedinEnabled = false;
+    const publishLabels = {tr:'LinkedIn’de herkese açık paylaş',en:'Share publicly on LinkedIn',
+      de:'Öffentlich auf LinkedIn teilen',az:'LinkedIn-də hamı ilə paylaş',
+      ru:'Опубликовать для всех в LinkedIn','zh-Hans':'在领英公开分享'};
+    function checkLinkedIn() {
+      fetch(new URL('/api/linkedin/status',cardOrigin),{cache:'no-store',credentials:'omit'})
+        .then(response=>response.ok ? response.json() : null)
+        .then(config=>{
+          linkedinEnabled = config?.enabled===true;
+          if (!linkedinEnabled) return;
+          const label = publishLabels[lang] || publishLabels.tr;
+          for (const id of ['share-linkedin','certificate-post']) {
+            byId(id).title = label;
+            byId(id).setAttribute('aria-label',label);
+          }
+          byId('certificate-post').textContent = label;
+        }).catch(()=>{linkedinEnabled=false;});
+    }
+    async function publishLinkedIn() {
+      if (sharingPhoto || !certificatePNG || !attempt?.award) return;
+      sharingPhoto = true;
+      const image = certificatePNG, status = byId('share-status');
+      status.textContent = t('s474');
+      try {
+        if (!publicCard) publicCard = uploadCard(attempt.award,questions.length-missedQuestions().length,attempt.isEmployee);
+        const link = new URL(await publicCard);
+        if (image!==certificatePNG) return;
+        const endpoint = new URL('/linkedin/start',cardOrigin);
+        endpoint.searchParams.set('c',link.pathname.split('/').pop());
+        const form = document.createElement('form');
+        form.method = 'post';
+        form.action = endpoint.href;
+        document.body.append(form);
+        form.submit();
+        form.remove();
+      } catch {
+        if (image===certificatePNG) { publicCard=null; status.textContent=t('s479'); }
+      } finally { sharingPhoto=false; }
+    }
     function prepareShareLinks(issuer, score, award) {
+      checkLinkedIn();
       const summary = t('captionLine',{score,total:questions.length});
       const details = (issuer ? t('issuer')+' · '+issuer : t('s167')) + '\n' + t('yourNumber') + ' · ' + award.id;
       shareCaption = summary + '\n' + details + '\n#BilgiGüvenliği #Microsoft365 @aykaninal';
@@ -1001,6 +1041,7 @@
       return Boolean(mobile && file && navigator.share && navigator.canShare?.({files:[file]}));
     }
     async function sharePhoto(platform,onlyFile=false) {
+      if (platform==='linkedin' && linkedinEnabled && !onlyFile) return publishLinkedIn();
       if (sharingPhoto || !certificatePNG || !attempt?.award) return;
       const image = certificatePNG, name = photoPlatforms[platform], file = photoFile();
       const native = mobilePhotoSharing(file), caption = photoCaption;
