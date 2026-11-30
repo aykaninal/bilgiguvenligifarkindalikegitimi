@@ -808,6 +808,9 @@ License: OFL-1.1
       </form>
       <p class="privacy">Sertifika almaya hak kazandığında adın ve yanıtların kontrol için kayıt hizmetine gönderilir. Adın, sınav puanın, sertifika numaran ve veriliş tarihi kaydedilir. QR kodu veya sertifika numarasını bilen kişiler bu bilgileri görebilir.</p>
       <p><a href="./dogrula.html">Sertifika numarasıyla doğrula</a></p>
+      <div id="backup-import" hidden><button type="button" class="subtle" id="backup-open"></button>
+        <input hidden type="file" id="backup-file" accept=".json,application/json"><span role="status" id="backup-error"></span>
+      </div>
       <button type="button" class="subtle" id="back-to-result" hidden>Sınav sonucuma dön</button>
       <noscript><p>Bu eğitim ve sınav için tarayıcında JavaScript’i etkinleştir.</p></noscript>
     </section>
@@ -1086,6 +1089,7 @@ License: OFL-1.1
 
     <p id="render-status" role="status"></p>
     <button id="retry-issue" type="button" hidden>Sertifika kaydını yeniden dene</button>
+    <div id="backup-actions" hidden><p id="backup-help"></p><button type="button" class="subtle" id="backup-save"></button></div>
     <button type="button" class="restart" id="restart">Yeni katılımcıyla başla</button>
   </section>
   <section id="answer-review" aria-labelledby="review-title" hidden>
@@ -1096,6 +1100,6 @@ License: OFL-1.1
   </section>
   <footer><span>Eğitmen · Aykan İnal</span><a href="https://www.aykaninal.com.tr/">www.aykaninal.com.tr</a></footer>
   <script src="./qrcode.js"></script>
-  <script src="./course.js?v=ca0e7f8171"></script>
+  <script src="./course.js?v=ef091ec9c6"></script>
 </body>
 </html>

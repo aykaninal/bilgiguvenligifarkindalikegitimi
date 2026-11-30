@@ -376,7 +376,19 @@
       canvas.height = 1414;
       const ctx = canvas.getContext('2d');
       ctx.scale(2,2);
-      ctx.drawImage(byId('certificate-frame'),0,0,1000,707);
+      const frame = byId('certificate-frame');
+      const hasFrame = frame.complete && frame.naturalWidth>0;
+      if (hasFrame) ctx.drawImage(frame,0,0,1000,707);
+      else {
+        ctx.fillStyle = '#fffcf6';
+        ctx.fillRect(0,0,1000,707);
+        ctx.strokeStyle = '#64182f';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(22,22,956,663);
+        ctx.strokeStyle = '#ab8648';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(30,30,940,647);
+      }
       const ink = '#252127', soft = '#554d50';
       const sans = '"Certificate Sans","Course Han","Microsoft YaHei","PingFang SC",Arial,sans-serif';
       const serif = '"Certificate Display","Course Han","Songti SC",Georgia,serif';
@@ -388,11 +400,13 @@
       }
       function logoAt(x,y,maxWidth,maxHeight) {
         const logo = issuer.logo;
+        if (!logo.complete || !logo.naturalWidth) return;
         const scale = Math.min(maxWidth/logo.naturalWidth,maxHeight/logo.naturalHeight);
         const w = logo.naturalWidth*scale, h = logo.naturalHeight*scale;
         ctx.drawImage(logo,x-w/2,y-h/2,w,h);
       }
-      if (lang!=='tr') {
+      if (!hasFrame) text(instructor,738,555,'600 21px '+serif,ink,'center',240);
+      if (lang!=='tr' || !hasFrame) {
         text(t('certID').toLocaleUpperCase(lang),85,74,'600 10.2px '+sans,soft,'left',365);
         const title = t('certTitle').toLocaleUpperCase(lang);
         if (lang==='ru') {
@@ -490,19 +504,71 @@
       append('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + crossReference + '\n%%EOF\n');
       return new Blob(parts,{type:'application/pdf'});
     }
+    const recoveryText = {
+      tr: ['Sınav sonucumu yedekle', 'Yedek dosyası adını ve yanıtlarını içerir. Sertifikanı daha sonra almak için dosyayı eğitim girişinde açabilirsin.', 'Yedeklenmiş sınav sonucunu aç', 'Dosya bu sınava ait geçerli bir başarı sonucu içermiyor.'],
+      en: ['Back up my exam result', 'The backup contains your name and answers. Open it on the course start page to claim your certificate later.', 'Open a saved exam result', 'This file does not contain a valid passing result for this exam.'],
+      de: ['Prüfungsergebnis sichern', 'Die Sicherung enthält deinen Namen und deine Antworten. Öffne sie später auf der Startseite des Kurses, um dein Zertifikat abzurufen.', 'Gesichertes Prüfungsergebnis öffnen', 'Diese Datei enthält kein gültiges bestandenes Ergebnis für diese Prüfung.'],
+      az: ['İmtahan nəticəmin ehtiyat nüsxəsini saxla', 'Faylda adın və cavabların var. Sertifikatını sonra əldə etmək üçün faylı təlimin giriş səhifəsində aç.', 'Saxlanmış imtahan nəticəsini aç', 'Bu faylda imtahandan keçdiyini göstərən etibarlı nəticə yoxdur.'],
+      ru: ['Сохранить копию результата', 'В файле будут ваше имя и ответы. Откройте его на начальной странице курса, чтобы получить сертификат позже.', 'Открыть сохранённый результат', 'В этом файле нет действительного результата об успешной сдаче экзамена.'],
+      'zh-Hans': ['备份考试成绩', '备份文件包含你的姓名和答案。稍后可在课程首页打开该文件并领取证书。', '打开已备份的考试成绩', '此文件不包含本次考试的有效合格成绩。']
+    };
+    const [backupLabel, backupHelp, restoreLabel, invalidBackup] = recoveryText[lang];
+    byId('backup-save').textContent = backupLabel;
+    byId('backup-help').textContent = backupHelp;
+    byId('backup-open').textContent = restoreLabel;
+    byId('backup-open').addEventListener('click', () => byId('backup-file').click());
+    function submission(current) {
+      return {version:'bgf-30-v1', lang:current.language || 'tr', requestId:current.requestId, name:current.name, answers:current.answers};
+    }
+    byId('backup-save').addEventListener('click', () => {
+      if (!attempt || attempt.phase!=='passed' || !attempt.requestId) return;
+      const file = new Blob([JSON.stringify({...submission(attempt),isEmployee:attempt.isEmployee===true})], {type:'application/json'});
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'exam-result-' + attempt.requestId + '.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    });
+    byId('backup-file').addEventListener('change', async event => {
+      const file = event.target.files[0];
+      event.target.value = '';
+      if (!file || attempt) return;
+      try {
+        if (file.size>8192) throw Error();
+        const data = JSON.parse(await file.text());
+        if (attempt) return;
+        if (data?.version!=='bgf-30-v1' || !Object.prototype.hasOwnProperty.call(recoveryText,data.lang) ||
+            typeof data.name!=='string' || data.name.length>100 || !completeName(data.name) ||
+            typeof data.requestId!=='string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(data.requestId) ||
+            !data.answers || Array.isArray(data.answers) || typeof data.answers!=='object' ||
+            !Object.entries(data.answers).every(([key,value]) => questionBank.some(q=>q.name===key) && ['0','1','2','3'].includes(value)) ||
+            questionBank.filter(q=>data.answers[q.name]===q.answer).length<24) throw Error();
+        const restored = newAttempt(data.name, data.isEmployee===true);
+        Object.assign(restored,{phase:'passed',language:data.lang,requestId:data.requestId,answers:data.answers});
+        attempt = restored;
+        saveAttempt();
+        goTo('sonuc');
+      } catch {
+        byId('backup-error').textContent = invalidBackup;
+      }
+    });
     let registering = null;
     async function registerCertificate() {
       const current = attempt;
       if (!current?.requestId || current.award || registering===current) return;
       registering = current;
+      byId('backup-actions').hidden = false;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 25000);
       byId('certificate').hidden = false;
       byId('art').hidden = true;
       byId('retry-issue').hidden = true;
       byId('render-status').textContent = t('s439');
       try {
         const response = await fetch(new URL('/api/issue',cardOrigin), {
-          method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(25000),
-          body:JSON.stringify({version:'bgf-30-v1',lang:current.language || 'tr',requestId:current.requestId,name:current.name,answers:current.answers})
+          method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
+          body:JSON.stringify(submission(current))
         });
         if (!response.ok) throw Error(response.status===422 ? t('s440') : t('s441'));
         const award = await response.json();
@@ -518,12 +584,14 @@
         byId('render-status').textContent = ([t('s440'),t('s441'),t('s442')].includes(error.message) ? error.message : t('s444')) + ' ' + t('s445');
         byId('retry-issue').hidden = false;
       } finally {
+        clearTimeout(timeout);
         if (registering===current) registering = null;
       }
     }
     byId('retry-issue').addEventListener('click',registerCertificate);
     function presentCertificate() {
       if (!attempt.award) { byId('certificate').hidden = false; registerCertificate(); return; }
+      byId('backup-actions').hidden = true;
       const award = attempt.award;
       const lookupURL = award.registered ? certificateLookupURL(award.id) : '';
       const score = questions.length - missedQuestions().length;
@@ -531,7 +599,7 @@
       const issuer = issuerFor(attempt.isEmployee);
       const brand = issuer.logo;
       const frame = byId('certificate-frame');
-      if (lang!=='tr') frame.src='./certificate-frame-intl.webp';
+      if (lang!=='tr' && !frame.src.endsWith('/certificate-frame-intl.webp')) frame.src='./certificate-frame-intl.webp';
       const cert = byId('certificate');
       const img = byId('art');
       function render() {
@@ -582,9 +650,10 @@
       if (lang==='zh-Hans') fonts.push('400 16px "Course Han"');
       const sample = attempt.name+' '+t('certTitle')+t('statement2');
       const fontsReady = document.fonts ? Promise.all(fonts.map(font => document.fonts.load(font,sample).catch(() => []))) : Promise.resolve();
-      Promise.all([frame.decode(),brand.decode(),fontsReady]).then(render).catch(() => {
-        if (attempt && attempt.award === award) byId('render-status').textContent = t('s453');
-      });
+      const assets = [frame,brand].map(image => image.decode ? image.decode().catch(() => {}) : Promise.resolve());
+      let assetTimeout;
+      const limit = new Promise(resolve => { assetTimeout = setTimeout(resolve,8000); });
+      Promise.race([Promise.all([...assets,fontsReady]),limit]).then(render).finally(() => clearTimeout(assetTimeout));
 
     }
     let jumpButtons = [];
@@ -658,6 +727,7 @@
     function route() {
       const page = activePage();
       if (location.hash!=='#'+page) history.replaceState(null,'','#'+page);
+      byId('backup-import').hidden = !!attempt || page!=='giris';
       byId('entry-page').hidden = page!=='giris' && page!=='egitim';
       byId('exam-page').hidden = page!=='sinav';
       byId('results-page').hidden = page!=='sonuc';
