@@ -1040,11 +1040,42 @@
         (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
       return Boolean(mobile && file && navigator.share && navigator.canShare?.({files:[file]}));
     }
+    function xComposer(caption,cardURL) {
+      const url = new URL('https://x.com/intent/tweet');
+      url.searchParams.set('text',caption);
+      if (cardURL) url.searchParams.set('url',cardURL);
+      return url.href;
+    }
+    async function openXDraft(award,score,company,caption,link) {
+      // Open during the button click, before preparing the public certificate image.
+      const tab = window.open('about:blank','_blank');
+      if (tab) {
+        tab.opener = null;
+        tab.document.title = 'X';
+        tab.document.body.textContent = t('s474');
+      }
+      sharingPhoto = true;
+      byId('photo-feedback').textContent = t('s474');
+      try {
+        if (!publicCard) publicCard = uploadCard(award,score,company);
+        const card = await publicCard;
+        if (award!==attempt?.award) { tab?.close(); return; }
+        link.href = xComposer(caption,card);
+        byId('photo-feedback').textContent = '';
+        if (tab && !tab.closed) tab.location.replace(link.href);
+      } catch {
+        tab?.close();
+        publicCard = null;
+        if (award===attempt?.award) byId('photo-feedback').textContent = t('s479');
+      } finally { sharingPhoto = false; }
+    }
     async function sharePhoto(platform,onlyFile=false) {
       if (platform==='linkedin' && linkedinEnabled && !onlyFile) return publishLinkedIn();
       if (sharingPhoto || !certificatePNG || !attempt?.award) return;
       const image = certificatePNG, name = photoPlatforms[platform], file = photoFile();
-      const native = mobilePhotoSharing(file), caption = photoCaption;
+      const native = mobilePhotoSharing(file);
+      const score = questions.length-missedQuestions().length;
+      const caption = platform==='x' ? t('photoSuccess',{score,total:questions.length})+'\n#BilgiGüvenliği #Microsoft365 @aykaninal' : photoCaption;
       const link = byId('photo-open'), save = byId('photo-save');
       selectedPlatform = platform;
       byId('photo-title').textContent = t('photoTitle',{platform:name});
@@ -1058,13 +1089,16 @@
       save.download = byId('png').download;
       link.textContent = platform==='instagram' ? t('igFeedOpen') : t('photoOpen',{platform:name});
       link.href = platform==='linkedin' ? 'https://www.linkedin.com/feed/?shareActive=true' :
-        platform==='instagram' ? byId('share-instagram').href : 'https://twitter.com/intent/tweet?text='+encodeURIComponent(caption);
+        platform==='instagram' ? byId('share-instagram').href : xComposer(caption);
       byId('photo-only').hidden = !native;
       byId('photo-only').textContent = t('photoOnly');
       byId('photo-help').textContent = t(native && platform==='instagram'?'igFeedHelp':native?'photoChoose':'photoHelp',{platform:name});
       byId('photo-draft').hidden = false;
       byId('photo-title').focus();
-      if (!native) return;
+      if (!native) {
+        if (platform==='x') await openXDraft(attempt.award,score,attempt.isEmployee,caption,link);
+        return;
+      }
       const files = [file], data = {files,text:caption};
       sharingPhoto = true;
       try {
