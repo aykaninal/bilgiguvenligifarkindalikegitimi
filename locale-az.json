@@ -1,4 +1,6 @@
 {
+  "igFeedHelp": "Paylaşım menyusundan Instagram-ı seç. Seçim göstərilərsə, Paylaşım və ya Lent seç. Mətn görünməsə, aşağıdakı mətni köçürüb əlavə et.",
+  "igFeedOpen": "Instagram paylaşımı yarat",
   "s000": "İnformasiya təhlükəsizliyi üzrə maarifləndirmə təlimi · Aykan İnal",
   "s001": "İştirakçı girişinə keç",
   "s002": "· İnformasiya təhlükəsizliyi üzrə maarifləndirmə təlimi",
@@ -342,7 +344,7 @@
   "s340": "Paylaş",
   "s341": "LinkedIn-də paylaş",
   "s342": "Sertifikatı LinkedIn profilimə əlavə et",
-  "s343": "Instagram-da paylaş",
+  "s343": "Instagram lentində paylaş",
   "s344": "X-də paylaş",
   "s345": "WhatsApp-da paylaş",
   "s346": "Sertifikatın şəkli olan e-poçt qaralamasını endir",
@@ -518,5 +520,13 @@
   "greeting": "Salam,",
   "language": "Dil",
   "nativeNameHelp": "Sertifikatda göstəriləcək adınızı daxil edin.",
-  "entry": "Təlimə başla"
+  "entry": "Təlimə başla",
+  "photoTitle": "{platform} üçün paylaşımın",
+  "photoHelp": "Şəkli yadda saxla, mətni köçür və şəkli {platform} paylaşımına əlavə et.",
+  "photoChoose": "Paylaşım menyusundan {platform} tətbiqini seç. Mətn görünməsə, aşağıdakı mətni köçürüb əlavə edə bilərsən.",
+  "photoCopy": "Mətni köçür",
+  "photoOpen": "{platform} paylaşımını aç",
+  "photoOnly": "Yalnız şəkli paylaş",
+  "photoCaption": "Paylaşım mətni",
+  "photoSuccess": "İnformasiya təhlükəsizliyi üzrə maarifləndirmə təliminin imtahanında {total} sualdan {score}-nə düzgün cavab verərək sertifikat aldım."
 }

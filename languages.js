@@ -1,6 +1,17 @@
 /* The Turkish copy also identifies shared labels in the original course markup. */
 const CourseLanguage = (() => {
   const original = {
+ "igFeedHelp": "Paylaşım menüsünde Instagram’ı seç. Instagram seçenek sunarsa Gönderi veya Akış’a dokun. Açıklama boşsa aşağıdaki metni kopyalayıp yapıştır.",
+ "igFeedOpen": "Instagram’da gönderi oluştur",
+ "photoTitle": "{platform} gönderin",
+ "photoHelp": "Fotoğrafı kaydet, açıklamayı kopyala ve {platform} gönderine fotoğrafı ekle.",
+ "photoChoose": "Paylaşım menüsünden {platform} uygulamasını seç. Açıklama boş kalırsa aşağıdaki metni kopyalayıp yapıştırabilirsin.",
+ "photoCopy": "Açıklamayı kopyala",
+ "photoOpen": "{platform} gönderisini aç",
+ "photoOnly": "Yalnızca fotoğrafı paylaş",
+ "photoCaption": "Gönderi açıklaması",
+ "photoSuccess": "Bilgi Güvenliği Farkındalık Eğitimi sınavını {score}/{total} doğruyla tamamlayarak başarı sertifikamı aldım.",
+
  "s000": "Bilgi Güvenliği Farkındalık Eğitimleri · Aykan İnal",
  "s001": "Katılımcı girişine geç",
  "s002": "· Bilgi Güvenliği Farkındalık Eğitimi",
@@ -344,7 +355,7 @@ const CourseLanguage = (() => {
  "s340": "Paylaş",
  "s341": "LinkedIn’de paylaş",
  "s342": "LinkedIn profilime sertifika ekle",
- "s343": "Instagram’da paylaş",
+ "s343": "Instagram’da gönderi olarak paylaş",
  "s344": "X’te paylaş",
  "s345": "WhatsApp’ta paylaş",
  "s346": "Görselli e-posta taslağını indir",
@@ -611,7 +622,7 @@ const CourseLanguage = (() => {
     let messages = original;
     if (lang !== 'tr') {
       try {
-        const res = await fetch('./locale-'+lang+'.json?v=20261130-2');
+        const res = await fetch('./locale-'+lang+'.json?v=photo-post-1');
         if (!res.ok) throw Error('language');
         messages = await res.json();
         if(Object.keys(original).some(key=>typeof messages[key]!=='string')) throw Error('language');

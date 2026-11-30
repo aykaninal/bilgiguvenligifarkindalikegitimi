@@ -134,6 +134,12 @@
     .share-platforms [data-choice="whatsapp"] { --mark:#117443 }
     .share-platforms [data-choice]:hover { background:var(--mark); border-color:var(--mark); color:white }
     #share-status:not(:empty) { margin:.65rem 0 0 }
+    #photo-draft { margin:1rem 0; padding:1rem; border:1px solid var(--line); border-radius:.7rem }
+    #photo-draft h2 { margin:0; font-size:1.2rem }
+    #photo-preview { display:block; max-width:100%; width:28rem; height:auto; margin:.8rem 0 }
+    #photo-caption { box-sizing:border-box; width:100%; font:inherit; padding:.6rem; margin:.3rem 0 .7rem }
+    #photo-draft .entry-actions { flex-wrap:wrap }
+    @media print { #photo-draft { display:none } }
     #share-status:empty { display:none }
     #share-profile:hover { --icon-cutout:#0a66c2 }
     .certificate-scope { max-width:85ch; margin:.85rem 0 1rem; color:var(--muted); font-size:.95rem; line-height:1.55 }
@@ -524,7 +530,7 @@ License: OFL-1.1
   </style>
   <link rel="stylesheet" href="./languages.css?v=a0b5ecbe9c">
   <script>document.documentElement.setAttribute('data-language-pending','');</script>
-  <script src="./languages.js?v=afb353c680"></script>
+  <script src="./languages.js?v=3ad94a6fdf"></script>
 </head>
 <body>
   <dialog id="language-dialog" aria-labelledby="language-title" aria-describedby="language-subtitle">
@@ -1026,7 +1032,7 @@ License: OFL-1.1
           <div class="share-platforms" role="group" aria-labelledby="share-heading">
             <button type="button" id="share-linkedin" data-choice="linkedin" aria-label="LinkedIn’de paylaş" title="LinkedIn’de paylaş"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3ZM6.5 8.2a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.7c0-1.2 0-2.6-1.6-2.6s-1.9 1.3-1.9 2.6V19h-3V9.5h2.9v1.3h.04a3.18 3.18 0 0 1 2.87-1.58c3.05 0 3.69 2 3.69 4.53Z"/></svg></button>
             <a id="share-profile" target="_blank" rel="noopener noreferrer" data-choice="linkedin-profile" aria-label="LinkedIn profilime sertifika ekle" title="LinkedIn profilime sertifika ekle"><svg viewBox="0 0 28 24" aria-hidden="true" focusable="false"><rect x="1" y="2" width="18" height="20" rx="3" fill="currentColor"/><g fill="var(--icon-cutout,white)"><circle cx="5.55" cy="7" r="1.65"/><path d="M4.2 10h2.7v8H4.2zm4.6 0h2.6v1.1c.7-.9 1.5-1.3 2.6-1.3 2 0 3 1.3 3 3.5V18h-2.7v-4.2c0-1.1-.4-1.7-1.3-1.7s-1.5.6-1.5 1.7V18H8.8z"/></g><path d="M22 10v9m-4.5-4.5h9" stroke="var(--icon-cutout,white)" stroke-width="4.3" stroke-linecap="round"/><path d="M22 10v9m-4.5-4.5h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
-            <a id="share-instagram" target="_blank" rel="noopener noreferrer" data-choice="instagram" aria-label="Instagram’da paylaş" title="Instagram’da paylaş"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.1" y="3.1" width="17.8" height="17.8" rx="5" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke-width="2"/><circle cx="17.6" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+            <a id="share-instagram" target="_blank" rel="noopener noreferrer" data-choice="instagram" aria-label="Instagram’da gönderi olarak paylaş" title="Instagram’da gönderi olarak paylaş"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.1" y="3.1" width="17.8" height="17.8" rx="5" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke-width="2"/><circle cx="17.6" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg></a>
             <button type="button" id="share-x" data-choice="x" aria-label="X’te paylaş" title="X’te paylaş"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.6L5.2 22H2.1l8.4-9.6L2.8 2H9l4.7 6.9L18.9 2Zm-1 18h1.8L8.2 3.9H6.3L17.9 20Z"/></svg></button>
             <button type="button" id="share-whatsapp" data-choice="whatsapp" aria-label="WhatsApp’ta paylaş" title="WhatsApp’ta paylaş"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12.1 2a9.9 9.9 0 0 0-8.6 14.8L2 22l5.4-1.4A9.9 9.9 0 1 0 12.1 2Zm0 1.8a8.1 8.1 0 1 1-4.1 15.1l-.3-.2-3.1.8.8-3-.2-.4a8.1 8.1 0 0 1 6.9-12.3Z"/><path d="M9.1 6.8c-.3-.1-.6-.1-.9-.1-.5 0-1.4 1-1.4 2.2 0 1.2.8 2.6 2.7 4.5 1.7 1.7 4.2 3.1 5.7 3.1.9 0 1.9-.5 2.1-1.3.1-.3.2-.9.1-1.1l-2.5-1.2c-.2-.1-.3 0-.5.2l-.9 1c-.2.2-.4.2-.7.1-1.5-.6-3-1.9-3.8-3.2-.1-.2 0-.3.1-.5l.8-1c.1-.2.1-.4 0-.6L9.1 6.8Z"/></svg></button>
             <a id="eml" download data-choice="email" aria-label="Görselli e-posta taslağını indir" title="Görselli e-posta taslağını indir"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5" width="18.4" height="14" rx="2.2"/><path d="m3.5 6.3 8.5 6.5 8.5-6.5"/></svg></a>
@@ -1039,6 +1045,20 @@ License: OFL-1.1
       <div id="result"></div>
       <p id="public-share-note" class="privacy" hidden>Paylaşılan bağlantıyı açanlar adını, sınav puanını ve sertifikanı görebilir.</p>
       <p id="share-status" role="status"></p>
+      <section id="photo-draft" hidden aria-labelledby="photo-title">
+        <h2 id="photo-title" tabindex="-1"></h2>
+        <p id="photo-help"></p>
+        <img id="photo-preview" alt="">
+        <label id="photo-label" for="photo-caption"></label>
+        <textarea id="photo-caption" rows="4" readonly></textarea>
+        <div class="entry-actions">
+          <button type="button" id="photo-copy"></button>
+          <a class="action subtle" id="photo-save" download>PNG indir</a>
+          <a class="action subtle" id="photo-open" target="_blank" rel="noopener noreferrer"></a>
+          <button type="button" class="subtle" id="photo-only" hidden></button>
+        </div>
+        <p role="status" id="photo-feedback"></p>
+      </section>
       <section id="course-offer" aria-labelledby="course-offer-title" hidden>
         <h2 id="course-offer-title" tabindex="-1">Gönderini yayımladın mı?</h2>
         <p>İstersen bu eğitimi LinkedIn profilindeki Kurslar bölümüne de ekleyebilirsin.</p>
@@ -1076,6 +1096,6 @@ License: OFL-1.1
   </section>
   <footer><span>Eğitmen · Aykan İnal</span><a href="https://www.aykaninal.com.tr/">www.aykaninal.com.tr</a></footer>
   <script src="./qrcode.js"></script>
-  <script src="./course.js?v=d5bdfc9ea0"></script>
+  <script src="./course.js?v=2fc287ac61"></script>
 </body>
 </html>

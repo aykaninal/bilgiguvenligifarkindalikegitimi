@@ -1,4 +1,6 @@
 {
+  "igFeedHelp": "Wähle Instagram im Teilen-Menü. Wenn Instagram nachfragt, wähle Beitrag oder Feed. Fehlt der Text, kopiere ihn unten und füge ihn ein.",
+  "igFeedOpen": "Instagram-Beitrag erstellen",
   "s000": "Informationssicherheit im Arbeitsalltag · Aykan İnal",
   "s001": "Zur Prüfungsanmeldung springen",
   "s002": "· Schulung zur Informationssicherheit",
@@ -342,7 +344,7 @@
   "s340": "Teilen",
   "s341": "Auf LinkedIn teilen",
   "s342": "Zertifikat zum LinkedIn-Profil hinzufügen",
-  "s343": "Auf Instagram teilen",
+  "s343": "Als Instagram-Beitrag teilen",
   "s344": "Auf X teilen",
   "s345": "Über WhatsApp teilen",
   "s346": "E-Mail-Entwurf mit Zertifikatsbild herunterladen",
@@ -518,5 +520,13 @@
   "greeting": "Guten Tag,",
   "language": "Sprache",
   "nativeNameHelp": "Geben Sie den Namen ein, der auf Ihrem Zertifikat stehen soll.",
-  "entry": "Schulung starten"
+  "entry": "Schulung starten",
+  "photoTitle": "Dein Beitrag auf {platform}",
+  "photoHelp": "Speichere das Foto, kopiere den Text und füge das Foto deinem Beitrag auf {platform} hinzu.",
+  "photoChoose": "Wähle {platform} im Teilen-Menü. Wenn der Text fehlt, kannst du ihn unten kopieren und einfügen.",
+  "photoCopy": "Beitragstext kopieren",
+  "photoOpen": "Beitrag auf {platform} öffnen",
+  "photoOnly": "Nur das Foto teilen",
+  "photoCaption": "Beitragstext",
+  "photoSuccess": "Ich habe die Prüfung zur Informationssicherheit mit {score} von {total} richtigen Antworten bestanden und mein Zertifikat erhalten."
 }

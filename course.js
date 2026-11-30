@@ -255,7 +255,7 @@
     let pdfObjectURL = null;
     let pngObjectURL = null;
     let draftURL = null;
-    let shareCaption = '';
+    let shareCaption = '', photoCaption = '';
     let certificatePNG = null;
     let publicCard = null;
     const cardOrigin = 'https://aykaninal-sertifika-paylasim.aykaninal.chatgpt.site';
@@ -877,9 +877,13 @@
     }
 
     function resetSharing() {
+      byId('photo-draft').hidden = true;
+      byId('photo-preview').removeAttribute('src');
+      byId('photo-caption').value = '';
+      byId('photo-save').removeAttribute('href');
       [pngObjectURL,pdfObjectURL,draftURL].forEach(url => { if (url) URL.revokeObjectURL(url); });
       pngObjectURL = pdfObjectURL = draftURL = certificatePNG = null;
-      shareCaption = '';
+      shareCaption = photoCaption = '';
       publicCard = null;
       ['png','save-file','eml','profile-add','share-profile','share-instagram'].forEach(id => byId(id).removeAttribute('href'));
       ['social','public-share-note','certificate-links','verify-note','retry-issue'].forEach(id => byId(id).hidden = true);
@@ -896,6 +900,7 @@
       const summary = t('captionLine',{score,total:questions.length});
       const details = (issuer ? t('issuer')+' · '+issuer : t('s167')) + '\n' + t('yourNumber') + ' · ' + award.id;
       shareCaption = summary + '\n' + details + '\n#BilgiGüvenliği #Microsoft365 @aykaninal';
+      photoCaption = t('photoSuccess',{score,total:questions.length}) + '\n' + details + '\n#BilgiGüvenliği #Microsoft365 @aykaninal';
       byId('share-instagram').href = 'https://www.instagram.com/create/select/';
       draftURL = URL.createObjectURL(emailDraft(t('greeting') + '\n\n' + shareCaption + '\n\n' + attempt.name));
       byId('eml').href = draftURL;
@@ -979,7 +984,76 @@
     });
     window.addEventListener('pageshow',() => showCourseOffer(true));
 
-    byId('certificate-post').addEventListener('click',() => shareCard('linkedin'));
+    const photoPlatforms = {linkedin:'LinkedIn',instagram:'Instagram',x:'X'};
+    let selectedPlatform = null, sharingPhoto = false;
+    function offerCourseAfterSharing() {
+      attempt.linkedinCourse = 'pending';
+      saveAttempt();
+      showCourseOffer();
+    }
+    function photoFile() {
+      if (!certificatePNG || typeof File !== 'function') return null;
+      return new File([certificatePNG],byId('png').download,{type:'image/png'});
+    }
+    function mobilePhotoSharing(file) {
+      const mobile = navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+      return Boolean(mobile && file && navigator.share && navigator.canShare?.({files:[file]}));
+    }
+    async function sharePhoto(platform,onlyFile=false) {
+      if (sharingPhoto || !certificatePNG || !attempt?.award) return;
+      const image = certificatePNG, name = photoPlatforms[platform], file = photoFile();
+      const native = mobilePhotoSharing(file), caption = photoCaption;
+      const link = byId('photo-open'), save = byId('photo-save');
+      selectedPlatform = platform;
+      byId('photo-title').textContent = t('photoTitle',{platform:name});
+      byId('photo-preview').src = pngObjectURL;
+      byId('photo-preview').alt = byId('art').alt || t('certTitle');
+      byId('photo-label').textContent = t('photoCaption');
+      byId('photo-caption').value = caption;
+      byId('photo-copy').textContent = t('photoCopy');
+      byId('photo-feedback').textContent = '';
+      save.href = pngObjectURL;
+      save.download = byId('png').download;
+      link.textContent = platform==='instagram' ? t('igFeedOpen') : t('photoOpen',{platform:name});
+      link.href = platform==='linkedin' ? 'https://www.linkedin.com/feed/?shareActive=true' :
+        platform==='instagram' ? byId('share-instagram').href : 'https://twitter.com/intent/tweet?text='+encodeURIComponent(caption);
+      byId('photo-only').hidden = !native;
+      byId('photo-only').textContent = t('photoOnly');
+      byId('photo-help').textContent = t(native && platform==='instagram'?'igFeedHelp':native?'photoChoose':'photoHelp',{platform:name});
+      byId('photo-draft').hidden = false;
+      byId('photo-title').focus();
+      if (!native) return;
+      const files = [file], data = {files,text:caption};
+      sharingPhoto = true;
+      try {
+        await navigator.share(!onlyFile && navigator.canShare(data)?data:{files});
+        if (image===certificatePNG && platform==='linkedin') offerCourseAfterSharing();
+      } catch (err) {
+        if (image===certificatePNG && err.name!=='AbortError') byId('photo-help').textContent = t('photoHelp',{platform:name});
+      } finally { sharingPhoto = false; }
+    }
+    byId('photo-copy').addEventListener('click',async () => {
+      const field = byId('photo-caption');
+      try {
+        await navigator.clipboard.writeText(field.value);
+        byId('photo-feedback').textContent = t('s483');
+      } catch {
+        field.focus();
+        field.select();
+      }
+    });
+    byId('photo-only').addEventListener('click',() => sharePhoto(selectedPlatform,true));
+    byId('photo-open').addEventListener('click',() => {
+      if (selectedPlatform==='linkedin' && attempt?.award) offerCourseAfterSharing();
+    });
+    byId('certificate-post').addEventListener('click',() => sharePhoto('linkedin'));
+    Object.keys(photoPlatforms).forEach(platform => {
+      byId('share-'+platform).addEventListener('click',event => {
+        event.preventDefault();
+        sharePhoto(platform);
+      });
+    });
     function setProfileLink(url) {
       byId('profile-add').href = url;
       byId('share-profile').href = url;
@@ -995,20 +1069,16 @@
       if (!certificatePNG || !attempt?.award) return;
       const image = certificatePNG, caption = shareCaption, status = byId('share-status');
       let shareTab = null;
-      if (platform==='linkedin') {
-        if (attempt.linkedinCourse) dismissCourseOffer();
-        try { navigator.clipboard?.writeText(caption).catch(()=>{}); } catch (_) {}
-      }
-      if (platform==='linkedin' || platform==='profile') {
+      if (platform==='profile') {
         shareTab = window.open('about:blank','_blank');
         if (shareTab) {
           shareTab.opener = null;
-          shareTab.document.title = platform==='profile' ? t('s342') : t('s341');
+          shareTab.document.title = t('s342');
           shareTab.document.body.textContent = t('s452');
         }
       }
       status.textContent = t('s474');
-      const buttons = ['share-linkedin','certificate-post','share-x','share-whatsapp'].map(byId);
+      const buttons = ['share-whatsapp'].map(byId);
       buttons.forEach(b => b.disabled = true);
       try {
         if (!publicCard) publicCard = uploadCard(attempt.award,questions.length-missedQuestions().length,attempt.isEmployee);
@@ -1024,64 +1094,16 @@
           status.textContent = t('s475');
           return;
         }
-        const targets = {
-          linkedin:'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(link),
-          x:'https://twitter.com/intent/tweet?text=' + encodeURIComponent(caption) + '&url=' + encodeURIComponent(link),
-          whatsapp:'https://wa.me/?text=' + encodeURIComponent(caption+'\n'+link)
-        };
         status.textContent = t('s476');
-        if (platform==='linkedin') {
-          if (shareTab?.closed) { status.textContent = t('s477'); return; }
-          if (shareTab) shareTab.location.replace(targets.linkedin);
-          attempt.linkedinCourse = 'pending';
-          saveAttempt();
-          if (shareTab) showCourseOffer();
-          else window.location.assign(targets.linkedin);
-          status.textContent = t('s478');
-        } else {
-          window.location.assign(targets[platform]);
-        }
+        window.location.assign('https://wa.me/?text=' + encodeURIComponent(caption+'\n'+link));
       } catch (_) {
         shareTab?.close();
         if (certificatePNG!==image) return;
-        if (platform==='linkedin' && attempt.linkedinCourse==='pending') dismissCourseOffer();
         publicCard = null;
         status.textContent = t('s479');
       } finally { buttons.forEach(b => b.disabled = false); }
     }
-    ['linkedin','x','whatsapp'].forEach(platform => {
-      byId('share-'+platform).addEventListener('click',() => shareCard(platform));
-    });
-    byId('share-instagram').addEventListener('click', async event => {
-      const image = certificatePNG;
-      if (!image) return;
-      const status = byId('share-status');
-      const file = typeof File==='function' ? new File([image],byId('png').download,{type:'image/png'}) : null;
-      const mobile = navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-        (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-      if (mobile && file && navigator.canShare?.({files:[file]}) && navigator.share) {
-        event.preventDefault();
-        try {
-          const data = {files:[file],text:shareCaption};
-          await navigator.share(navigator.canShare(data)?data:{files:[file]});
-          status.textContent = t('s480') + ' '+shareCaption;
-        } catch (err) {
-          if (err.name!=='AbortError') {
-            byId('png').click();
-            status.textContent = t('s481');
-          }
-        }
-        return;
-      }
-      byId('png').click();
-      status.textContent = t('s482');
-      try {
-        await navigator.clipboard.writeText(shareCaption);
-        if (image===certificatePNG) status.textContent += ' ' + t('s483');
-      } catch (_) {
-        if (image===certificatePNG) status.textContent += ' ' + t('s484') + ' ' + shareCaption;
-      }
-    });
+    byId('share-whatsapp').addEventListener('click',() => shareCard('whatsapp'));
     byId('print').addEventListener('click',() => window.print());
     byId('restart').addEventListener('click',() => {
       if (!window.confirm(t('s485'))) return;

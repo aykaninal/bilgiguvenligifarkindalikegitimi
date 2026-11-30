@@ -1,4 +1,6 @@
 {
+  "igFeedHelp": "Choose Instagram from the share menu. If prompted, choose Post or Feed. If the caption is empty, copy and paste the text below.",
+  "igFeedOpen": "Create an Instagram post",
   "s000": "Information Security Awareness Training · Aykan İnal",
   "s001": "Skip to participant sign-in",
   "s002": "· Information Security Awareness Training",
@@ -342,7 +344,7 @@
   "s340": "Share",
   "s341": "Share on LinkedIn",
   "s342": "Add certificate to my LinkedIn profile",
-  "s343": "Share on Instagram",
+  "s343": "Share as an Instagram feed post",
   "s344": "Share on X",
   "s345": "Share on WhatsApp",
   "s346": "Download an email draft with the certificate image",
@@ -518,5 +520,13 @@
   "greeting": "Hello,",
   "language": "Language",
   "nativeNameHelp": "Enter your name as it should appear on your certificate.",
-  "entry": "Start training"
+  "entry": "Start training",
+  "photoTitle": "Your {platform} post",
+  "photoHelp": "Save the photo, copy the caption and attach the photo to your {platform} post.",
+  "photoChoose": "Choose {platform} in the share menu. If the caption is missing, copy and paste the text below.",
+  "photoCopy": "Copy caption",
+  "photoOpen": "Open {platform} to post",
+  "photoOnly": "Share photo only",
+  "photoCaption": "Post caption",
+  "photoSuccess": "I earned my Information Security Awareness Training certificate by answering {score} out of {total} exam questions correctly."
 }
