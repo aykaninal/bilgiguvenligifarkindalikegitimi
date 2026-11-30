@@ -2,7 +2,8 @@
 const CourseLanguage = (() => {
   const original = {
  "igFeedHelp": "Paylaşım menüsünde Instagram’ı seç. Instagram seçenek sunarsa Gönderi veya Akış’a dokun. Açıklama boşsa aşağıdaki metni kopyalayıp yapıştır.",
- "igFeedOpen": "Instagram’da gönderi oluştur",
+ "igDesktopHelp": "Fotoğrafı kaydet ve açıklamayı kopyala. Instagram’da Oluştur (+) → Gönderi seçeneğine gidip fotoğrafı ekle.",
+  "igFeedOpen": "Instagram’ı aç",
  "photoTitle": "{platform} gönderin",
  "photoHelp": "Fotoğrafı kaydet, açıklamayı kopyala ve {platform} gönderine fotoğrafı ekle.",
  "photoChoose": "Paylaşım menüsünden {platform} uygulamasını seç. Açıklama boş kalırsa aşağıdaki metni kopyalayıp yapıştırabilirsin.",
@@ -514,9 +515,9 @@ const CourseLanguage = (() => {
  "statement2": "Bilgi Güvenliği Farkındalık Eğitimi’nin değerlendirme sınavını",
  "statement3": "{date} tarihinde başarıyla tamamlayarak bu sertifikayı almaya hak kazandınız.",
  "statement4": "Sizi tebrik eder, gelişim yolculuğunuzda başarılar dileriz.",
- "resultLine": "{score} / {total} doğru · Başarı barajı %80 ({pass} doğru).",
+ "resultLine": "{total} soruda {score} doğru, {wrong} yanlış, {blank} boş. Başarı barajı %80 ({pass} doğru).",
  "reviewLine": "Yanlış: {wrong} · Boş: {blank}. Doğru yanıtları ve açıklamaları aşağıda bulabilirsin.",
- "answeredLine": "{count} / {total} cevaplandı · Kalan soru: {left}",
+ "answeredLine": "Yanıtlanan soru sayısı: {count} · Kalan: {left}",
  "moduleLine": "{count} / {total} modül tamamlandı.",
  "positionLine": "Soru {i} / {total}",
  "jumpLine": "Soru {i}",
@@ -622,7 +623,7 @@ const CourseLanguage = (() => {
     let messages = original;
     if (lang !== 'tr') {
       try {
-        const res = await fetch('./locale-'+lang+'.json?v=photo-post-1');
+        const res = await fetch('./locale-'+lang+'.json?v=exam-result-2');
         if (!res.ok) throw Error('language');
         messages = await res.json();
         if(Object.keys(original).some(key=>typeof messages[key]!=='string')) throw Error('language');
