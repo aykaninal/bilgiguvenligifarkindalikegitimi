@@ -355,7 +355,7 @@ const CourseLanguage = (() => {
  "s340": "Paylaş",
  "s341": "LinkedIn’de paylaş",
  "s342": "LinkedIn profilime sertifika ekle",
- "s343": "Instagram’da gönderi olarak paylaş",
+ "s343": "Instagram’da paylaş",
  "s344": "X’te paylaş",
  "s345": "WhatsApp’ta paylaş",
  "s346": "Görselli e-posta taslağını indir",
