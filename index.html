@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Uzaktan çalışanlar için Windows Hello, Microsoft 365, Teams, SharePoint, OneDrive ve Passbolt güvenlik eğitimi. 30 soruluk sınav ve kişiye özel başarı sertifikası.">
+  <meta name="description" content="Günlük hayatta hesabını, telefonunu ve dosyalarını nasıl korursun? 15 kısa örnekten istediğin birini seç. Her örneğin sonunda bir soru var.">
   <title>Bilgi Güvenliği Farkındalık Eğitimleri · Aykan İnal</title>
   <style>
     :root { color-scheme:light; --brand-dark:#531112; --ink:#31272a; --muted:#4d627b; --line:#d8e2ed; --accent:#852038; --accent-soft:#f8eef1; --accent-border:#a56473; --bg:#f3f6fa; --wide:1170px }
@@ -198,7 +198,6 @@
     .exam-facts dd { margin:0; font-weight:700; color:#531112 }
     #intake .entry-check { display:grid; grid-template-columns:1.1rem minmax(0,1fr); align-items:start; column-gap:.6rem }
     #start-form .entry-check input { width:1.1rem; min-width:0; height:1.1rem; margin:.23rem 0 0 }
-    #issuer-preview { margin:.3rem 0 1rem 1.7rem; color:var(--muted); font-size:.92rem }
     #intake #full-name { max-width:100%; box-sizing:border-box }
     #back-to-result { margin-top:1rem }
     @media (min-width:761px) { #intake { position:sticky; top:1rem } }
@@ -530,7 +529,7 @@ License: OFL-1.1
   </style>
   <link rel="stylesheet" href="./languages.css?v=a0b5ecbe9c">
   <script>document.documentElement.setAttribute('data-language-pending','');</script>
-  <script src="./languages.js?v=d7009c28a0"></script>
+  <script src="./languages.js?v=5a0b5e721f"></script>
 </head>
 <body>
   <dialog id="language-dialog" aria-labelledby="language-title" aria-describedby="language-subtitle">
@@ -548,125 +547,119 @@ License: OFL-1.1
         <section id="training-card" aria-labelledby="training-title">
           <div class="training-intro">
             <h1 id="training-title" tabindex="-1">Bilgi Güvenliği Farkındalık Eğitimleri</h1>
-            <p>Uzaktan çalışma ortamında hesaplarınızı, cihazlarınızı ve paylaştığınız dosyaları nasıl koruyacağınızı 15 kısa modülde öğrenebilirsiniz. Başlamak için bir konu seçin.</p>
+            <p>Günlük hayatta hesabını, telefonunu ve dosyalarını nasıl korursun? 15 kısa örnekten istediğin birini seç. Her örneğin sonunda bir soru var.</p>
           </div>
           <div class="training-body">
             <div class="progress-line"><label for="learning-meter">Eğitim ilerlemen</label><span id="learning-label" role="status">0 / 15 modül tamamlandı.</span></div>
             <progress class="training-progress" id="learning-meter" value="0" max="15"></progress>
             <div class="modules">
 <details id="konu-windows" class="lesson">
-  <summary><span class="product">Windows Hello</span><span>İş bilgisayarını açarken</span></summary>
+  <summary><span class="product">Bilgisayar kilidi</span><span>Masandan kalkarken</span></summary>
   <div class="lesson-body">
-    <p class="scene">Sabah şirket bilgisayarını açtın. Windows ekranında iş hesabın görünüyor. PIN’ini girdikten sonra Teams de açıldı.</p>
-    <p>Windows oturumunu kendi iş hesabınla aç. Windows Hello PIN’i o cihazdaki oturum açma anahtarını kullanmanı sağlar. Kurumun ayarlarına bağlı olarak Teams ve diğer Microsoft 365 uygulamaları seni yeniden parola veya telefon onayı istemeden tanıyabilir.</p>
-    <p>Evde de masadan kalkarken Windows tuşu + L ile ekranını kilitle. PIN’ini destek görüşmesinde, sohbette veya e-postada kimseye verme.</p>
+    <p class="scene">Bilgisayarını sana özel kısa kodla (PIN) açtın. Kahve almaya giderken dosyan hâlâ ekranda.</p>
+    <p>Windows’ta ekranı kilitlemek için Windows tuşuna basılı tutup L’ye bas. Döndüğünde kaldığın yerden devam edebilirsin.</p>
+    <p>PIN’ini kendine sakla. İş bilgisayarına girdikten sonra Teams bazen seni tanır ve tekrar parola istemeden açılır.</p>
     <p class="source"><a href="https://support.microsoft.com/tr-tr/windows/security/configure-windows-hello">Microsoft · Windows Hello</a></p>
-    <p>Ortak yazıcıda hassas çıktıları hemen al. Tarayıcı güncellemelerini tarayıcının menüsünden veya kurumun yazılım merkezinden kontrol et.</p>
     <form class="practice" data-key="windows" data-answer="0">
-      <fieldset><legend>Evde masandan kalktığında açık oturumu nasıl korursun?</legend><label><input type="radio" name="practice-windows" value="0" required>Windows tuşu + L ile kilitlerim.</label>
+      <fieldset><legend>Kahve almak için masadan kalkıyorsun. Ekranı nasıl kilitlersin?</legend><label><input type="radio" name="practice-windows" value="0" required>Windows tuşu + L ile kilitlerim.</label>
 <label><input type="radio" name="practice-windows" value="1" required>Yalnızca monitörü kapatırım.</label></fieldset>
       <button type="submit">Yanıtı kontrol et</button><p role="status"></p>
     </form>
   </div>
 </details>
 <details id="konu-mfa" class="lesson">
-  <summary><span class="product">Microsoft Authenticator</span><span>Telefona onay isteği geldiğinde</span></summary>
+  <summary><span class="product">Telefonda giriş onayı</span><span>Telefona onay isteği geldiğinde</span></summary>
   <div class="lesson-body">
-    <p class="scene">Microsoft 365’i kendin açtın. Oturum açma ekranında bir sayı, telefonunda da Authenticator bildirimi göründü.</p>
-    <p>Çok faktörlü kimlik doğrulama (MFA) istendiğinde, işlemi o anda senin başlattığını ve hesap bilgisini kontrol et. Sayı eşleştirme isteniyorsa kendi giriş ekranında gördüğün sayıyı Authenticator’a gir.</p>
-    <p>Giriş başlatmadığın halde bildirim gelirse isteği reddet ve BT’ye bildir. Sana mesajla gönderilen bir sayıyı girme ve doğrulama kodunu paylaşma.</p>
+    <p class="scene">Telefonunda “Girişi onaylıyor musun?” diye bir bildirim gördün.</p>
+    <p>O anda hesabına sen mi giriyordun? Öyleyse hesap adını kontrol et. Uygulama sayı isterse kendi giriş ekranındaki sayıyı yaz.</p>
+    <p>Giriş yapan sen değilsen “Reddet”e bas. İş yerinin teknik destek ekibine (BT) haber ver. Sana mesajla yollanan bir sayıyı girme.</p>
     <p class="source"><a href="https://learn.microsoft.com/tr-tr/entra/identity/authentication/how-to-mfa-number-match">Microsoft · Authenticator’da sayı eşleştirme</a></p>
     <form class="practice" data-key="mfa" data-answer="1">
-      <fieldset><legend>Giriş yapmadığın sırada doğrulama bildirimi geldi. Ne yaparsın?</legend><label><input type="radio" name="practice-mfa" value="0" required>Onaylayıp sonra BT’ye sorarım.</label>
+      <fieldset><legend>Telefonun giriş onayı istedi. Giriş yapan sen değilsin. Ne yaparsın?</legend><label><input type="radio" name="practice-mfa" value="0" required>Onaylayıp sonra BT’ye sorarım.</label>
 <label><input type="radio" name="practice-mfa" value="1" required>Reddeder ve bilinen BT kanalına bildiririm.</label></fieldset>
       <button type="submit">Yanıtı kontrol et</button><p role="status"></p>
     </form>
   </div>
 </details>
 <details id="konu-outlook" class="lesson">
-  <summary><span class="product">Outlook</span><span>Gelen kutusundaki acil talep</span></summary>
+  <summary><span class="product">Şüpheli e-postalar</span><span>Gelen kutusundaki acil talep</span></summary>
   <div class="lesson-body">
-    <p class="scene">Bir tedarikçi, bugün yapılacak ödeme için yeni bir IBAN gönderdi. E-postanın altında tanıdığın kişinin imzası var.</p>
-    <p>Ödemeyi beklet. Tedarikçiye, daha önce doğrulanmış telefon numarasından ulaş. E-postadaki yeni numarayı aramak veya aynı yazışmaya yanıt vermek talebin gerçekliğini doğrulamaz.</p>
-    <p>Şüpheli iletiyi şirketinin bildirim süreciyle BT’ye ilet. Outlook’ta kimlik avı bildirme seçeneği açıksa onu kullanabilirsin.</p>
+    <p class="scene">Her ay ödeme yaptığın firma e-postayla yeni bir banka hesabı gönderdi. İmza tanıdık geliyor.</p>
+    <p>Ödemeyi beklet. Firmayı önceden bildiğin numaradan ara ve hesap değişikliğini sor. Aramak için yeni e-postadaki numarayı kullanma.</p>
+    <p>Mesaj şüpheliyse teknik desteğe bildir. Outlook’ta varsa “Kimlik avını bildir” seçeneğini kullanabilirsin.</p>
     <p class="source"><a href="https://support.microsoft.com/tr-tr/security/protect-yourself-from-phishing">Microsoft · Kimlik avından korunma</a></p>
-    <p>Kargo SMS’i veya QR kod iş hesabıyla giriş ya da ödeme istiyorsa, bağlantıdaki bilgileri kullanmadan resmi uygulamadan veya bilinen iletişim kanalından doğrula.</p>
     <form class="practice" data-key="outlook" data-answer="1">
-      <fieldset><legend>Tedarikçinin IBAN değişikliğini hangi numaradan teyit edersin?</legend><label><input type="radio" name="practice-outlook" value="0" required>Yeni e-postanın imzasındaki numaradan.</label>
+      <fieldset><legend>Yeni banka hesabını kontrol etmek için hangi numarayı ararsın?</legend><label><input type="radio" name="practice-outlook" value="0" required>Yeni e-postanın imzasındaki numaradan.</label>
 <label><input type="radio" name="practice-outlook" value="1" required>Daha önce doğrulanmış kayıtlı numaradan.</label></fieldset>
       <button type="submit">Yanıtı kontrol et</button><p role="status"></p>
     </form>
   </div>
 </details>
 <details id="konu-teams" class="lesson">
-  <summary><span class="product">Teams</span><span>Uzaktan destek isteyen kişi</span></summary>
+  <summary><span class="product">Ekran paylaşımı</span><span>Uzaktan destek isteyen kişi</span></summary>
   <div class="lesson-body">
-    <p class="scene">“BT Destek” adlı bir kişi Teams’ten yazdı. Kameranı düzeltmek için hemen aramaya katılmanı ve ekran kontrolünü vermeni istiyor. Sen destek kaydı açmadın.</p>
-    <p>İsteği beklet. Şirketin bilinen destek portalını kendin aç veya rehberindeki BT numarasını ara. Talep ve kişi doğrulanana kadar bağlantıyı açma, ekranını paylaşma ve uzaktan kontrol verme.</p>
-    <p>Doğrulanmış bir toplantıda yalnızca sunumu göstereceksen paylaşım menüsünden sunum penceresini seç. Şifre kasanı açman gerekirse önce paylaşımı durdur.</p>
+    <p class="scene">Teams’te biri “Kameranı düzelteyim, bilgisayarının kontrolünü bana ver” diye yazdı. Sen yardım istemedin.</p>
+    <p>Kontrolü vermeden önce iş yerinin bildiğin destek numarasını ara. Sana yazan kişiyi onların gönderip göndermediğini sor.</p>
+    <p>Toplantıda bir sunum göstereceksen yalnızca sunum penceresini paylaş. Parolalarını açmadan önce ekran paylaşımını durdur.</p>
     <p class="source"><a href="https://support.microsoft.com/tr-tr/teams/chat/prevent-spam-or-phishing-attempts-from-external-chats-in-microsoft-teams">Microsoft · Teams’te şüpheli sohbetler</a></p>
-    <p>Kamusal alanlarda kulaklık taksan da söylediklerin duyulabilir. Gizli görüşmeleri özel bir yerde yap. Çalışma ortamının bir fotoğrafını paylaşmadan önce ekrandaki bilgileri kontrol et.</p>
     <form class="practice" data-key="teams" data-answer="0">
-      <fieldset><legend>Sunum yaparken müşterinin sadece sunumu görmesi için neyi paylaşırsın?</legend><label><input type="radio" name="practice-teams" value="0" required>Sunum penceresini.</label>
+      <fieldset><legend>Müşteriye yalnızca sunumu göstermek istiyorsun. Neyi paylaşırsın?</legend><label><input type="radio" name="practice-teams" value="0" required>Sunum penceresini.</label>
 <label><input type="radio" name="practice-teams" value="1" required>Masaüstünün tamamını.</label></fieldset>
       <button type="submit">Yanıtı kontrol et</button><p role="status"></p>
     </form>
   </div>
 </details>
 <details id="konu-onedrive" class="lesson">
-  <summary><span class="product">OneDrive</span><span>Taslağı bir kişiyle paylaşırken</span></summary>
+  <summary><span class="product">Dosya gönderme</span><span>Taslağı bir kişiyle paylaşırken</span></summary>
   <div class="lesson-body">
-    <p class="scene">Şirket OneDrive’ında hazırladığın teklif taslağını yalnızca Ece okuyacak. Adres defterinde aynı isimli iki kişi var.</p>
-    <p>İş hesabındaki dosyanın paylaşım ayarlarını aç. Bağlantıyı belirli kişilerle sınırla, Ece’nin kurumsal adresini kontrol et ve görüntüleme izni ver. Göndermeden önce mevcut erişimleri de gözden geçir.</p>
-    <p>Yanlış kişiye erişim verdiysen dosyadaki erişim ayarlarını hemen kontrol et. Yetkin varsa ilgili erişimi kaldır ve özellikle hassas bilgi söz konusuysa BT’ye bildir. Sohbet mesajını silmek dosya iznini kaldırmaz.</p>
+    <p class="scene">Teklifi yalnızca Ece okuyacak. Kişi listende iki Ece var.</p>
+    <p>OneDrive’da “Paylaş”ı aç. Ece’nin iş adresini kontrol et. Sadece onu seç ve “Görüntüleyebilir” izni ver. Böylece dosyayı okur, üzerinde değişiklik yapamaz.</p>
+    <p>Yanlış kişiyi mi seçtin? Dosyanın paylaşım ayarlarından o kişinin erişimini kaldır veya dosya sahibinden yardım iste. Gizli bilgi paylaşıldıysa teknik desteğe bildir.</p>
     <p class="source"><a href="https://support.microsoft.com/tr-tr/onedrive/sharepoint/manage-sharing-and-permissions-in-onedrive-and-sharepoint">Microsoft · Paylaşımı ve erişimi yönetme</a></p>
-    <p>Müşteri verisini bir yapay zekâ aracında işlemeden önce o aracın bu veri türü için kurumca onaylandığını kontrol et.</p>
     <form class="practice" data-key="onedrive" data-answer="0">
-      <fieldset><legend>Bir kişi taslağı yalnızca okuyacak. Hangi izni seçersin?</legend><label><input type="radio" name="practice-onedrive" value="0" required>Alıcının doğrulanmış hesabı için görüntüleme.</label>
+      <fieldset><legend>Ece dosyayı okuyacak. Hangi izni seçersin?</legend><label><input type="radio" name="practice-onedrive" value="0" required>Sadece Ece’nin iş hesabına okuma izni.</label>
 <label><input type="radio" name="practice-onedrive" value="1" required>Kuruluşta bağlantıyı alan herkese düzenleme.</label></fieldset>
       <button type="submit">Yanıtı kontrol et</button><p role="status"></p>
     </form>
   </div>
 </details>
 <details id="konu-sharepoint" class="lesson">
-  <summary><span class="product">SharePoint</span><span>Ekibin ortak dosyasını güncellerken</span></summary>
+  <summary><span class="product">Ortak dosyalar</span><span>Ekibin ortak dosyasını güncellerken</span></summary>
   <div class="lesson-body">
-    <p class="scene">Haftalık vardiya çizelgesini ekip birlikte güncelliyor. Yarın izinlisin ve çalışma arkadaşların aynı dosyayla devam edecek.</p>
-    <p>Çizelgeyi ilgili ekibin SharePoint belge kitaplığında tut. Teams’te ilgili kanalın dosyalar bölümünden de aynı belgeye ulaşabilirsiniz. Ekibe bağlantısını göndererek herkesin aynı dosyada çalışmasını sağla.</p>
-    <p>Yayımlamadan önce site veya kanalın kimlere açık olduğunu kontrol et. Özel bir personel belgesi için yalnızca ilgili kişilerin erişebildiği alanı kullan.</p>
+    <p class="scene">Yarın izindesin. Ekibin vardiya listesini sen yokken de güncelleyecek.</p>
+    <p>Listeyi ekibinin ortak klasörüne kaydet. Örneğin Teams kanalındaki dosyaları veya SharePoint’i kullanabilirsin. Ekibe dosyanın bağlantısını gönder. Herkes aynı listeyi düzenlesin.</p>
+    <p>Gizli bir dosya eklemeden önce klasörü kimlerin açabildiğine bak. İzinleri göremiyorsan klasör sahibine sor.</p>
     <p class="source"><a href="https://support.microsoft.com/tr-tr/sharepoint/legacy/collaborating-with-teams-sharepoint-and-onedrive">Microsoft · Teams, SharePoint ve OneDrive ile çalışma</a></p>
-    <p>Evde bir dosyaya erişemediğinde şirketin onaylı cihazını ve erişim yöntemini kullan. Ekip belgesini kişisel posta veya bulut hesabına aktarmadan BT’den destek iste.</p>
     <form class="practice" data-key="sharepoint" data-answer="1">
-      <fieldset><legend>Ekibin sen yokken de güncelleyeceği dosyayı nerede tutarsın?</legend><label><input type="radio" name="practice-sharepoint" value="0" required>Kişisel masaüstümde.</label>
-<label><input type="radio" name="practice-sharepoint" value="1" required>Uygun erişim izinleri olan ekip kitaplığında.</label></fieldset>
+      <fieldset><legend>İzindeyken de ekibinin kullanacağı dosyayı nerede saklarsın?</legend><label><input type="radio" name="practice-sharepoint" value="0" required>Kişisel masaüstümde.</label>
+<label><input type="radio" name="practice-sharepoint" value="1" required>Ekibin açıp düzenleyebildiği ortak klasörde.</label></fieldset>
       <button type="submit">Yanıtı kontrol et</button><p role="status"></p>
     </form>
   </div>
 </details>
 <details id="konu-passbolt" class="lesson">
-  <summary><span class="product">Passbolt</span><span>İş parolasını kullanırken ve paylaşırken</span></summary>
+  <summary><span class="product">Parola güvenliği</span><span>Her hesaba ayrı parola</span></summary>
   <div class="lesson-body">
-    <p class="scene">Yeni bir iş uygulamasına hesap açıyorsun. Daha sonra bir ekip arkadaşın, ortak kullanılan tedarikçi portalına erişmesi gerektiğini söylüyor.</p>
-    <p>Yeni hesap için Passbolt’ta o hizmete özel güçlü bir parola üret. Parolayı hizmette ayarladıktan sonra doğru adres ve kullanıcı adıyla şirket kasasına kaydet. Kaydı kullanırken uygulamanın adresini kontrol et.</p>
-    <p>Kendi iş hesabının parolasını kendine sakla. Paylaşımı onaylı bir ekip hesabında kayıt sahibiysen Passbolt’tan yalnızca yetkili kişi veya gruba gereken izni ver. Yalnızca kullanacak biri için okuma izni yeterlidir. Paylaşma yetkin yoksa kayıt sahibinden erişim iste. Parolayı Teams’e, e-postaya veya destek kaydına yapıştırma.</p>
-    <p class="source"><a href="https://www.passbolt.com/docs/user/basic-features/browser/share-resource/">Passbolt · Kayıt paylaşımı ve izinler</a></p>
+    <p class="scene">Yeni bir uygulamaya girdin. Yanındaki arkadaşın “Ben de kullanacağım, parolanı söyler misin?” diyor.</p>
+    <p>Her hesap için uzun ve farklı bir parola seç. İş yerin izin veriyorsa parolalarını bir parola yöneticisinde saklayabilirsin. Bu uygulama parolalarını senin için hatırlar.</p>
+    <p>İş arkadaşın kendi hesabıyla girsin. Gerekirse onun için erişim iste. Aynı hesabı kullanmanız şartsa parolayı mesajla yollamadan önce teknik desteğe güvenli paylaşım yolunu sor.</p>
+    <p class="source"><a href="https://www.ncsc.gov.uk/collection/passwords/password-manager-buyers-guide">NCSC · Parola yöneticisi seçme rehberi</a></p>
     <form class="practice" data-key="passbolt" data-answer="1">
-      <fieldset><legend>Bir arkadaşının ortak portal kaydına erişmesi gerekiyor. Hangi yolu kullanırsın?</legend><label><input type="radio" name="practice-passbolt" value="0" required>Parolayı Teams mesajına yapıştırırım.</label>
-<label><input type="radio" name="practice-passbolt" value="1" required>Yetkili kişiye Passbolt kaydında gereken erişimi veririm veya sahibinden isterim.</label></fieldset>
+      <fieldset><legend>Arkadaşın da uygulamayı kullanacak. Herkesin kendi hesabı olabiliyor. Ne yaparsın?</legend><label><input type="radio" name="practice-passbolt" value="0" required>Kendi parolamı özel mesajla gönderirim.</label>
+<label><input type="radio" name="practice-passbolt" value="1" required>Kendi hesabıyla giriş yapabilmesi için gereken erişimi isterim.</label></fieldset>
       <button type="submit">Yanıtı kontrol et</button><p role="status"></p>
     </form>
   </div>
 </details>
 <details id="konu-bildirim" class="lesson">
-  <summary><span class="product">BT destek</span><span>Bir hata yaptıysan bildirirken</span></summary>
+  <summary><span class="product">Teknik destek</span><span>Bir hata yaptıysan bildirirken</span></summary>
   <div class="lesson-body">
-    <p class="scene">Toplantı arasında açtığın sayfaya iş parolanı girdin. Ardından adresin her zaman kullandığın adresten farklı olduğunu fark ettin.</p>
-    <p>Sayfayla etkileşimi kes. Şirketin bildiğin destek kanalından hemen BT’ye ulaş. Hangi iş hesabının etkilendiğini, yaklaşık saati, parolayı girdiğini ve varsa hangi onayı verdiğini söyle. Parolanı şirketin bilinen hesap yönetimi yolundan değiştir. BT ekibi etkin oturumları ve erişimleri de inceleyebilir.</p>
-    <p>Örnek bildirim: “Saat 15.10 civarında Teams’ten gelen bir bağlantıya iş parolamı girdim. Authenticator isteğini reddettim.” Bildirime parolanı, PIN’ini veya tek kullanımlık kodunu yazma.</p>
+    <p class="scene">Bir bağlantıyı açıp iş parolanı yazdın. Sonra adresin her zamankinden farklı olduğunu gördün.</p>
+    <p>Sayfayı kapat. Hemen teknik desteğe haber ver. Parolanı, normalde kullandığın iş sitesini kendin açarak değiştir.</p>
+    <p>Şöyle anlatabilirsin: “Saat üç gibi bir bağlantı açtım ve iş parolamı yazdım.” Hangi hesabı kullandığını söyle. Parolanı veya doğrulama kodunu mesaja yazma.</p>
     <p class="source"><a href="https://support.microsoft.com/tr-tr/security/protect-yourself-from-phishing">Microsoft · Kimlik avı sonrasında yapılacaklar</a></p>
-    <p>Kayıp iş cihazını, bulunmasını beklemeden BT’ye bildir. Kaynağı belirsiz USB belleği bilgisayara takmadan yetkili kişiye teslim et.</p>
     <form class="practice" data-key="bildirim" data-answer="0">
-      <fieldset><legend>BT’ye bir olay bildirirken hangi bilgileri eklersin?</legend><label><input type="radio" name="practice-bildirim" value="0" required>Olayın yaklaşık saati, ilgili iş hesabı ve yaptığım işlem.</label>
+      <fieldset><legend>Teknik desteğe neyi anlatırsın?</legend><label><input type="radio" name="practice-bildirim" value="0" required>Olayın yaklaşık saati, ilgili iş hesabı ve yaptığım işlem.</label>
 <label><input type="radio" name="practice-bildirim" value="1" required>Parolam ve gelen tek kullanımlık doğrulama kodu.</label></fieldset>
       <button type="submit">Yanıtı kontrol et</button><p role="status"></p>
     </form>
@@ -675,12 +668,12 @@ License: OFL-1.1
 <details id="konu-sms-qr" class="lesson">
   <summary><span class="product">SMS ve QR kodları</span><span>Telefonda bir bağlantı açarken</span></summary>
   <div class="lesson-body">
-    <p class="scene">Telefonuna “Paketin teslim edilemedi” mesajı geldi. Başka bir gün, katıldığın etkinliğin programını açan QR kod seni bir oturum açma sayfasına götürdü.</p>
-    <p>Önce talebi düşün. Paket takibi ya da herkese açık bir program için senden hangi bilgiler isteniyor? Beklenmedik bir ödeme veya iş parolası talebi görürsen sayfayı kapat. Kargoyu zaten kullandığın uygulamadan, etkinlik programını organizatörün duyurduğu adresten kontrol et.</p>
-    <p>QR kodun açacağı adresi önizle. Tanıdık bir logo veya adresin HTTPS ile başlaması, sayfayı kimin yönettiğini tek başına doğrulamaz.</p>
+    <p class="scene">“Paketiniz bekliyor, teslimat için ödeme yapın.” Telefonuna böyle bir mesaj geldi. Gerçekten paket bekliyorsun.</p>
+    <p>Mesajdaki bağlantıya dokunma. Kargo şirketinin her zaman kullandığın uygulamasını aç. Gerçekten ödeme gerekiyor mu, oradan bak.</p>
+    <p>QR kod da bir bağlantı açar. Bir etkinliğin programına bakarken iş parolan sorulursa sayfayı kapat. Programı nereden bulacağını etkinliği düzenleyenlere sor.</p>
     <p class="source"><a href="https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information" target="_blank" rel="noopener noreferrer">FTC · QR kodlarla gelen dolandırıcılık girişimleri</a></p>
     <form class="practice" data-key="sms-qr" data-answer="1">
-      <fieldset><legend>Etkinlik afişindeki QR kod iş hesabınla giriş istiyor. Programı nasıl bulursun?</legend>
+      <fieldset><legend>QR kodu açtın. Etkinlik programı için iş parolan isteniyor. Programı nereden bulursun?</legend>
         <label><input type="radio" name="practice-sms-qr" value="0" required>Parolamı girdikten sonra adresi kontrol ederim.</label>
         <label><input type="radio" name="practice-sms-qr" value="1" required>Organizatörün resmi duyurusundaki bağlantıyı kullanırım.</label>
         <label><input type="radio" name="practice-sms-qr" value="2" required>Sayfada etkinliğin logosu varsa giriş yaparım.</label>
@@ -690,14 +683,14 @@ License: OFL-1.1
   </div>
 </details>
 <details id="konu-cihaz-kayip" class="lesson">
-  <summary><span class="product">Kayıp cihaz ve USB bellek</span><span>Sana ait bir cihaz kaybolduğunda veya bir bellek bulduğunda</span></summary>
+  <summary><span class="product">Kayıp cihaz ve USB bellek</span><span>Kayıp telefon veya bulunan USB bellek</span></summary>
   <div class="lesson-body">
-    <p class="scene">Trenden indikten sonra iş telefonunun yanında olmadığını fark ettin. Ofise vardığında ise toplantı masasının üzerinde sahipsiz bir USB bellek gördün.</p>
-    <p>Kayıp iş cihazını fark ettiğin anda bilinen destek kanalından BT’ye bildir. Cihaz türünü, en son nerede ve ne zaman gördüğünü söyle. Kayıp eşya bürosuna da başvurabilirsin. Cihazın sonradan bulunursa aynı destek kaydını güncelle.</p>
-    <p>Bulduğun belleği sahibini öğrenmek amacıyla bilgisayara takma. Bulunduğu yeri belirterek yetkili kişiye teslim et.</p>
+    <p class="scene">Otobüsten indin. İş telefonun cebinde yok. En son otobüste kullandığını hatırlıyorsun.</p>
+    <p>Hemen teknik desteği ara. Hangi cihaz olduğunu, en son nerede ve ne zaman gördüğünü söyle. Cihazı bulursan bunu da bildir.</p>
+    <p>Peki ya bir USB bellek bulursan? İçine bakmak için bilgisayara takma. Nerede bulduğunu söyleyip teknik desteğe teslim et.</p>
     <p class="source"><a href="https://www.ncsc.gov.uk/sites/default/files/pdfs/publication/end-user-devices-advice-end-users.pdf" target="_blank" rel="noopener noreferrer">NCSC · İş cihazlarını güvenli kullanma</a></p>
     <form class="practice" data-key="cihaz-kayip" data-answer="2">
-      <fieldset><legend>İş telefonun takside kalmış olabilir. Sürücüye ulaşmaya çalışırken ne yaparsın?</legend>
+      <fieldset><legend>İş telefonunu takside unuttun. Sürücüyü ararken başka ne yaparsın?</legend>
         <label><input type="radio" name="practice-cihaz-kayip" value="0" required>Sürücü dönene kadar kurumla iletişime geçmem.</label>
         <label><input type="radio" name="practice-cihaz-kayip" value="1" required>Telefon kilitliyse ertesi günü beklerim.</label>
         <label><input type="radio" name="practice-cihaz-kayip" value="2" required>Kayıp cihazı hemen BT’ye bildirir, son gördüğüm yeri ve saati paylaşırım.</label>
@@ -709,12 +702,12 @@ License: OFL-1.1
 <details id="konu-ortak-ortam" class="lesson">
   <summary><span class="product">Ortak çalışma alanları</span><span>Ekranı, kâğıdı ve konuşmayı korurken</span></summary>
   <div class="lesson-body">
-    <p class="scene">Ortak ofiste bir çalışan listesi yazdırıyorsun. Yazıcı koridorun sonunda ve o sırada bir müşteri seni telefondan arıyor.</p>
-    <p>Yazdırmayı cihazın başında başlat veya varsa kişisel kodla baskıyı serbest bırak. Sayfaları hemen al. Bilgisayarından ayrılırken ekranı kilitle. Dönüşte listenin ekranda oturduğun yerin arkasından okunup okunmadığına bak.</p>
-    <p>Müşteri kişisel veya mali bilgileri görüşmek istiyorsa özel bir alana geç ya da görüşmeyi başka bir saate al. Kulaklığın olsa da çevredekiler senin söylediklerini duyabilir.</p>
+    <p class="scene">Çalışan listesini ortak yazıcıya göndereceksin. Yazıcı koridorda, herkesin geçebildiği bir yerde.</p>
+    <p>Yazıcıya git ve tüm sayfaları çıkar çıkmaz al. Kodla baskı seçeneği varsa sayfaları yazıcının başında kendi kodunla çıkar.</p>
+    <p>Müşteri telefonda özel bilgi sorarsa sessiz ve özel bir yere geç. Kulaklık taksan da yanındaki kişiler senin sesini duyar.</p>
     <p class="source"><a href="https://www.ncsc.gov.uk/sites/default/files/pdfs/publication/end-user-devices-advice-end-users.pdf" target="_blank" rel="noopener noreferrer">NCSC · Ortak alanlarda iş cihazları</a></p>
     <form class="practice" data-key="ortak-ortam" data-answer="0">
-      <fieldset><legend>Ortak masada otururken müşteri ödeme ayrıntılarını sordu. Nasıl yanıt verirsin?</legend>
+      <fieldset><legend>Yan masada başkaları oturuyor. Müşteri ödeme bilgilerini sordu. Ne yaparsın?</legend>
         <label><input type="radio" name="practice-ortak-ortam" value="0" required>Özel bir alana geçince konuşmayı öneririm.</label>
         <label><input type="radio" name="practice-ortak-ortam" value="1" required>Müşterinin adını söylemeden ödeme bilgilerini okurum.</label>
         <label><input type="radio" name="practice-ortak-ortam" value="2" required>Kamerayı kapatıp aynı masada konuşurum.</label>
@@ -726,12 +719,12 @@ License: OFL-1.1
 <details id="konu-yapay-zeka" class="lesson">
   <summary><span class="product">Yapay zekâ araçları</span><span>İş belgesini bir araca yüklemeden önce</span></summary>
   <div class="lesson-body">
-    <p class="scene">Bir müşteri başvurusuna hızlıca cevap hazırlamak istiyorsun. Kullanacağın sohbet aracına başvuruyu olduğu gibi yapıştırmak işini kolaylaştıracak gibi görünüyor.</p>
-    <p>Önce belgedeki adları, iletişim bilgilerini, müşteri numaralarını ve şirket içi ayrıntıları belirle. Kurumun bu araçta hangi bilgilerin kullanılmasına izin verdiğini kontrol et. Emin değilsen belgeyi yüklemeden sor.</p>
-    <p>Yalnızca bir cevap taslağı istiyorsan gerçek kaydı paylaşmadan, uydurma bilgilerle benzer bir örnek yazabilirsin. Hazırlanan cevabı müşteriye göndermeden önce doğruluğunu kontrol et.</p>
+    <p class="scene">Bir müşteriye cevap yazacaksın. Yapay zekâdan yardım almak için müşterinin mesajını kopyalamak üzeresin.</p>
+    <p>Mesajda ad, telefon veya müşteri numarası var mı? İş yerinin bu bilgileri o araca yüklemeye izin verdiğinden emin ol. Emin değilsen yüklemeden sor.</p>
+    <p>Sadece bir cümle örneği mi lazım? “Teslimatı geciken bir müşteri için kısa bir özür mesajı yaz” diyebilirsin. Göndermeden önce cevabı oku ve kontrol et.</p>
     <p class="source"><a href="https://www.cyber.gov.au/publication/personal-cyber-security-handbook/secure-your-online-activity" target="_blank" rel="noopener noreferrer">ASD · Çevrim içi araçlarda bilgilerin korunması</a></p>
     <form class="practice" data-key="yapay-zeka" data-answer="1">
-      <fieldset><legend>Yalnızca bir yanıt üslubu denemek istiyorsun. Hangi girdi uygundur?</legend>
+      <fieldset><legend>Gerçek müşteri bilgisi vermeden nasıl örnek cevap hazırlatırsın?</legend>
         <label><input type="radio" name="practice-yapay-zeka" value="0" required>Adı silinmiş ama müşteri numarası görünen gerçek başvuru.</label>
         <label><input type="radio" name="practice-yapay-zeka" value="1" required>Gerçek kişiye veya kuruma ait bilgi içermeyen örnek bir başvuru.</label>
         <label><input type="radio" name="practice-yapay-zeka" value="2" required>Gerçek yazışmanın ekran görüntüsü.</label>
@@ -743,12 +736,12 @@ License: OFL-1.1
 <details id="konu-sosyal-medya" class="lesson">
   <summary><span class="product">Sosyal medya</span><span>Çalışma ortamından fotoğraf paylaşırken</span></summary>
   <div class="lesson-body">
-    <p class="scene">Ekibinle bir başarıyı kutluyorsun. Paylaşacağın fotoğrafta arka ekranda açık bir destek talebi, masada da ziyaretçi kartı görünüyor.</p>
-    <p>Göndermeden önce fotoğrafı büyüt. Ekranları, beyaz tahtaları, kartları ve masadaki belgeleri kontrol et. Hassas içerik görünüyorsa kaldırıp temiz bir fotoğraf çek. Ekip arkadaşlarını veya şirket içi bilgileri paylaşırken ilgili izinleri gözet.</p>
-    <p>Bir paylaşımın erişimini bağlantılarınla sınırlasan bile görüntü kaydedilebilir. Gönderiyi silsen bile başka kişilerde kayıtlı kopyalar kalabilir.</p>
+    <p class="scene">İş yerinde çektiğin fotoğrafı paylaşmak istiyorsun. Arkadaki ekranda bir müşterinin adı okunuyor.</p>
+    <p>Ekranı kapat ve fotoğrafı yeniden çek. Paylaşmadan önce yaklaştırıp masadaki kâğıtlara, kartlara ve tahtalara da bak. Fotoğraftaki kişilere paylaşmadan önce sor.</p>
+    <p>Bir fotoğrafı yalnızca arkadaşlarına göstersen bile birisi kaydedebilir. Sonradan silmen o kopyayı kaldırmaz.</p>
     <p class="source"><a href="https://www.cyber.gov.au/publication/personal-cyber-security-handbook/secure-your-online-activity" target="_blank" rel="noopener noreferrer">ASD · Çevrim içi paylaşımlarda gizlilik</a></p>
     <form class="practice" data-key="sosyal-medya" data-answer="2">
-      <fieldset><legend>Masa fotoğrafının köşesinde müşterinin adı okunuyor. En uygun seçim hangisi?</legend>
+      <fieldset><legend>Fotoğrafta müşterinin adı görünüyor. Ne yaparsın?</legend>
         <label><input type="radio" name="practice-sosyal-medya" value="0" required>Gönderiyi yalnızca yakın çevreme açmak.</label>
         <label><input type="radio" name="practice-sosyal-medya" value="1" required>Fotoğrafın açıklamasında müşterinin adını anmamak.</label>
         <label><input type="radio" name="practice-sosyal-medya" value="2" required>Belgeyi kaldırıp fotoğrafı yeniden çekmek ve yeni kareyi kontrol etmek.</label>
@@ -760,13 +753,13 @@ License: OFL-1.1
 <details id="konu-guncelleme" class="lesson">
   <summary><span class="product">Yazılım güncellemeleri</span><span>Gerçek güncelleme uyarısını ayırt ederken</span></summary>
   <div class="lesson-body">
-    <p class="scene">Bir haber sayfasını okurken tarayıcı logolu bir pencere açılıyor ve hemen bir kurulum dosyası indirmeni istiyor.</p>
-    <p>Sayfadaki düğmeyi kullanmadan sekmeyi kapat. Tarayıcıyı kendi menüsünden kontrol et. Örneğin Edge’de Ayarlar ve diğer seçenekler → Yardım ve geri bildirim → Microsoft Edge hakkında yolunu açabilirsin. Yönetilen cihazlarda şirketinin belirlediği yazılım merkezini veya BT kanalını kullan.</p>
-    <p>Dosyayı yanlışlıkla indirdiysen açma. Çalıştırdıysan neyi, ne zaman açtığını hemen BT’ye bildir. Kurulum sırasında güvenlik araçlarını kapatman istenirse işlemi durdur.</p>
+    <p class="scene">Haber okurken “Tarayıcını hemen güncelle” yazan bir kutu açıldı. İçinde bir indirme düğmesi var.</p>
+    <p>Düğmeye basmadan o sekmeyi kapat. Tarayıcının kendi menüsünden güncelleme olup olmadığına bak. İş bilgisayarında nereden bakacağını bilmiyorsan teknik desteğe sor.</p>
+    <p>Dosyayı indirdiysen açma. Açtıysan teknik desteğe hangi dosyayı ne zaman açtığını söyle. Kurulum için virüs korumasını kapatma.</p>
     <p class="source"><a href="https://support.microsoft.com/en-us/edge/getting-the-latest-microsoft-edge-update-just-got-easier" target="_blank" rel="noopener noreferrer">Microsoft · Edge güncellemelerini kontrol etme</a></p>
     <form class="practice" data-key="guncelleme" data-answer="0">
-      <fieldset><legend>İnternette gezinirken “Kuruluma devam etmek için korumayı kapat” mesajı çıktı. Ne yaparsın?</legend>
-        <label><input type="radio" name="practice-guncelleme" value="0" required>İşlemi durdurur, güncelleme gereksinimini kurumun onaylı kanalından kontrol ederim.</label>
+      <fieldset><legend>Bir site güncelleme için virüs korumasını kapatmanı istiyor. Ne yaparsın?</legend>
+        <label><input type="radio" name="practice-guncelleme" value="0" required>Durur, güncellemeyi tarayıcının menüsünden veya teknik destekten kontrol ederim.</label>
         <label><input type="radio" name="practice-guncelleme" value="1" required>Korumayı yalnızca kurulum süresince kapatırım.</label>
         <label><input type="radio" name="practice-guncelleme" value="2" required>Dosyayı ev bilgisayarımda çalıştırıp denerim.</label>
       </fieldset>
@@ -777,12 +770,12 @@ License: OFL-1.1
 <details id="konu-is-ve-kisisel" class="lesson">
   <summary><span class="product">İş ve kişisel hesaplar</span><span>Evden dosyalara erişirken</span></summary>
   <div class="lesson-body">
-    <p class="scene">Akşam bir raporu tamamlaman gerekiyor. Kişisel bilgisayarında rapor açılmıyor ve kendine e-postayla bir kopya göndermek aklına geliyor.</p>
-    <p>Şirketin onayladığı cihazı, iş hesabını ve dosyanın bulunduğu ekip alanını kullan. İzin hatası görürsen belge sahibine veya BT’ye hangi dosyaya hangi iş için erişmen gerektiğini bildir. Bu sırada gereksiz kişisel bilgi göndermemeye dikkat et.</p>
-    <p>Kişisel e-posta, mesajlaşma uygulaması veya bulut depolama yeni bir kopya oluşturur. Kurumsal belgedeki izin değişiklikleri böyle bir kopyaya otomatik uygulanmaz.</p>
+    <p class="scene">Evde raporu bitireceksin. İş dosyası ev bilgisayarında açılmıyor. Raporu kişisel e-postana yollamak aklına geliyor.</p>
+    <p>İş cihazını ve iş hesabını kullan. Dosya yine açılmazsa sahibine veya teknik desteğe hangi dosyaya ihtiyacın olduğunu söyle.</p>
+    <p>Kişisel e-postana veya bulut hesabına gönderdiğin dosya ayrı bir kopyadır. İş yerinde dosyanın paylaşımı kapatılsa bile bu kopya sende kalır.</p>
     <p class="source"><a href="https://support.microsoft.com/en-us/sharepoint/lists/sharepoint-sharing-and-permissions/external-or-guest-sharing-in-onedrive-sharepoint-and-lists" target="_blank" rel="noopener noreferrer">Microsoft · OneDrive ve SharePoint paylaşım izinleri</a></p>
     <form class="practice" data-key="is-ve-kisisel" data-answer="1">
-      <fieldset><legend>Ev bilgisayarında ekip bütçesini açamadın. Nasıl devam edersin?</legend>
+      <fieldset><legend>Ev bilgisayarında ekip dosyası açılmıyor. Ne yaparsın?</legend>
         <label><input type="radio" name="practice-is-ve-kisisel" value="0" required>Dosyayı kişisel adresime gönderip ertesi gün silerim.</label>
         <label><input type="radio" name="practice-is-ve-kisisel" value="1" required>İş cihazı ve onaylı erişim yoluyla açarım, sorun sürerse destek isterim.</label>
         <label><input type="radio" name="practice-is-ve-kisisel" value="2" required>Raporu kişisel bulutuma taşıyıp bağlantıyı kendime gönderirim.</label>
@@ -801,8 +794,7 @@ License: OFL-1.1
       <form id="start-form">
         <label for="full-name">Ad soyad</label>
         <input id="full-name" type="text" maxlength="100" autocomplete="name" placeholder="Örn. Deniz Yılmaz" required>
-        <label class="entry-check" hidden><input type="checkbox" id="siontek-employee" autocomplete="off" aria-describedby="issuer-preview"><span>Siontek çalışanıyım</span></label>
-        <p id="issuer-preview" aria-live="polite">Eğitmen: Aykan İnal</p>
+        <label class="entry-check" hidden><input type="checkbox" id="siontek-employee" autocomplete="off"><span>Siontek çalışanıyım</span></label>
         <label class="entry-check"><input type="checkbox" id="time-consent" required><span>Sınavın 45 dakika sürdüğünü ve başladıktan sonra sayacın işlemeye devam edeceğini biliyorum.</span></label>
         <div class="entry-actions"><button id="start-exam" type="submit" disabled>Sınava Başla</button></div>
       </form>
@@ -820,181 +812,181 @@ License: OFL-1.1
       <div class="exam-layout"><div class="question-card">
       <div class="exam-status"><strong id="position"></strong><span id="category"></span></div>
       <form id="quiz" novalidate>
-        <fieldset><legend>1. Bilgisayarına PIN ile girdin. Teams ek onay istemeden açıldı. Bu nasıl mümkün olur?</legend>
+        <fieldset><legend>1. Bilgisayarını kendi PIN’inle açtın. Teams neden tekrar parola sormamış olabilir?</legend>
 <label><input type="radio" name="windows" value="3" required><span class="letter" aria-hidden="true">A</span><span>Teams, hesabım yerine aynı kablosuz ağdaki birinin oturumunu kullanmıştır.</span></label>
 <label><input type="radio" name="windows" value="0" required><span class="letter" aria-hidden="true">B</span><span>PIN’im bütün Microsoft 365 uygulamalarında internet parolası olarak kullanılır.</span></label>
-<label><input type="radio" name="windows" value="1"><span class="letter" aria-hidden="true">C</span><span>Kurumun ayarları, uygulamaların Windows’taki doğrulanmış iş oturumumu tanımasına izin verebilir.</span></label>
-<label><input type="radio" name="windows" value="2"><span class="letter" aria-hidden="true">D</span><span>Teams açıldığına göre hesabımdaki MFA kapatılmıştır.</span></label>
+<label><input type="radio" name="windows" value="1"><span class="letter" aria-hidden="true">C</span><span>İş bilgisayarımda zaten kendi hesabımla giriş yaptığım için Teams beni tanımış olabilir.</span></label>
+<label><input type="radio" name="windows" value="2"><span class="letter" aria-hidden="true">D</span><span>Teams açıldıysa artık telefonla giriş onayı gerekmez.</span></label>
 </fieldset>
-<fieldset><legend>2. Öğle molasındasın. Giriş başlatmadığın halde arka arkaya iki Authenticator bildirimi geldi. Ne yaparsın?</legend>
+<fieldset><legend>2. Giriş yapmıyorsun ama telefonun iki kez giriş onayı istedi. Ne yaparsın?</legend>
 <label><input type="radio" name="mfa" value="0" required><span class="letter" aria-hidden="true">A</span><span>Bildirimler kesilsin diye sonuncusunu onaylarım.</span></label>
 <label><input type="radio" name="mfa" value="3"><span class="letter" aria-hidden="true">B</span><span>Telefonun sesini kapatır, kimsenin erişemeyeceğini varsayarım.</span></label>
 <label><input type="radio" name="mfa" value="1"><span class="letter" aria-hidden="true">C</span><span>Ekip sohbetine sayıyı yazıp kime ait olduğunu sorarım.</span></label>
 <label><input type="radio" name="mfa" value="2"><span class="letter" aria-hidden="true">D</span><span>İsteği reddeder, olayı şirketin bilinen BT destek kanalına bildiririm.</span></label>
 </fieldset>
-<fieldset><legend>3. Tanıdık bir tedarikçinin imzasını taşıyan e-postada yeni ödeme bilgileri var. Nasıl teyit edersin?</legend>
+<fieldset><legend>3. Bir tedarikçi e-postayla yeni banka hesabı bildirdi. Ödeme yapmadan önce nasıl kontrol edersin?</legend>
 <label><input type="radio" name="outlook" value="0" required><span class="letter" aria-hidden="true">A</span><span>Tedarikçiyi önceden kayıtlı ve doğrulanmış telefon numarasından ararım.</span></label>
 <label><input type="radio" name="outlook" value="1"><span class="letter" aria-hidden="true">B</span><span>E-postanın sonundaki yeni cep numarasını ararım.</span></label>
 <label><input type="radio" name="outlook" value="2"><span class="letter" aria-hidden="true">C</span><span>Aynı e-postaya cevap verip bir kez daha onay isterim.</span></label>
 <label><input type="radio" name="outlook" value="3"><span class="letter" aria-hidden="true">D</span><span>Önce küçük bir tutar yollar, ödemenin ulaşıp ulaşmadığını sorarım.</span></label>
 </fieldset>
-<fieldset><legend>4. Teams’te kendisini BT çalışanı olarak tanıtan biri beklenmedik şekilde ekran kontrolü istiyor. İlk adımın ne olur?</legend>
+<fieldset><legend>4. Teams’te tanımadığın biri bilgisayarını kontrol etmek istiyor. “Teknik destektenim” diyor. Önce ne yaparsın?</legend>
 <label><input type="radio" name="teams" value="0" required><span class="letter" aria-hidden="true">A</span><span>Kurum logosunu görürsem kontrolü veririm.</span></label>
-<label><input type="radio" name="teams" value="1"><span class="letter" aria-hidden="true">B</span><span>Talebi şirketin bilinen destek kanalından bağımsız olarak doğrularım.</span></label>
+<label><input type="radio" name="teams" value="1"><span class="letter" aria-hidden="true">B</span><span>Her zaman kullandığım numaradan teknik desteği arayıp sorarım.</span></label>
 <label><input type="radio" name="teams" value="2"><span class="letter" aria-hidden="true">C</span><span>Önce ekranımı paylaşır, kimliğini görüşme sırasında sorarım.</span></label>
 <label><input type="radio" name="teams" value="3"><span class="letter" aria-hidden="true">D</span><span>Gönderen Teams üzerinden yazabildiğine göre talebi kabul ederim.</span></label>
 </fieldset>
-<fieldset><legend>5. Bir taslağı yalnızca Ece okuyacak. Dosya daha önce paylaşılmamış. Hangi ayarı seçersin?</legend>
+<fieldset><legend>5. Bir dosyayı sadece Ece okuyacak. Hangi paylaşım ayarını seçersin?</legend>
 <label><input type="radio" name="onedrive" value="3" required><span class="letter" aria-hidden="true">A</span><span>Bağlantıyı bilen herkes okuyabilir seçeneğini kullanıp bağlantıyı yalnızca Ece’ye yollarım.</span></label>
 <label><input type="radio" name="onedrive" value="0" required><span class="letter" aria-hidden="true">B</span><span>Kuruluşta bağlantıya sahip herkes görüntüleyebilir.</span></label>
 <label><input type="radio" name="onedrive" value="1"><span class="letter" aria-hidden="true">C</span><span>Yalnızca Ece’nin hesabı düzenleyebilir.</span></label>
 <label><input type="radio" name="onedrive" value="2"><span class="letter" aria-hidden="true">D</span><span>Ece’nin doğrulanmış iş adresi için görüntüleme izni veririm.</span></label>
 </fieldset>
-<fieldset><legend>6. Ekibin sen izindeyken de düzenleyeceği ortak çizelgeyi nerede tutarsın?</legend>
-<label><input type="radio" name="sharepoint" value="0" required><span class="letter" aria-hidden="true">A</span><span>İlgili ekibin SharePoint kitaplığında, ekip erişimini kontrol ederek.</span></label>
+<fieldset><legend>6. Yarın izindesin. Ekip arkadaşların listeyi güncellemeye devam edecek. Dosyayı nereye kaydedersin?</legend>
+<label><input type="radio" name="sharepoint" value="0" required><span class="letter" aria-hidden="true">A</span><span>Ekibin erişebildiği ortak SharePoint klasörüne kaydederim.</span></label>
 <label><input type="radio" name="sharepoint" value="1"><span class="letter" aria-hidden="true">B</span><span>Kendi OneDrive’ımda tutup her gün bir kopyasını e-postayla göndererek.</span></label>
 <label><input type="radio" name="sharepoint" value="3"><span class="letter" aria-hidden="true">C</span><span>Dosyayı kişisel bulut hesabıma koyup ekibe oradan erişim veririm.</span></label>
 <label><input type="radio" name="sharepoint" value="2"><span class="letter" aria-hidden="true">D</span><span>Masaüstümde tutup değişiklik oldukça Teams sohbetine yükleyerek.</span></label>
 </fieldset>
-<fieldset><legend>7. Yetkili bir çalışma arkadaşın, ortak portal hesabını kullanacak. Passbolt kaydının sahibi sensin. Ne yaparsın?</legend>
+<fieldset><legend>7. Bir arkadaşının iş sitesine girmesi gerekiyor. Ona kendi hesabıyla erişim verebiliyorsun. Ne yaparsın?</legend>
 <label><input type="radio" name="passbolt" value="0" required><span class="letter" aria-hidden="true">A</span><span>Parolayı Teams’ten yollar, giriş yaptıktan sonra mesajı silerim.</span></label>
 <label><input type="radio" name="passbolt" value="3"><span class="letter" aria-hidden="true">B</span><span>Ekran görüntüsünü yalnızca bir kez görüntülenecek mesaj olarak yollarım.</span></label>
-<label><input type="radio" name="passbolt" value="1"><span class="letter" aria-hidden="true">C</span><span>Passbolt’ta doğru kişiyi seçip yalnızca kullanması için okuma izni veririm.</span></label>
+<label><input type="radio" name="passbolt" value="1"><span class="letter" aria-hidden="true">C</span><span>Kendi hesabına sadece işi için gereken izni veririm.</span></label>
 <label><input type="radio" name="passbolt" value="2"><span class="letter" aria-hidden="true">D</span><span>Kasada kayıtlı bütün ekip parolalarını içeren klasörü paylaşırım.</span></label>
 </fieldset>
-<fieldset><legend>8. Şüpheli bir sayfaya iş parolanı girdin. Ardından gelen MFA isteğini reddettin. Şimdi ne yaparsın?</legend>
+<fieldset><legend>8. Şüpheli bir siteye parolanı yazdın. Telefona gelen giriş isteğini reddettin. Şimdi ne yaparsın?</legend>
 <label><input type="radio" name="bildirim" value="3" required><span class="letter" aria-hidden="true">A</span><span>Bir sonraki girişte sorun çıkarsa destek kaydı açarım.</span></label>
-<label><input type="radio" name="bildirim" value="0" required><span class="letter" aria-hidden="true">B</span><span>MFA isteğini reddettiğim için başka bir işlem yapmam.</span></label>
+<label><input type="radio" name="bildirim" value="0" required><span class="letter" aria-hidden="true">B</span><span>Telefonda reddettiğim için başka bir şey yapmam.</span></label>
 <label><input type="radio" name="bildirim" value="1"><span class="letter" aria-hidden="true">C</span><span>Ekip sohbetinde parolamı paylaşarak kimin değiştirebileceğini sorarım.</span></label>
-<label><input type="radio" name="bildirim" value="2"><span class="letter" aria-hidden="true">D</span><span>BT’ye hemen bildirir, parolamı şirketin bilinen hesap yönetimi yolundan değiştiririm.</span></label>
+<label><input type="radio" name="bildirim" value="2"><span class="letter" aria-hidden="true">D</span><span>Teknik desteğe hemen bildirir, her zamanki iş sitemi açıp parolamı değiştiririm.</span></label>
 </fieldset>
-<fieldset><legend>9. Bir kargo teslimi için masadan kalkıyorsun. Şirket bilgisayarındaki görüşme ve belgeler açık. Ne yaparsın?</legend>
+<fieldset><legend>9. Kapıya kargo geldi. Bilgisayarında bir dosya açık. Masadan kalkmadan önce ne yaparsın?</legend>
 <label><input type="radio" name="kilit" value="0" required><span class="letter" aria-hidden="true">A</span><span>Teams durumumu “Dışarıda” yaparım.</span></label>
 <label><input type="radio" name="kilit" value="1"><span class="letter" aria-hidden="true">B</span><span>Ekranın parlaklığını azaltırım.</span></label>
 <label><input type="radio" name="kilit" value="3"><span class="letter" aria-hidden="true">C</span><span>Açık belgeleri küçültür, bilgisayarı oturum açık bırakırım.</span></label>
 <label><input type="radio" name="kilit" value="2"><span class="letter" aria-hidden="true">D</span><span>Windows tuşu + L ile oturumu kilitlerim.</span></label>
 </fieldset>
-<fieldset><legend>10. Kendin başlattığın girişte Authenticator bir sayı istiyor. Hangi sayıyı kullanırsın?</legend>
+<fieldset><legend>10. Hesabına girerken telefonundaki doğrulama uygulaması bir sayı istedi. Hangi sayıyı yazarsın?</legend>
 <label><input type="radio" name="eslestirme" value="0" required><span class="letter" aria-hidden="true">A</span><span>Kendi oturum açma ekranımda gösterilen sayıyı.</span></label>
 <label><input type="radio" name="eslestirme" value="1"><span class="letter" aria-hidden="true">B</span><span>Teams’te destek görevlisinin gönderdiği sayıyı.</span></label>
 <label><input type="radio" name="eslestirme" value="2"><span class="letter" aria-hidden="true">C</span><span>Şirket bilgisayarımın PIN’ini.</span></label>
 <label><input type="radio" name="eslestirme" value="3"><span class="letter" aria-hidden="true">D</span><span>Doğrulama isteğinin geldiği saatin son iki rakamını.</span></label>
 </fieldset>
-<fieldset><legend>11. Bir çalışan aynı model bilgisayarda oturum açamadığını söylüyor ve senin Windows Hello PIN’ini istiyor. Ne yaparsın?</legend>
+<fieldset><legend>11. Bir arkadaşın kendi bilgisayarını açamıyor. Senin PIN’ini istiyor. Ne yaparsın?</legend>
 <label><input type="radio" name="pin-paylasimi" value="0" required><span class="letter" aria-hidden="true">A</span><span>Yalnızca telefonda söylerim.</span></label>
 <label><input type="radio" name="pin-paylasimi" value="1"><span class="letter" aria-hidden="true">B</span><span>Kendi hesabı için BT desteğine yönlendiririm ve PIN’imi gizli tutarım.</span></label>
 <label><input type="radio" name="pin-paylasimi" value="3"><span class="letter" aria-hidden="true">C</span><span>PIN’imi kullanabilmesi için bilgisayarımı ödünç veririm.</span></label>
 <label><input type="radio" name="pin-paylasimi" value="2"><span class="letter" aria-hidden="true">D</span><span>Bir kereliğine denemesine izin veririm.</span></label>
 </fieldset>
-<fieldset><legend>12. Müşteri toplantısında yalnızca bir sunum göstereceksin. Hangi paylaşım seçeneğini kullanırsın?</legend>
+<fieldset><legend>12. Müşteri sadece sunumu görsün istiyorsun. Toplantıda neyi paylaşırsın?</legend>
 <label><input type="radio" name="sunum" value="0" required><span class="letter" aria-hidden="true">A</span><span>Sunumun açık olduğu pencereyi seçerim.</span></label>
 <label><input type="radio" name="sunum" value="3"><span class="letter" aria-hidden="true">B</span><span>Önce tüm ekranı paylaşır, açık pencereleri sunum sırasında kapatırım.</span></label>
 <label><input type="radio" name="sunum" value="1"><span class="letter" aria-hidden="true">C</span><span>Tüm masaüstünü paylaşırım.</span></label>
 <label><input type="radio" name="sunum" value="2"><span class="letter" aria-hidden="true">D</span><span>Bilgisayarımın kontrolünü katılımcılara veririm.</span></label>
 </fieldset>
-<fieldset><legend>13. Bir dosyaya yanlış çalışanın erişebildiğini fark ettin. İlk olarak ne yaparsın?</legend>
+<fieldset><legend>13. Dosyanı yanlış kişiyle paylaştın. İlk ne yaparsın?</legend>
 <label><input type="radio" name="yanlis-alici" value="3" required><span class="letter" aria-hidden="true">A</span><span>Dosyayı kendi bilgisayarımda yeniden adlandırırım.</span></label>
 <label><input type="radio" name="yanlis-alici" value="0" required><span class="letter" aria-hidden="true">B</span><span>Teams’teki gönderiyi silerim.</span></label>
-<label><input type="radio" name="yanlis-alici" value="1"><span class="letter" aria-hidden="true">C</span><span>Dosyanın adını değiştiririm.</span></label>
+<label><input type="radio" name="yanlis-alici" value="1"><span class="letter" aria-hidden="true">C</span><span>Dosyayı bilgisayarımdaki başka bir klasöre kopyalarım.</span></label>
 <label><input type="radio" name="yanlis-alici" value="2"><span class="letter" aria-hidden="true">D</span><span>Dosyanın erişimini kontrol eder, yanlış izni kaldırır veya sahibinden kaldırmasını isterim.</span></label>
 </fieldset>
-<fieldset><legend>14. Sadece İK ekibinin görmesi gereken bir belgeyi yükleyeceksin. Önce neyi kontrol edersin?</legend>
+<fieldset><legend>14. Bir belgeyi sadece insan kaynakları görmeli. Klasöre koymadan önce neye bakarsın?</legend>
 <label><input type="radio" name="kanal-uyeleri" value="3" required><span class="letter" aria-hidden="true">A</span><span>Belge adında “gizli” ifadesinin bulunup bulunmadığını.</span></label>
 <label><input type="radio" name="kanal-uyeleri" value="0" required><span class="letter" aria-hidden="true">B</span><span>Kanalın adında “İK” yazıp yazmadığını.</span></label>
 <label><input type="radio" name="kanal-uyeleri" value="1"><span class="letter" aria-hidden="true">C</span><span>Seçtiğim alana hangi kişi ve grupların erişebildiğini.</span></label>
 <label><input type="radio" name="kanal-uyeleri" value="2"><span class="letter" aria-hidden="true">D</span><span>Dosya adının yeterince açıklayıcı olup olmadığını.</span></label>
 </fieldset>
-<fieldset><legend>15. Yeni bir iş uygulaması için hesap açarken parolayı nasıl oluşturursun?</legend>
+<fieldset><legend>15. Yeni bir hesap açıyorsun. Nasıl bir parola seçersin?</legend>
 <label><input type="radio" name="yeni-parola" value="0" required><span class="letter" aria-hidden="true">A</span><span>Başka bir iş parolamın sonuna yılı eklerim.</span></label>
 <label><input type="radio" name="yeni-parola" value="1"><span class="letter" aria-hidden="true">B</span><span>Ekibin hatırladığı ortak bir kelime seçerim.</span></label>
-<label><input type="radio" name="yeni-parola" value="2"><span class="letter" aria-hidden="true">C</span><span>Passbolt’ta bu hizmete özel güçlü bir parola üretir, hizmette ayarlayıp doğru kayda kaydederim.</span></label>
+<label><input type="radio" name="yeni-parola" value="2"><span class="letter" aria-hidden="true">C</span><span>Bu hizmet için uzun ve benzersiz bir parola oluşturur, kurumun onayladığı yöntemle saklarım.</span></label>
 <label><input type="radio" name="yeni-parola" value="3"><span class="letter" aria-hidden="true">D</span><span>Aynı parolayı kullanır, farklı bir kullanıcı adı seçerim.</span></label>
 </fieldset>
-<fieldset><legend>16. Bir ekip parolasını Passbolt’ta okuyabiliyorsun. Yetkili yeni çalışan da erişim istedi. Kayıt üzerinde paylaşım yetkin yok. Ne yaparsın?</legend>
-<label><input type="radio" name="okuma-izni" value="0" required><span class="letter" aria-hidden="true">A</span><span>Kayıt sahibinden yeni çalışana uygun izni vermesini isterim.</span></label>
+<fieldset><legend>16. Yeni çalışan, ekibin hesabını kullanacak. Ona erişim verme yetkin yok. Ne yaparsın?</legend>
+<label><input type="radio" name="okuma-izni" value="0" required><span class="letter" aria-hidden="true">A</span><span>Hesabı yöneten kişiden veya teknik destekten yardım isterim.</span></label>
 <label><input type="radio" name="okuma-izni" value="1"><span class="letter" aria-hidden="true">B</span><span>Parolayı yeni bir kayıt olarak kopyalayıp paylaşırım.</span></label>
 <label><input type="radio" name="okuma-izni" value="2"><span class="letter" aria-hidden="true">C</span><span>Parolayı özel sohbetten iletirim.</span></label>
 <label><input type="radio" name="okuma-izni" value="3"><span class="letter" aria-hidden="true">D</span><span>Ekip klasörünün bağlantısını gönderip erişim denemesini isterim.</span></label>
 </fieldset>
-<fieldset><legend>17. Teams toplantısında tüm ekranın paylaşılırken Passbolt’tan bir parola alman gerekiyor. Önce ne yaparsın?</legend>
+<fieldset><legend>17. Ekranını toplantıda herkes görüyor. Kayıtlı parolalarına bakman gerekiyor. İlk ne yaparsın?</legend>
 <label><input type="radio" name="kasa-ekrani" value="0" required><span class="letter" aria-hidden="true">A</span><span>Parolayı hızlıca kopyalarım.</span></label>
-<label><input type="radio" name="kasa-ekrani" value="1"><span class="letter" aria-hidden="true">B</span><span>Ekran paylaşımını durdurur, ardından kasayı açarım.</span></label>
+<label><input type="radio" name="kasa-ekrani" value="1"><span class="letter" aria-hidden="true">B</span><span>Önce ekran paylaşımını durdururum, sonra parolaları açarım.</span></label>
 <label><input type="radio" name="kasa-ekrani" value="2"><span class="letter" aria-hidden="true">C</span><span>Toplantı mikrofonunu kapatırım.</span></label>
 <label><input type="radio" name="kasa-ekrani" value="3"><span class="letter" aria-hidden="true">D</span><span>Toplantı kamerasını kapatıp kasayı açarım.</span></label>
 </fieldset>
-<fieldset><legend>18. “Hesabın kapanacak” diyen bir e-posta seni giriş bağlantısına yönlendiriyor. Ne yaparsın?</legend>
+<fieldset><legend>18. “Hesabın kapanacak, buradan giriş yap” diye e-posta geldi. Ne yaparsın?</legend>
 <label><input type="radio" name="iletisim" value="0" required><span class="letter" aria-hidden="true">A</span><span>Bağlantının açıldığı sayfada kurum logosunu ararım.</span></label>
 <label><input type="radio" name="iletisim" value="3"><span class="letter" aria-hidden="true">B</span><span>İletideki bağlantıyı gizli pencerede açıp iş hesabımla giriş yaparım.</span></label>
 <label><input type="radio" name="iletisim" value="1"><span class="letter" aria-hidden="true">C</span><span>E-postayı yanıtlayıp gerçek olup olmadığını sorarım.</span></label>
-<label><input type="radio" name="iletisim" value="2"><span class="letter" aria-hidden="true">D</span><span>Şirketin bildiğim portalını kendim açar, şüpheli iletiyi bildiririm.</span></label>
+<label><input type="radio" name="iletisim" value="2"><span class="letter" aria-hidden="true">D</span><span>İş sitemi her zamanki adresten açar, e-postayı teknik desteğe bildiririm.</span></label>
 </fieldset>
-<fieldset><legend>19. Yanlışlıkla verdiğin bir oturum açma onayını BT’ye bildirirken hangi bilgi en yararlı olur?</legend>
+<fieldset><legend>19. Telefonda yanlışlıkla bir girişe onay verdin. Teknik desteğe ne söylersin?</legend>
 <label><input type="radio" name="olay-kaydi" value="0" required><span class="letter" aria-hidden="true">A</span><span>Yaklaşık saat, etkilenen iş hesabı ve onayladığım işlem.</span></label>
 <label><input type="radio" name="olay-kaydi" value="1"><span class="letter" aria-hidden="true">B</span><span>O sırada kullandığım parola ve Windows PIN’i.</span></label>
-<label><input type="radio" name="olay-kaydi" value="3"><span class="letter" aria-hidden="true">C</span><span>Passbolt kurtarma dosyam ve kişisel güvenlik sorularımın yanıtları.</span></label>
+<label><input type="radio" name="olay-kaydi" value="3"><span class="letter" aria-hidden="true">C</span><span>Hesabımın kurtarma kodları ve güvenlik sorularımın yanıtları.</span></label>
 <label><input type="radio" name="olay-kaydi" value="2"><span class="letter" aria-hidden="true">D</span><span>Bir sonraki Authenticator doğrulama kodu.</span></label>
 </fieldset>
-<fieldset><legend>20. Ekip arkadaşların aynı raporun farklı kopyalarını düzenlemeye başladı. Sonraki güncellemeleri nasıl toplarsın?</legend>
+<fieldset><legend>20. Ekibin raporun farklı kopyalarını değiştiriyor. Herkesin aynı raporda çalışmasını nasıl sağlarsın?</legend>
 <label><input type="radio" name="dosya-surumu" value="3" required><span class="letter" aria-hidden="true">A</span><span>Her gün tarih eklenmiş yeni bir kopya oluşturup sohbet grubuna gönderirim.</span></label>
 <label><input type="radio" name="dosya-surumu" value="0" required><span class="letter" aria-hidden="true">B</span><span>Herkesten raporun yeni kopyasını e-postayla göndermesini isterim.</span></label>
-<label><input type="radio" name="dosya-surumu" value="1"><span class="letter" aria-hidden="true">C</span><span>Yetkileri uygun ortak SharePoint belgesinin bağlantısını paylaşırım.</span></label>
+<label><input type="radio" name="dosya-surumu" value="1"><span class="letter" aria-hidden="true">C</span><span>Ekibin açıp düzenleyebildiği tek bir raporun bağlantısını gönderirim.</span></label>
 <label><input type="radio" name="dosya-surumu" value="2"><span class="letter" aria-hidden="true">D</span><span>Raporu kişisel bulut hesabımdan herkese açarım.</span></label>
 </fieldset>
-<fieldset><legend>21. Telefonuna bir kargo SMS’i geldi. Paket bekliyorsun ama mesaj küçük bir ek ödeme istiyor. İlk ne yaparsın?</legend>
+<fieldset><legend>21. Paket beklerken “Teslimat için küçük bir ücret öde” mesajı geldi. İlk ne yaparsın?</legend>
 <label><input type="radio" name="kargo-sms" value="0" required><span class="letter" aria-hidden="true">A</span><span>Mesajdaki takip numarasını kullanıp aynı bağlantıdan ödeme yaparım.</span></label>
 <label><input type="radio" name="kargo-sms" value="1"><span class="letter" aria-hidden="true">B</span><span>Tutar düşük olduğu için sanal kartımla öderim.</span></label>
 <label><input type="radio" name="kargo-sms" value="2"><span class="letter" aria-hidden="true">C</span><span>Kargo şirketinin bildiğim uygulamasını veya sitesini kendim açıp gönderiyi kontrol ederim.</span></label>
 <label><input type="radio" name="kargo-sms" value="3"><span class="letter" aria-hidden="true">D</span><span>SMS’i yanıtlayarak kart bilgilerimi nereye gireceğimi sorarım.</span></label>
 </fieldset>
-<fieldset><legend>22. Trenden indikten sonra iş bilgisayarının çantanda olmadığını fark ettin. İlk adımın ne olur?</legend>
+<fieldset><legend>22. Trenden indin. İş bilgisayarın çantanda yok. İlk ne yaparsın?</legend>
 <label><input type="radio" name="kayip-cihaz" value="0" required><span class="letter" aria-hidden="true">A</span><span>Kayıp eşya bürosundan haber gelene kadar beklerim.</span></label>
 <label><input type="radio" name="kayip-cihaz" value="1"><span class="letter" aria-hidden="true">B</span><span>PIN olduğu için yalnızca ertesi gün yöneticime söylerim.</span></label>
 <label><input type="radio" name="kayip-cihaz" value="2"><span class="letter" aria-hidden="true">C</span><span>Mesai sonunda sadece oturum parolamı değiştiririm.</span></label>
 <label><input type="radio" name="kayip-cihaz" value="3"><span class="letter" aria-hidden="true">D</span><span>Durumu hemen BT’ye bildirir, cihazı en son nerede ve ne zaman gördüğümü söylerim.</span></label>
 </fieldset>
-<fieldset><legend>23. Ortak ofiste kişisel bilgiler içeren bir rapor yazdıracaksın. Çıktının başkasının eline geçmesini nasıl önlersin?</legend>
+<fieldset><legend>23. Ortak yazıcıdan bir çalışan listesi çıkaracaksın. Sayfaları nasıl korursun?</legend>
 <label><input type="radio" name="ortak-yazici" value="0" required><span class="letter" aria-hidden="true">A</span><span>Raporu yazıcının başındayken çıkarır ve tüm sayfaları hemen alırım.</span></label>
 <label><input type="radio" name="ortak-yazici" value="1"><span class="letter" aria-hidden="true">B</span><span>Raporu kuyruğa gönderip toplantıdan sonra alırım.</span></label>
 <label><input type="radio" name="ortak-yazici" value="2"><span class="letter" aria-hidden="true">C</span><span>Dosyaya “Gizli” adını verip çıktıyı yazıcıda bırakırım.</span></label>
 <label><input type="radio" name="ortak-yazici" value="3"><span class="letter" aria-hidden="true">D</span><span>Raporu ortak alandaki birinden benim yerime almasını isterim.</span></label>
 </fieldset>
-<fieldset><legend>24. Bir müşteri listesini özetlemen gerekiyor. Kullanmak istediğin yapay zekâ aracı bu veriler için şirketçe onaylanmamış. Ne yaparsın?</legend>
+<fieldset><legend>24. Müşteri listesini özetlemek istiyorsun. İş yerin bu liste için kullanacağın yapay zekâ aracına izin vermiyor. Ne yaparsın?</legend>
 <label><input type="radio" name="yapay-zeka" value="0" required><span class="letter" aria-hidden="true">A</span><span>Listeyi yükler, sonuç geldikten sonra sohbeti silerim.</span></label>
 <label><input type="radio" name="yapay-zeka" value="1"><span class="letter" aria-hidden="true">B</span><span>Listeyi yüklemeden bu iş için onaylanmış aracı veya yöntemi öğrenirim.</span></label>
 <label><input type="radio" name="yapay-zeka" value="2"><span class="letter" aria-hidden="true">C</span><span>Sadece müşteri adlarını siler, e-posta ve telefonları listede bırakırım.</span></label>
 <label><input type="radio" name="yapay-zeka" value="3"><span class="letter" aria-hidden="true">D</span><span>Kişisel hesabımdan giriş yaparak listeyi yüklerim.</span></label>
 </fieldset>
-<fieldset><legend>25. Toplantı odasında üzerinde “Sunum” yazan, kime ait olduğunu bilmediğin bir USB bellek buldun. Ne yaparsın?</legend>
+<fieldset><legend>25. Masada “Sunum” yazan bir USB bellek buldun. Kimin bıraktığını bilmiyorsun. Ne yaparsın?</legend>
 <label><input type="radio" name="usb-bellek" value="0" required><span class="letter" aria-hidden="true">A</span><span>Sahibini bulmak için iş bilgisayarımda dosya adlarına bakarım.</span></label>
 <label><input type="radio" name="usb-bellek" value="1"><span class="letter" aria-hidden="true">B</span><span>Önce ev bilgisayarımda açarım.</span></label>
 <label><input type="radio" name="usb-bellek" value="2"><span class="letter" aria-hidden="true">C</span><span>Virüs koruması açık bir cihazda sunumu kontrol ederim.</span></label>
 <label><input type="radio" name="usb-bellek" value="3"><span class="letter" aria-hidden="true">D</span><span>Herhangi bir cihaza takmadan BT’ye veya yetkili görevliye teslim ederim.</span></label>
 </fieldset>
-<fieldset><legend>26. Kafede çalışırken bir müşteri aradı. Sözleşme tutarını ve ödeme bilgilerini görüşmek istiyor. Ne yaparsın?</legend>
+<fieldset><legend>26. Kafedesin. Müşteri arayıp ödeme bilgilerini sordu. Nerede konuşursun?</legend>
 <label><input type="radio" name="kafe-gorusme" value="0" required><span class="letter" aria-hidden="true">A</span><span>Özel bir yere geçerim veya görüşmeyi uygun bir saate planlarım.</span></label>
 <label><input type="radio" name="kafe-gorusme" value="1"><span class="letter" aria-hidden="true">B</span><span>Kulaklık takar, masamda aynı sesle konuşmaya devam ederim.</span></label>
 <label><input type="radio" name="kafe-gorusme" value="2"><span class="letter" aria-hidden="true">C</span><span>Müşterinin adını söylemeden tüm ödeme ayrıntılarını okurum.</span></label>
 <label><input type="radio" name="kafe-gorusme" value="3"><span class="letter" aria-hidden="true">D</span><span>Kamerayı kapatıp sözleşmedeki bilgileri sesli tekrarlarım.</span></label>
 </fieldset>
-<fieldset><legend>27. LinkedIn’de ev ofisinin fotoğrafını paylaşacaksın. Arkadaki ekranda bir destek kaydı açık. Nasıl ilerlersin?</legend>
+<fieldset><legend>27. Paylaşacağın fotoğrafta arka ekrandaki müşteri bilgileri okunuyor. Ne yaparsın?</legend>
 <label><input type="radio" name="ekran-fotografi" value="0" required><span class="letter" aria-hidden="true">A</span><span>Görüntüyü yalnızca bağlantılarım görecek şekilde paylaşırım.</span></label>
 <label><input type="radio" name="ekran-fotografi" value="1"><span class="letter" aria-hidden="true">B</span><span>Müşteri adını metinde anmadan fotoğrafı paylaşırım.</span></label>
 <label><input type="radio" name="ekran-fotografi" value="2"><span class="letter" aria-hidden="true">C</span><span>Kaydı kapatıp fotoğrafı yeniden çeker, görünen bilgileri kontrol ederim.</span></label>
 <label><input type="radio" name="ekran-fotografi" value="3"><span class="letter" aria-hidden="true">D</span><span>Fotoğrafın açıklamasına bilgilerin gizli olduğunu yazarım.</span></label>
 </fieldset>
-<fieldset><legend>28. Bir haber sitesinde “Tarayıcın eski, güncellemeyi indir” penceresi belirdi. Ne yaparsın?</legend>
+<fieldset><legend>28. Bir haber sitesinde “Tarayıcını güncelle, buraya tıkla” uyarısı çıktı. Ne yaparsın?</legend>
 <label><input type="radio" name="sahte-guncelleme" value="0" required><span class="letter" aria-hidden="true">A</span><span>İndirilen dosyayı açıp yayıncı logosuna bakarım.</span></label>
 <label><input type="radio" name="sahte-guncelleme" value="1"><span class="letter" aria-hidden="true">B</span><span>Pencereyi kapatıp güncellemeyi tarayıcının kendi menüsünden veya şirketin yazılım merkezinden kontrol ederim.</span></label>
 <label><input type="radio" name="sahte-guncelleme" value="2"><span class="letter" aria-hidden="true">C</span><span>Dosyayı bir arkadaşıma gönderip önce onun denemesini isterim.</span></label>
 <label><input type="radio" name="sahte-guncelleme" value="3"><span class="letter" aria-hidden="true">D</span><span>Sayfayı yenilerim, bildirim tekrar çıkarsa indiririm.</span></label>
 </fieldset>
-<fieldset><legend>29. Bir etkinlikte programı görmek için QR kod okuttun. Açılan sayfa iş hesabının parolasını istiyor. Ne yaparsın?</legend>
+<fieldset><legend>29. Etkinlik programı için QR kodu okuttun. Sayfa iş parolanı istiyor. Ne yaparsın?</legend>
 <label><input type="radio" name="qr-menu" value="0" required><span class="letter" aria-hidden="true">A</span><span>Etkinlikte dağıtıldığı için hesabımla giriş yaparım.</span></label>
 <label><input type="radio" name="qr-menu" value="1"><span class="letter" aria-hidden="true">B</span><span>Adres çubuğundaki kilidi görünce parolamı girerim.</span></label>
 <label><input type="radio" name="qr-menu" value="2"><span class="letter" aria-hidden="true">C</span><span>Gizli sekme açıp aynı sayfada oturum açarım.</span></label>
 <label><input type="radio" name="qr-menu" value="3"><span class="letter" aria-hidden="true">D</span><span>Bilgi girmeden sayfayı kapatır, programın adresini organizatörün resmi kanalından doğrularım.</span></label>
 </fieldset>
-<fieldset><legend>30. Evde rapora devam etmek istiyorsun, ancak kişisel bilgisayarından ekip dosyasına erişemiyorsun. Ne yaparsın?</legend>
+<fieldset><legend>30. Ev bilgisayarında iş raporu açılmıyor. Evden çalışmaya nasıl devam edersin?</legend>
 <label><input type="radio" name="kisisel-posta" value="0" required><span class="letter" aria-hidden="true">A</span><span>Dosyayı kişisel e-postama artık işim bittiğinde silmek üzere gönderirim.</span></label>
 <label><input type="radio" name="kisisel-posta" value="1"><span class="letter" aria-hidden="true">B</span><span>Raporu evde yazdırmak için kişisel bulut hesabıma yüklerim.</span></label>
 <label><input type="radio" name="kisisel-posta" value="2"><span class="letter" aria-hidden="true">C</span><span>Şirketin onayladığı cihazı ve erişim yöntemini kullanır, gerekirse BT’den yardım isterim.</span></label>
@@ -1100,6 +1092,6 @@ License: OFL-1.1
   </section>
   <footer><span>Eğitmen · Aykan İnal</span><a href="https://www.aykaninal.com.tr/">www.aykaninal.com.tr</a></footer>
   <script src="./qrcode.js"></script>
-  <script src="./course.js?v=60aa0b1a4f"></script>
+  <script src="./course.js?v=9f1d6c8df1"></script>
 </body>
 </html>

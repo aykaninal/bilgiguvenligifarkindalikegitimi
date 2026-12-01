@@ -7,212 +7,212 @@
   {
     "name": "windows",
     "answer": "1",
-    "topic": "Windows Hello",
-    "explanation": "Windows Hello ile doğrulanan iş oturumun, kurumun ayarlarına bağlı olarak uygulamalarda da geçerli olabilir.",
+    "topic": "Bilgisayar kilidi",
+    "explanation": "İş bilgisayarına girdiğinde bazı uygulamalar seni otomatik tanır. Teams bu yüzden yeniden parola sormayabilir.",
     "lesson": "windows"
   },
   {
     "name": "mfa",
     "answer": "2",
-    "topic": "Microsoft Authenticator",
-    "explanation": "Beklenmedik bir bildirimi onaylamak başka birinin girişine izin verebilir. İsteği reddet ve BT’ye bildir.",
+    "topic": "Telefonda giriş onayı",
+    "explanation": "Sen giriş yapmıyorsan başka biri hesabını açmaya çalışıyor olabilir. İsteği reddet ve teknik desteğe bildir.",
     "lesson": "mfa"
   },
   {
     "name": "outlook",
     "answer": "0",
-    "topic": "Outlook",
-    "explanation": "Daha önce doğrulanmış bir numara, talebi e-postadan bağımsız bir yolla kontrol etmeni sağlar.",
+    "topic": "Şüpheli e-postalar",
+    "explanation": "E-postayı yazan kişi imzayı da telefon numarasını da değiştirebilir. Önceden bildiğin numarayı bu yüzden ara.",
     "lesson": "outlook"
   },
   {
     "name": "teams",
     "answer": "1",
-    "topic": "Teams",
-    "explanation": "Görünen ad ve logo, gönderenin kimliğini doğrulamaz. Kontrol vermeden önce bilinen destek kanalını kullan.",
+    "topic": "Ekran paylaşımı",
+    "explanation": "Herkes tanıdık bir ad veya logo kullanabilir. Kontrol vermeden önce kendi teknik destek ekibini ara.",
     "lesson": "teams"
   },
   {
     "name": "onedrive",
     "answer": "2",
-    "topic": "OneDrive",
-    "explanation": "Belirli alıcıyı seçmek erişimi sınırlar. Okuma işi için görüntüleme izni yeterlidir.",
+    "topic": "Dosya gönderme",
+    "explanation": "Ece dosyayı sadece okuyacak. Kendi adresini seçip okuma izni vermen yeterli.",
     "lesson": "onedrive"
   },
   {
     "name": "sharepoint",
     "answer": "0",
-    "topic": "SharePoint",
-    "explanation": "Ekip kitaplığındaki tek dosya, üyelerin doğru izinlerle aynı kopya üzerinde çalışmasını sağlar.",
+    "topic": "Ortak dosyalar",
+    "explanation": "Dosya ortak klasördeyse sen yokken de ekip aynı listeyi güncelleyebilir.",
     "lesson": "sharepoint"
   },
   {
     "name": "passbolt",
     "answer": "1",
-    "topic": "Passbolt",
-    "explanation": "İlgili kaydı doğru kişiyle paylaşmak erişimi gerekli hesapla sınırlar. Parola sohbet geçmişine girmez.",
+    "topic": "Parola güvenliği",
+    "explanation": "Arkadaşın kendi hesabıyla çalışırsa senin parolana ihtiyacı olmaz. Ona sadece işi için gereken izni ver.",
     "lesson": "passbolt"
   },
   {
     "name": "bildirim",
     "answer": "2",
-    "topic": "BT destek",
-    "explanation": "MFA isteğini reddetsen de parolan açığa çıkmış olabilir. Hızlı bildirim BT’nin hesap ve oturumları incelemesini sağlar.",
+    "topic": "Teknik destek",
+    "explanation": "Girişi reddetsen de siteye yazdığın parola başkasının eline geçmiş olabilir. Teknik desteğe haber ver ve parolanı değiştir.",
     "lesson": "bildirim"
   },
   {
     "name": "kilit",
     "answer": "2",
-    "topic": "Windows Hello",
+    "topic": "Bilgisayar kilidi",
     "lesson": "windows",
-    "explanation": "Ekranı kilitlemek, işlerini açık bırakırken oturumuna erişimi korur."
+    "explanation": "Ekranı kilitleyince yanından geçen biri açık dosyalarını kullanamaz. Döndüğünde işine devam edebilirsin."
   },
   {
     "name": "eslestirme",
     "answer": "0",
-    "topic": "Microsoft Authenticator",
+    "topic": "Telefonda giriş onayı",
     "lesson": "mfa",
-    "explanation": "Sayıyı kendi başlattığın giriş ekranından al. Beklenmedik istekleri reddet."
+    "explanation": "Sayıyı kendi açtığın giriş ekranından oku. Başkasının gönderdiği sayıyı girersen onun girişini onaylayabilirsin."
   },
   {
     "name": "pin-paylasimi",
     "answer": "1",
-    "topic": "Windows Hello",
+    "topic": "Bilgisayar kilidi",
     "lesson": "windows",
-    "explanation": "PIN cihazına ve hesabına bağlıdır. Başka birinin oturum açma sorununu kendi hesabı üzerinden BT çözebilir."
+    "explanation": "PIN senin bilgisayarın ve hesabın içindir. Arkadaşın kendi hesabı için destek istemeli."
   },
   {
     "name": "sunum",
     "answer": "0",
-    "topic": "Teams",
+    "topic": "Ekran paylaşımı",
     "lesson": "teams",
-    "explanation": "Pencere paylaşımı, ekrandaki diğer uygulamaların ve özel bilgilerin görünme riskini azaltır."
+    "explanation": "Sunum penceresini seçersen diğer açık dosyaların ekrana gelmez."
   },
   {
     "name": "yanlis-alici",
     "answer": "2",
-    "topic": "OneDrive",
+    "topic": "Dosya gönderme",
     "lesson": "onedrive",
-    "explanation": "Paylaşım izinleri dosya üzerinde yönetilir. Hassas bilgi açığa çıktıysa BT’ye de bildir."
+    "explanation": "Yanlış kişiyi dosyanın paylaşım ayarlarından çıkar. Ona yolladığın mesajı silmek erişimini kaldırmaz."
   },
   {
     "name": "kanal-uyeleri",
     "answer": "1",
-    "topic": "SharePoint",
+    "topic": "Ortak dosyalar",
     "lesson": "sharepoint",
-    "explanation": "Bir alanın adı erişim kuralı değildir. Hedef konumun izinlerini ve üyelerini kontrol et."
+    "explanation": "Klasörün adı “İK” olsa bile başka kişiler açabilir. Dosyayı eklemeden önce kimlerin erişebildiğini kontrol et."
   },
   {
     "name": "yeni-parola",
     "answer": "2",
-    "topic": "Passbolt",
+    "topic": "Parola güvenliği",
     "lesson": "passbolt",
-    "explanation": "Her hizmete özgü parola, bir hesaptaki sızıntının diğer hesaplara etkisini sınırlar."
+    "explanation": "Her hesapta farklı parola kullanırsan bir parolanı öğrenen kişi öteki hesaplarına aynı parolayla giremez."
   },
   {
     "name": "okuma-izni",
     "answer": "0",
-    "topic": "Passbolt",
+    "topic": "Parola güvenliği",
     "lesson": "passbolt",
-    "explanation": "Passbolt’ta kaydı paylaşma yetkisi sahibindedir. Erişimi kayıt sahibi üzerinden istemek mevcut izinleri korur."
+    "explanation": "Bir hesabı kullanabilmen, ona başkasını ekleyebileceğin anlamına gelmez. Yetkili kişiden veya teknik destekten yardım iste."
   },
   {
     "name": "kasa-ekrani",
     "answer": "1",
-    "topic": "Teams",
+    "topic": "Ekran paylaşımı",
     "lesson": "teams",
-    "explanation": "Paylaşımı durdurmak, kasadaki kayıtların ve hesap bilgilerinin toplantıda görünmesini önler."
+    "explanation": "Paylaşımı durdurduğunda toplantıdaki kişiler parolalarını göremez."
   },
   {
     "name": "iletisim",
     "answer": "2",
-    "topic": "Outlook",
+    "topic": "Şüpheli e-postalar",
     "lesson": "outlook",
-    "explanation": "Şüpheli bağlantı yerine önceden bildiğin adresi kullan. Bildirim, BT’nin iletiyi incelemesini sağlar."
+    "explanation": "Korkutan bir mesaj acele ettirebilir. Hesabını kontrol etmek için her zamanki adresi kendin aç."
   },
   {
     "name": "olay-kaydi",
     "answer": "0",
-    "topic": "BT destek",
+    "topic": "Teknik destek",
     "lesson": "bildirim",
-    "explanation": "Olayın zamanı ve yaptığın işlem incelemeyi kolaylaştırır. Gizli erişim bilgilerini destek kaydına ekleme."
+    "explanation": "Desteğe neyi, hangi hesapta, ne zaman onayladığını anlat. Parolanı veya doğrulama kodunu paylaşma."
   },
   {
     "name": "dosya-surumu",
     "answer": "1",
-    "topic": "SharePoint",
+    "topic": "Ortak dosyalar",
     "lesson": "sharepoint",
-    "explanation": "Ortak belge bağlantısı, ekibin aynı dosya üzerinde ve tanımlı izinlerle çalışmasını sağlar."
+    "explanation": "Tek bağlantı gönderirsen herkes aynı dosyayı açar. Kimin düzenleyebildiğini de kontrol et."
   },
   {
     "name": "kargo-sms",
     "answer": "2",
     "topic": "Oltalama",
     "lesson": "sms-qr",
-    "explanation": "Paket bekliyor olmak mesajı doğrulamaz. Teslimat ve ücret bilgisini bağımsız bir kanaldan kontrol edebilirsin."
+    "explanation": "Gerçekten paket bekliyor olsan bile mesaj sahte olabilir. Ücreti kargo şirketinin kendi uygulamasından kontrol et."
   },
   {
     "name": "kayip-cihaz",
     "answer": "3",
     "topic": "Fiziksel güvenlik",
     "lesson": "cihaz-kayip",
-    "explanation": "Erken bildirim BT’nin cihaz ve hesap için koruyucu işlem başlatmasını sağlar. Kayıp eşya başvurusunu da yapabilirsin."
+    "explanation": "Erken haber verirsen teknik destek cihazı ve hesabını korumak için daha çabuk harekete geçebilir."
   },
   {
     "name": "ortak-yazici",
     "answer": "0",
     "topic": "Fiziksel güvenlik",
     "lesson": "ortak-ortam",
-    "explanation": "Ortak yazıcıdaki çıktı, dosyanın ekrandaki erişim izinlerinden yararlanmaz. Varsa kişisel kodla baskı seçeneğini kullanabilirsin."
+    "explanation": "Yazıcıda kalan kâğıdı oradan geçen herkes okuyabilir. Çıkan sayfaların hepsini yanında götür."
   },
   {
     "name": "yapay-zeka",
     "answer": "1",
     "topic": "Veri koruma",
     "lesson": "yapay-zeka",
-    "explanation": "Bir dosyayı dış hizmete yüklemek içindeki bilgileri o hizmetle paylaşır. Aracın bu veri türü için kullanımına izin verilmiş olmalı."
+    "explanation": "Listeyi yüklediğinde müşteri bilgilerini o araçla paylaşmış olursun. Önce iş yerinin hangi araca izin verdiğini öğren."
   },
   {
     "name": "usb-bellek",
     "answer": "3",
     "topic": "Cihaz güvenliği",
     "lesson": "cihaz-kayip",
-    "explanation": "Etiket, belleğin kaynağını doğrulamaz. Sahibini bulmak için bile belleği kendin açman gerekmez."
+    "explanation": "Üzerindeki etiket, belleğin güvenli olduğunu göstermez. Bulduğun belleği takmadan teslim et."
   },
   {
     "name": "kafe-gorusme",
     "answer": "0",
     "topic": "Uzaktan çalışma",
     "lesson": "ortak-ortam",
-    "explanation": "Kulaklık karşı tarafın sesini koruyabilir. Senin söylediklerini çevrendekiler yine duyabilir."
+    "explanation": "Kulaklıkla müşterinin sesini sadece sen duyarsın. Yan masadakiler senin söylediklerini yine duyabilir."
   },
   {
     "name": "ekran-fotografi",
     "answer": "2",
     "topic": "Veri koruma",
     "lesson": "sosyal-medya",
-    "explanation": "Ekrandaki adlar, yazışmalar ve kayıt numaraları fotoğrafla birlikte paylaşılabilir. Gönderinin hedef kitlesi bu verilerin paylaşım iznini belirlemez."
+    "explanation": "Fotoğrafı gören kişi arka plandaki yazıları da okuyabilir. Paylaşmadan önce ekranı ve masayı kontrol et."
   },
   {
     "name": "sahte-guncelleme",
     "answer": "1",
     "topic": "Cihaz güvenliği",
     "lesson": "guncelleme",
-    "explanation": "Bir web sayfası güncelleme uyarısını taklit edebilir. Tarayıcının yerleşik menüsü veya kurumun belirlediği kaynak üzerinden kontrol et."
+    "explanation": "Web sayfasındaki uyarıyı herkes hazırlayabilir. Gerçek güncellemeyi tarayıcının kendi menüsünden kontrol et."
   },
   {
     "name": "qr-menu",
     "answer": "3",
     "topic": "Oltalama",
     "lesson": "sms-qr",
-    "explanation": "QR kod bir bağlantı açar. Şifreli bağlantı, sayfanın iş hesabını istemeye yetkili olduğunu göstermez."
+    "explanation": "QR kod seni herhangi bir siteye götürebilir. Programı almak için iş parolanı vermeden düzenleyene sor."
   },
   {
     "name": "kisisel-posta",
     "answer": "2",
     "topic": "Veri koruma",
     "lesson": "is-ve-kisisel",
-    "explanation": "Kişisel posta veya buluta aktarılan kopyanın erişimi şirketin denetiminden çıkabilir. Sorunu onaylı erişim kanalı üzerinden çöz."
+    "explanation": "Kişisel hesabına yolladığın kopyayı iş yeri artık yönetemez. İş hesabından açmak için yardım iste."
   }
 ];
     const topicKeys = ["s008", "s019", "s028", "s038", "s048", "s058", "s068", "s077", "s008", "s019", "s008", "s038", "s048", "s058", "s068", "s068", "s038", "s028", "s077", "s058", "s400", "s402", "s402", "s405", "s407", "s409", "s405", "s407", "s400", "s405"];
@@ -236,10 +236,6 @@
     function employeeOptionSelected() {
       const option = byId('siontek-employee');
       return !option.closest('label').hidden && option.checked;
-    }
-    function updateIssuerPreview() {
-      const issuer = issuerFor(employeeOptionSelected());
-      byId('issuer-preview').textContent = issuer.name ? t('issuer') + ' · ' + issuer.name : t('s167');
     }
     const courseTitle = t('course');
     function certificateStatement(date, moduleCount) {
@@ -783,7 +779,6 @@
         byId('back-to-result').hidden = !(attempt && ['passed','failed'].includes(attempt.phase));
         byId('start-form').hidden = !!reviewing;
         updateLearning();
-        updateIssuerPreview();
         updateStartButton();
       }
       if(page!=='giris' || attempt) byId(headings[page]).focus();
@@ -882,7 +877,6 @@
       });
     });
     byId('full-name').addEventListener('input',e => { e.target.setCustomValidity(''); updateStartButton(); });
-    byId('siontek-employee').addEventListener('change', updateIssuerPreview);
     byId('time-consent').addEventListener('change',updateStartButton);
     byId('back-to-result').addEventListener('click',() => goTo('sonuc'));
     byId('start-form').addEventListener('submit',event => {
