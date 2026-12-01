@@ -243,12 +243,17 @@
     }
     const courseTitle = t('course');
     function certificateStatement(date, moduleCount) {
+      if (lang==='tr' && moduleCount) {
+        return [instructor+' tarafından hazırlanan '+moduleCount+' modüllük '+courseTitle+'’nin',
+          'değerlendirme sınavını '+date+' tarihinde başarıyla tamamlayarak',
+          'bu sertifikayı almaya hak kazandınız.'];
+      }
       if (!moduleCount && lang==='tr') {
         return [instructor + ' ' + t('s420'),courseTitle + t('s421'),
-          date + ' ' + t('s422'),t('statement4')];
+          date + ' ' + t('s422')];
       }
-      if (!moduleCount) return [courseTitle, t('certTitle'), t('dateLabel') + ' · ' + date, t('statement4')];
-      return [t('statement1',{n:moduleCount}),t('statement2'),t('statement3',{date}),t('statement4')];
+      if (!moduleCount) return [courseTitle, t('certTitle'), t('dateLabel') + ' · ' + date];
+      return [t('statement1',{n:moduleCount}),t('statement2'),t('statement3',{date})];
     }
     let attempt = null;
     let timer = null;
@@ -358,13 +363,13 @@
       qr.addData(url,'Byte');
       qr.make();
       const modules = qr.getModuleCount(), quiet = 4;
-      const pitch = Math.floor(208/(modules + 2*quiet));
+      const pitch = Math.floor(178/(modules + 2*quiet));
       const side = (modules + 2*quiet)*pitch;
       // Draw whole pixels in the exported bitmap and retain the white quiet zone.
       ctx.save();
       ctx.setTransform(1,0,0,1,0,0);
       ctx.fillStyle = '#fff';
-      const x = 1380, y = 164 - Math.floor(side/2);
+      const x = 1770 - Math.floor(side/2), y = 146 - Math.floor(side/2);
       ctx.fillRect(x,y,side,side);
       ctx.fillStyle = '#151117';
       for(let row=0;row<modules;row++) {
@@ -381,26 +386,42 @@
       const ctx = canvas.getContext('2d');
       ctx.scale(2,2);
       const frame = byId('certificate-frame');
-      const hasFrame = frame.complete && frame.naturalWidth>0;
-      if (hasFrame) ctx.drawImage(frame,0,0,1000,707);
+      const burgundy = '#720c2c', ink = '#262023', gold = '#ac812f';
+      ctx.fillStyle = '#fefbf9';
+      ctx.fillRect(0,0,1000,707);
+      if (frame.complete && frame.naturalWidth) ctx.drawImage(frame,0,0,1000,707);
       else {
-        ctx.fillStyle = '#fffcf6';
-        ctx.fillRect(0,0,1000,707);
-        ctx.strokeStyle = '#64182f';
-        ctx.lineWidth = 4;
+        ctx.strokeStyle = burgundy;
+        ctx.strokeRect(14,14,972,679);
         ctx.strokeRect(22,22,956,663);
-        ctx.strokeStyle = '#ab8648';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(30,30,940,647);
       }
-      const ink = '#252127', soft = '#554d50';
-      const sans = '"Certificate Sans","Course Han","Microsoft YaHei","PingFang SC",Arial,sans-serif';
-      const serif = '"Certificate Display","Course Han","Songti SC",Georgia,serif';
-      function text(value,x,y,font,color,align='center',maxWidth=840) {
-        ctx.font = font;
-        ctx.fillStyle = color;
+      const serif = lang==='zh-Hans' ? '"Course Han","Songti SC",serif' :
+        'Georgia,"Times New Roman","DejaVu Serif",serif';
+      const display = lang==='ru' ? serif : '"Certificate Display",Georgia,"DejaVu Serif","Course Han",serif';
+      const sans = lang==='ru' ? 'Arial,"DejaVu Sans",sans-serif' :
+        '"Certificate Sans",Arial,"DejaVu Sans","Course Han","Microsoft YaHei",sans-serif';
+
+      function label(value,x,y,size,family,style,color,maxWidth,align='center') {
+        ctx.font = style+' '+size+'px '+family;
+        const width = ctx.measureText(value).width;
+        if (width>maxWidth) ctx.font = style+' '+size*maxWidth/width+'px '+family;
         ctx.textAlign = align;
-        ctx.fillText(value,x,y,maxWidth);
+        ctx.fillStyle = color;
+        ctx.fillText(value,x,y);
+        return ctx.measureText(value).width;
+      }
+      function rule(x1,x2,y,color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x1,y);
+        ctx.lineTo(x2,y);
+        ctx.stroke();
+      }
+      function flanks(width,y,reach,gap) {
+        const offset = width/2+gap;
+        rule(500-offset-reach,500-offset,y,gold);
+        rule(500+offset,500+offset+reach,y,gold);
       }
       function logoAt(x,y,maxWidth,maxHeight) {
         const logo = issuer.logo;
@@ -409,61 +430,51 @@
         const w = logo.naturalWidth*scale, h = logo.naturalHeight*scale;
         ctx.drawImage(logo,x-w/2,y-h/2,w,h);
       }
-      if (!hasFrame) text(instructor,738,555,'600 21px '+serif,ink,'center',240);
-      if (lang!=='tr' || !hasFrame) {
-        text(t('certID').toLocaleUpperCase(lang),85,74,'600 10.2px '+sans,soft,'left',365);
-        const title = t('certTitle').toLocaleUpperCase(lang);
-        if (lang==='ru') {
-          const space = title.indexOf(' ');
-          text(title.slice(0,space),500,170,'700 43px '+serif,'#64182f','center',810);
-          text(title.slice(space+1),500,201,'600 22px '+sans,'#64182f','center',810);
-        } else {
-          text(title,500,198,'700 49px '+serif,'#64182f','center',823);
-        }
-        text(t('certDear'),500,274,'italic 20px '+serif,soft,'center',750);
-        text(t('trainer').toLocaleUpperCase(lang),738,511,'600 10.8px '+sans,'#7e6133','center',250);
-      }
-      text(id,85,91,'10px monospace',ink,'left',370);
+      label(t('certID'),82,65,16,serif,'italic',ink,282,'left');
+      label(id,82,86,14,sans,'400',ink,330,'left');
       if (lookupURL) {
         drawVerificationQR(ctx,lookupURL);
-        text(t('scan1'),682,79,'600 11.8px '+sans,ink,'right',225);
-        text(t('scan2'),682,97,'400 11.8px '+sans,soft,'right',225);
+        label(t('scan1'),885,122,10.5,sans,'400',ink,154);
+        label(t('scan2'),885,135,10.5,sans,'400',ink,154);
       }
-      const nameFont = size => '700 '+size+'px '+serif;
-      ctx.font = nameFont(61);
-      const fullWidth = ctx.measureText(name).width;
-      const size = Math.min(61,61*820/Math.max(1,fullWidth));
-      if (size>=39 || !name.includes(' ')) {
-        text(name,500,342,nameFont(Math.max(30,size)),ink,'center',820);
+
+      label(t('certTitle').toLocaleUpperCase(lang),500,196,69,display,'700',burgundy,816);
+      const courseWidth = label(courseTitle,500,246,32,serif,'600',ink,710);
+      flanks(courseWidth,236,50,19);
+      const dearWidth = label(t('certDear'),500,292,26,serif,'italic',ink,390);
+      flanks(dearWidth,284,95,23);
+
+      const words = name.trim().split(/\s+/u);
+      ctx.font = '700 60px '+display;
+      if (ctx.measureText(name).width<=1270 || words.length<2) {
+        label(name,500,358,60,display,'700',burgundy,834);
       } else {
-        ctx.font = nameFont(36);
-        const words = name.split(' ');
-        let split = 1, smallestWidth = Infinity;
-        for (let i=1; i<words.length; i++) {
-          const widest = Math.max(ctx.measureText(words.slice(0,i).join(' ')).width,ctx.measureText(words.slice(i).join(' ')).width);
-          if (widest<smallestWidth) { smallestWidth = widest; split = i; }
+        let split = 1, smallest = Infinity;
+        for(let i=1;i<words.length;i++) {
+          const width = Math.max(ctx.measureText(words.slice(0,i).join(' ')).width,
+                                 ctx.measureText(words.slice(i).join(' ')).width);
+          if(width<smallest) { smallest=width; split=i; }
         }
-        const font = nameFont(Math.min(36,36*820/smallestWidth));
-        text(words.slice(0,split).join(' '),500,315,font,ink,'center',820);
-        text(words.slice(split).join(' '),500,357,font,ink,'center',820);
+        label(words.slice(0,split).join(' '),500,328,32,display,'700',burgundy,834);
+        label(words.slice(split).join(' '),500,363,32,display,'700',burgundy,834);
       }
-      const [intro, exam, achievement, congratulations] = statement;
-      const regular = '400 15.75px '+sans, semi = '600 15.75px '+sans;
-      text(intro,500,385,regular,soft);
-      text(exam,500,410,semi,ink);
-      text(achievement,500,435,regular,soft);
-      text(congratulations,500,460,regular,soft);
-      const logoCenterX = 265;
+      rule(278,722,374,burgundy);
+      ctx.font = '400 21px '+serif;
+      const widestLine = Math.max(...statement.map(line=>ctx.measureText(line).width));
+      const bodySize = 21*Math.min(1,822/Math.max(1,widestLine));
+      statement.forEach((line,index) => label(line,500,414+index*28,bodySize,serif,'400',ink,822));
+
       if (issuer.name) {
-        text(t('issuer').toLocaleUpperCase(lang),logoCenterX,511,'600 10.6px '+sans,'#7e6133');
-        logoAt(logoCenterX,546,135,30);
-        text(issuer.name,logoCenterX,582,'400 13.8px '+sans,ink,'center',295);
+        label(t('issuer'),216,520,14,serif,'italic',ink,260);
+        logoAt(216,551,164,38);
+        label(issuer.name,216,588,15,serif,'600',ink,265);
       } else {
-        logoAt(logoCenterX,550,170,44);
+        logoAt(216,560,223,52);
       }
-      const footer = '400 11.4px '+sans;
-      text(issuer.website,logoCenterX,649,'400 13.1px '+sans,'#393236','center',295);
-      text(t('certScore')+'  ·  '+score+'/'+questions.length,785,649,footer,soft,'right');
+      label(issuer.website,216,620,15,sans,'400',ink,260);
+      label(t('trainer'),782,534,18,serif,'italic',ink,220);
+      label(instructor,782,574,29,display,'700',burgundy,248);
+      label(t('certScore')+' · '+score+'/'+questions.length,500,681,14,serif,'italic',ink,148);
       return canvas;
     }
     function certificatePDF(canvas) {
@@ -603,7 +614,6 @@
       const issuer = issuerFor(attempt.isEmployee);
       const brand = issuer.logo;
       const frame = byId('certificate-frame');
-      if (lang!=='tr' && !frame.src.endsWith('/certificate-frame-intl.webp')) frame.src='./certificate-frame-intl.webp';
       const cert = byId('certificate');
       const img = byId('art');
       function render() {
