@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Bilgi Güvenliği Farkındalık Eğitimleri · Aykan İnal</title>
   <style>
-    :root { color-scheme:light; --brand-dark:#531112; --ink:#31272a; --muted:#4d627b; --line:#d8e2ed; --accent:#852038; --accent-soft:#f8eef1; --accent-border:#a56473; --bg:#f3f6fa; --wide:1170px }
+    :root { color-scheme:light; --brand-dark:#531112; --ink:#31272a; --muted:#4d627b; --line:#d8e2ed; --control-border:#7b8796; --accent:#852038; --accent-soft:#f8eef1; --accent-border:#a56473; --bg:#f3f6fa; --wide:1170px }
     * { box-sizing:border-box }
     html { scroll-padding-top:1rem }
     body { margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--bg); color:var(--ink); font:1rem/1.55 "Atkinson Hyperlegible Next","Segoe UI",Arial,sans-serif }
@@ -42,7 +42,7 @@
     .byline,.privacy { margin-bottom:0 }
     #start-form { margin:.9rem 0 1.2rem }
     #start-form label[for] { font-weight:600 }
-    input[type=text],textarea { width:100%; font:inherit; color:var(--ink); border:1px solid #b8c9db; border-radius:.5rem; padding:.75rem .85rem }
+    input[type=text],textarea { width:100%; font:inherit; color:var(--ink); border:1px solid var(--control-border); border-radius:.5rem; padding:.75rem .85rem }
     #full-name { display:block; margin:.4rem 0 1rem }
     .entry-check { display:flex; align-items:baseline; gap:.65rem }
     .entry-check input { width:1.15rem; height:1.15rem; flex:none; margin:0; align-self:flex-start; margin-top:.22rem; accent-color:var(--accent) }
@@ -70,7 +70,7 @@
     #category { padding:.2rem .7rem; background:var(--accent-soft); color:var(--accent); border-radius:2rem; font-size:.84rem; font-weight:700 }
     #quiz fieldset { padding:0; margin:0; min-width:0; border:0 }
     #quiz legend { padding:0; max-width:100%; font-size:clamp(1.18rem,2.3vw,1.5rem); line-height:1.35; font-weight:700; margin:0 0 .7rem }
-    #quiz label { display:flex; position:relative; align-items:center; gap:.8rem; min-height:3.7rem; padding:.8rem 1rem; margin:.65rem 0; background:white; border:1.5px solid var(--line); border-radius:.75rem; cursor:pointer }
+    #quiz label { display:flex; position:relative; align-items:center; gap:.8rem; min-height:3.7rem; padding:.8rem 1rem; margin:.65rem 0; background:white; border:1.5px solid var(--control-border); border-radius:.75rem; cursor:pointer }
     #quiz label:hover { border-color:var(--accent-border) }
     #quiz label.selected { background:var(--accent-soft); border-color:var(--accent) }
     #quiz label:focus-within { outline:2px solid var(--accent); outline-offset:1px }
@@ -177,7 +177,7 @@
 
     .entry-grid { display:grid; grid-template-columns:minmax(0,1.24fr) minmax(0,1fr); align-items:start; gap:clamp(1rem,2.5vw,2rem) }
     #training-card,#intake { margin:0; min-width:0; width:auto; background:white; border:1px solid #dfd8d4; border-radius:1rem; }
-    .training-intro { padding:1.35rem 1.6rem; border-radius:.95rem .95rem 0 0; background:linear-gradient(110deg,#531112,#901915); color:#fff }
+    .training-intro { padding:1.35rem 1.6rem; border-radius:.95rem .95rem 0 0; background:var(--brand-dark); color:#fff }
     .training-intro h1 { font-size:clamp(1.6rem,2.4vw,2.15rem); line-height:1.15; margin:0 0 .55rem; letter-spacing:-.025em }
     .training-intro p { color:#f5e8e7; margin:0; max-width:52ch }
     .training-body,#intake { padding:clamp(1rem,2.25vw,1.6rem) }
@@ -240,6 +240,7 @@
       .profile-links li a { width:100% }
     }
     @media (max-width:760px) {
+      .invite-section { margin:1rem 0 0; padding:.9rem 0 0; border-top:1px solid var(--line); border-bottom:0 }
       #mobile-entry-actions { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:.9rem }
       #mobile-entry-actions button { background:white; color:var(--brand-dark); border:1px solid white; min-height:44px }
       #mobile-entry-actions #jump-intake { background:transparent; color:white }
@@ -601,15 +602,6 @@ License: OFL-1.1
             </div>
           </div>
           <div class="training-body">
-            <section class="invite-section" aria-labelledby="invite-title">
-              <h2 id="invite-title">Eğitimi paylaş</h2>
-              <div class="invite-actions">
-                <a id="invite-linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn’de paylaş" title="LinkedIn’de paylaş"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3ZM6.5 8.2a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.7c0-1.2 0-2.6-1.6-2.6s-1.9 1.3-1.9 2.6V19h-3V9.5h2.9v1.3h.04a3.18 3.18 0 0 1 2.87-1.58c3.05 0 3.69 2 3.69 4.53Z"/></svg><span>LinkedIn</span></a>
-                <a id="invite-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp’ta paylaş" title="WhatsApp’ta paylaş"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12.1 2a9.9 9.9 0 0 0-8.6 14.8L2 22l5.4-1.4A9.9 9.9 0 1 0 12.1 2Zm0 1.8a8.1 8.1 0 1 1-4.1 15.1l-.3-.2-3.1.8.8-3-.2-.4a8.1 8.1 0 0 1 6.9-12.3Z"/><path d="M9.1 6.8c-.3-.1-.6-.1-.9-.1-.5 0-1.4 1-1.4 2.2 0 1.2.8 2.6 2.7 4.5 1.7 1.7 4.2 3.1 5.7 3.1.9 0 1.9-.5 2.1-1.3.1-.3.2-.9.1-1.1l-2.5-1.2c-.2-.1-.3 0-.5.2l-.9 1c-.2.2-.4.2-.7.1-1.5-.6-3-1.9-3.8-3.2-.1-.2 0-.3.1-.5l.8-1c.1-.2.1-.4 0-.6L9.1 6.8Z"/></svg><span>WhatsApp</span></a>
-              </div>
-              <textarea id="invite-text" rows="4" readonly hidden></textarea>
-              <p role="status" id="invite-status"></p>
-            </section>
             <div class="progress-line"><label for="learning-meter">Eğitim ilerlemen</label><span id="learning-label" role="status">0 / 15 modül tamamlandı.</span></div>
             <progress class="training-progress" id="learning-meter" value="0" max="15"></progress>
             <div class="modules">
@@ -845,6 +837,15 @@ License: OFL-1.1
   </div>
 </details>
             </div>
+            <section class="invite-section" aria-labelledby="invite-title">
+              <h2 id="invite-title">Eğitimi paylaş</h2>
+              <div class="invite-actions">
+                <a id="invite-linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn’de paylaş" title="LinkedIn’de paylaş"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3ZM6.5 8.2a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.7c0-1.2 0-2.6-1.6-2.6s-1.9 1.3-1.9 2.6V19h-3V9.5h2.9v1.3h.04a3.18 3.18 0 0 1 2.87-1.58c3.05 0 3.69 2 3.69 4.53Z"/></svg><span>LinkedIn</span></a>
+                <a id="invite-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp’ta paylaş" title="WhatsApp’ta paylaş"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12.1 2a9.9 9.9 0 0 0-8.6 14.8L2 22l5.4-1.4A9.9 9.9 0 1 0 12.1 2Zm0 1.8a8.1 8.1 0 1 1-4.1 15.1l-.3-.2-3.1.8.8-3-.2-.4a8.1 8.1 0 0 1 6.9-12.3Z"/><path d="M9.1 6.8c-.3-.1-.6-.1-.9-.1-.5 0-1.4 1-1.4 2.2 0 1.2.8 2.6 2.7 4.5 1.7 1.7 4.2 3.1 5.7 3.1.9 0 1.9-.5 2.1-1.3.1-.3.2-.9.1-1.1l-2.5-1.2c-.2-.1-.3 0-.5.2l-.9 1c-.2.2-.4.2-.7.1-1.5-.6-3-1.9-3.8-3.2-.1-.2 0-.3.1-.5l.8-1c.1-.2.1-.4 0-.6L9.1 6.8Z"/></svg><span>WhatsApp</span></a>
+              </div>
+              <textarea id="invite-text" rows="4" readonly hidden></textarea>
+              <p role="status" id="invite-status"></p>
+            </section>
           </div>
         </section>
         <section id="intake" aria-labelledby="identity-title">
@@ -1165,6 +1166,6 @@ License: OFL-1.1
     </div>
   </footer>
   <script src="./qrcode.js"></script>
-  <script src="./course.js?v=3865af8dfa"></script>
+  <script src="./course.js?v=a36341c93c"></script>
 </body>
 </html>

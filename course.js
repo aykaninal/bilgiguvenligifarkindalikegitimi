@@ -1174,6 +1174,18 @@
       return url.href;
     }
     function setupCourseSharing() {
+      const share = document.querySelector('.invite-section');
+      const modules = document.querySelector('.training-body .modules');
+      const progress = document.querySelector('.training-body .progress-line');
+      const mobileLayout = window.matchMedia('(max-width:760px)');
+      function placeShareSection() {
+        const focused = document.activeElement;
+        if (mobileLayout.matches) modules.after(share);
+        else progress.before(share);
+        if (share.contains(focused)) focused.focus({preventScroll:true});
+      }
+      placeShareSection();
+      mobileLayout.addEventListener('change', placeShareSection);
       const shareURL = new URL('paylas-' + lang + '.html', location.href).href;
       const courseURL = new URL('./', location.href);
       courseURL.searchParams.set('lang',lang);
