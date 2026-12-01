@@ -362,19 +362,21 @@
       const qr = qrcode(0,'M');
       qr.addData(url,'Byte');
       qr.make();
-      const modules = qr.getModuleCount(), quiet = 4;
-      const pitch = Math.floor(178/(modules + 2*quiet));
-      const side = (modules + 2*quiet)*pitch;
-      // Draw whole pixels in the exported bitmap and retain the white quiet zone.
+      const modules = qr.getModuleCount(), quiet = 4, side = 328;
+      // Use the full print area at every QR density. Shared pixel edges keep
+      // adjacent modules sharp, including in downsampled PDF previews.
+      const grid = Array.from({length:modules+1}, (_,i) =>
+        Math.round((quiet+i)*side/(modules+2*quiet)));
       ctx.save();
       ctx.setTransform(1,0,0,1,0,0);
+      ctx.translate(1500,44);
       ctx.fillStyle = '#fff';
-      const x = 1770 - Math.floor(side/2), y = 146 - Math.floor(side/2);
-      ctx.fillRect(x,y,side,side);
-      ctx.fillStyle = '#151117';
+      ctx.fillRect(0,0,side,side);
+      ctx.fillStyle = '#000';
       for(let row=0;row<modules;row++) {
         for(let col=0;col<modules;col++) {
-          if(qr.isDark(row,col)) ctx.fillRect(x+(quiet+col)*pitch,y+(quiet+row)*pitch,pitch,pitch);
+          if(qr.isDark(row,col)) ctx.fillRect(grid[col],grid[row],
+            grid[col+1]-grid[col],grid[row+1]-grid[row]);
         }
       }
       ctx.restore();
@@ -434,15 +436,15 @@
       label(id,82,86,14,sans,'400',ink,330,'left');
       if (lookupURL) {
         drawVerificationQR(ctx,lookupURL);
-        label(t('scan1'),885,122,10.5,sans,'400',ink,154);
-        label(t('scan2'),885,135,10.5,sans,'400',ink,154);
+        label(t('scan1'),739,93,12,sans,'400',ink,155,'right');
+        label(t('scan2'),739,110,12,sans,'400',ink,155,'right');
       }
 
-      label(t('certTitle').toLocaleUpperCase(lang),500,196,69,display,'700',burgundy,816);
-      const courseWidth = label(courseTitle,500,246,32,serif,'600',ink,710);
-      flanks(courseWidth,236,50,19);
-      const dearWidth = label(t('certDear'),500,292,26,serif,'italic',ink,390);
-      flanks(dearWidth,284,95,23);
+      label(t('certTitle').toLocaleUpperCase(lang),500,234,64,display,'700',burgundy,816);
+      const courseWidth = label(courseTitle,500,272,32,serif,'600',ink,710);
+      flanks(courseWidth,262,50,19);
+      const dearWidth = label(t('certDear'),500,306,26,serif,'italic',ink,390);
+      flanks(dearWidth,298,95,23);
 
       const words = name.trim().split(/\s+/u);
       ctx.font = '700 60px '+display;
@@ -455,8 +457,8 @@
                                  ctx.measureText(words.slice(i).join(' ')).width);
           if(width<smallest) { smallest=width; split=i; }
         }
-        label(words.slice(0,split).join(' '),500,328,32,display,'700',burgundy,834);
-        label(words.slice(split).join(' '),500,363,32,display,'700',burgundy,834);
+        label(words.slice(0,split).join(' '),500,338,28,display,'700',burgundy,834);
+        label(words.slice(split).join(' '),500,366,28,display,'700',burgundy,834);
       }
       rule(278,722,374,burgundy);
       ctx.font = '400 21px '+serif;
