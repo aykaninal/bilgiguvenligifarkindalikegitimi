@@ -778,6 +778,7 @@
         const reviewing = page==='egitim' && attempt && (attempt.phase==='passed' || attempt.phase==='failed');
         byId('back-to-result').hidden = !(attempt && ['passed','failed'].includes(attempt.phase));
         byId('start-form').hidden = !!reviewing;
+        byId('mobile-entry-actions').hidden = !!reviewing;
         updateLearning();
         updateStartButton();
       }
@@ -839,6 +840,7 @@
     function updateLearning() {
       const count = completedModules.size;
       const total = practiceForms.length;
+      byId('jump-learning').textContent = t(count === total ? 's493' : count ? 's492' : 's490');
       const progressText = t('moduleLine',{count,total});
       byId('learning-meter').max = total;
       byId('learning-meter').value = count;
@@ -861,13 +863,27 @@
         } else if (badge) badge.remove();
       });
     }
+    byId('jump-learning').addEventListener('click', () => {
+      const next = practiceForms.find(form => !completedModules.has(form.dataset.key)) || practiceForms[0];
+      const lesson = next.closest('details');
+      lesson.open = true;
+      const summary = lesson.querySelector('summary');
+      summary.focus({preventScroll:true});
+      summary.scrollIntoView({block:'start'});
+    });
+    byId('jump-intake').addEventListener('click', () => {
+      byId('identity-title').focus({preventScroll:true});
+      byId('intake').scrollIntoView({block:'start'});
+    });
     practiceForms.forEach(form => {
+      const feedback = form.querySelector('[role=status]');
+      form.addEventListener('change', () => { feedback.textContent = ''; });
       form.addEventListener('submit',event => {
         event.preventDefault();
         if (completedModules.has(form.dataset.key)) return;
         const choice = form.querySelector('input:checked');
         if (!choice || choice.value !== form.dataset.answer) {
-          form.querySelector('[role=status]').textContent = t('s465');
+          feedback.textContent = t(choice?.dataset.hint || 's465');
           return;
         }
         completedModules.add(form.dataset.key);
@@ -1125,10 +1141,13 @@
       if (!certificatePNG || typeof File !== 'function') return null;
       return new File([certificatePNG],byId('png').download,{type:'image/png'});
     }
-    function mobilePhotoSharing(file) {
+    function mobileShareAvailable() {
       const mobile = navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
         (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-      return Boolean(mobile && file && navigator.share && navigator.canShare?.({files:[file]}));
+      return Boolean(mobile && navigator.share && navigator.canShare);
+    }
+    function mobilePhotoSharing(file) {
+      return Boolean(file && mobileShareAvailable() && navigator.canShare({files:[file]}));
     }
     async function shareDestination(award,score,company) {
       if (!publicCard) publicCard = uploadCard(award,score,company);
@@ -1140,9 +1159,9 @@
         throw error;
       }
     }
-    function linkedComposer(certificateURL) {
+    function linkedComposer(pageURL) {
       const url = new URL('https://www.linkedin.com/sharing/share-offsite/');
-      url.searchParams.set('url',certificateURL);
+      url.searchParams.set('url',pageURL);
       return url.href;
     }
     function xComposer(caption,cardURL) {
@@ -1151,6 +1170,82 @@
       if (cardURL) url.searchParams.set('url',cardURL);
       return url.href;
     }
+    function setupCourseSharing() {
+      const shareURL = new URL('paylas-' + lang + '.html', location.href).href;
+      const courseURL = new URL('./', location.href);
+      courseURL.searchParams.set('lang',lang);
+      courseURL.hash = 'giris';
+      const imageURL = new URL('egitim-' + lang + '.png', courseURL);
+      const caption = t('courseInvite') + '\n\n' + courseURL.href;
+      const dialog = byId('invite-dialog');
+      const native = byId('invite-native');
+      const mainText = byId('invite-text');
+      const dialogText = byId('invite-caption');
+      let imageFile;
+      byId('invite-linkedin').href = linkedComposer(shareURL);
+      byId('invite-x').href = xComposer(t('courseInviteShort'),shareURL);
+      const whatsapp = new URL('https://wa.me/');
+      whatsapp.searchParams.set('text',t('courseInvite') + '\n\n' + shareURL);
+      byId('invite-whatsapp').href = whatsapp.href;
+      mainText.value = dialogText.value = caption;
+      mainText.setAttribute('aria-label',t('photoCaption'));
+      byId('invite-copy').textContent = t('recCopy');
+      byId('invite-copy-caption').textContent = t('photoCopy');
+      byId('invite-caption-label').textContent = t('photoCaption');
+      byId('invite-open').textContent = t('igFeedOpen');
+      byId('invite-download').href = imageURL.href;
+      byId('invite-download').download = 'egitim-' + lang + '.png';
+      byId('invite-instructions').textContent = t('igCourseHelp');
+      native.textContent = t('igSendImage');
+
+      async function copyCaption(field,status,selectOnFailure,successKey = 'recCopied') {
+        try {
+          await navigator.clipboard.writeText(caption);
+          status.textContent = t(successKey);
+        } catch {
+          if (selectOnFailure) {
+            field.hidden = false;
+            field.focus();
+            field.select();
+            status.textContent = t('recSelect');
+          }
+        }
+      }
+      byId('invite-copy').onclick = () => copyCaption(mainText,byId('invite-status'),true);
+      byId('invite-copy-caption').onclick = () => copyCaption(dialogText,byId('invite-dialog-status'),true);
+      byId('invite-linkedin').addEventListener('click',() => copyCaption(mainText,byId('invite-status'),false,'recLinkedIn'));
+
+      async function sendImage() {
+        const files = [imageFile];
+        const data = {files,text:caption};
+        try {
+          await navigator.share(navigator.canShare(data) ? data : {files});
+        } catch (error) {
+          if (error.name !== 'AbortError') byId('invite-instructions').textContent = t('igCourseHelp');
+        }
+      }
+      byId('invite-instagram').onclick = () => {
+        byId('invite-dialog-status').textContent = '';
+        dialog.showModal();
+        byId('invite-dialog-title').focus();
+        if (imageFile) sendImage();
+      };
+      native.onclick = sendImage;
+      // Prepare the file before the tap; the OS share sheet needs fresh user activation.
+      if (typeof File === 'function' && mobileShareAvailable()) {
+        fetch(imageURL).then(async response => {
+          if (!response.ok) return;
+          const blob = await response.blob();
+          if (blob.type !== 'image/png') return;
+          const file = new File([blob],'egitim-' + lang + '.png',{type:'image/png'});
+          if (!mobilePhotoSharing(file)) return;
+          imageFile = file;
+          native.hidden = false;
+          byId('invite-instructions').textContent = t('igCourseNative');
+        }).catch(() => { /* The download link and caption stay available. */ });
+      }
+    }
+    setupCourseSharing();
     async function openXDraft(award,score,company,caption,link) {
       // Open during the button click, before preparing the public certificate image.
       const tab = window.open('about:blank','_blank');
