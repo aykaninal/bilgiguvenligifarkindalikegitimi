@@ -577,7 +577,7 @@
       const timeout = setTimeout(() => controller.abort(), 25000);
       byId('certificate').hidden = false;
       byId('art').hidden = true;
-      byId('retry-issue').hidden = true;
+      byId('retry-issue').disabled = true;
       byId('render-status').textContent = t('s439');
       try {
         const response = await fetch(new URL('/api/issue',cardOrigin), {
@@ -599,7 +599,10 @@
         byId('retry-issue').hidden = false;
       } finally {
         clearTimeout(timeout);
-        if (registering===current) registering = null;
+        if (registering===current) {
+          registering = null;
+          byId('retry-issue').disabled = false;
+        }
       }
     }
     byId('retry-issue').addEventListener('click',registerCertificate);
@@ -955,7 +958,7 @@
       const legacyCompanyAward = raw.isEmployee === undefined && raw.phase === 'passed';
       attempt = newAttempt(raw.name, raw.isEmployee === true || legacyCompanyAward);
       attempt.phase=raw.phase;
-      attempt.language=raw.language || 'tr';
+      attempt.language=raw.phase==='exam' ? lang : (raw.language || 'tr');
       if (typeof raw.requestId==='string' && /^[a-f0-9-]{36}$/.test(raw.requestId)) attempt.requestId=raw.requestId;
       attempt.endsAt=raw.endsAt;
       attempt.index=Number.isInteger(raw.index) && raw.index>=0 && raw.index<questions.length ? raw.index : 0;
@@ -1045,8 +1048,8 @@
       checkLinkedIn();
       const summary = t('captionLine',{score,total:questions.length});
       const details = (issuer ? t('issuer')+' · '+issuer : t('s167')) + '\n' + t('yourNumber') + ' · ' + award.id;
-      shareCaption = summary + '\n' + details + '\n#BilgiGüvenliği #Microsoft365 @aykaninal';
-      photoCaption = t('photoSuccess',{score,total:questions.length}) + '\n' + details + '\n#BilgiGüvenliği #Microsoft365 @aykaninal';
+      shareCaption = summary + '\n' + details + '\n' + t('certTags') + ' @aykaninal';
+      photoCaption = t('photoSuccess',{score,total:questions.length}) + '\n' + details + '\n' + t('certTags') + ' @aykaninal';
       byId('share-instagram').href = 'https://www.instagram.com/';
       draftURL = URL.createObjectURL(emailDraft(t('greeting') + '\n\n' + shareCaption + '\n\n' + attempt.name));
       byId('eml').href = draftURL;
@@ -1175,75 +1178,25 @@
       const courseURL = new URL('./', location.href);
       courseURL.searchParams.set('lang',lang);
       courseURL.hash = 'giris';
-      const imageURL = new URL('egitim-' + lang + '.png', courseURL);
       const caption = t('courseInvite') + '\n\n' + courseURL.href;
-      const dialog = byId('invite-dialog');
-      const native = byId('invite-native');
-      const mainText = byId('invite-text');
-      const dialogText = byId('invite-caption');
-      let imageFile;
-      byId('invite-linkedin').href = linkedComposer(shareURL);
-      byId('invite-x').href = xComposer(t('courseInviteShort'),shareURL);
+      const linkedin = byId('invite-linkedin');
+      linkedin.href = linkedComposer(shareURL);
       const whatsapp = new URL('https://wa.me/');
       whatsapp.searchParams.set('text',t('courseInvite') + '\n\n' + shareURL);
       byId('invite-whatsapp').href = whatsapp.href;
-      mainText.value = dialogText.value = caption;
-      mainText.setAttribute('aria-label',t('photoCaption'));
-      byId('invite-copy').textContent = t('recCopy');
-      byId('invite-copy-caption').textContent = t('photoCopy');
-      byId('invite-caption-label').textContent = t('photoCaption');
-      byId('invite-open').textContent = t('igFeedOpen');
-      byId('invite-download').href = imageURL.href;
-      byId('invite-download').download = 'egitim-' + lang + '.png';
-      byId('invite-instructions').textContent = t('igCourseHelp');
-      native.textContent = t('igSendImage');
-
-      async function copyCaption(field,status,selectOnFailure,successKey = 'recCopied') {
+      linkedin.addEventListener('click', async () => {
+        const status = byId('invite-status');
         try {
           await navigator.clipboard.writeText(caption);
-          status.textContent = t(successKey);
+          status.textContent = t('recLinkedIn');
         } catch {
-          if (selectOnFailure) {
-            field.hidden = false;
-            field.focus();
-            field.select();
-            status.textContent = t('recSelect');
-          }
+          const field = byId('invite-text');
+          field.setAttribute('aria-label',t('photoCaption'));
+          field.value = caption;
+          field.hidden = false;
+          status.textContent = t('recSelect');
         }
-      }
-      byId('invite-copy').onclick = () => copyCaption(mainText,byId('invite-status'),true);
-      byId('invite-copy-caption').onclick = () => copyCaption(dialogText,byId('invite-dialog-status'),true);
-      byId('invite-linkedin').addEventListener('click',() => copyCaption(mainText,byId('invite-status'),false,'recLinkedIn'));
-
-      async function sendImage() {
-        const files = [imageFile];
-        const data = {files,text:caption};
-        try {
-          await navigator.share(navigator.canShare(data) ? data : {files});
-        } catch (error) {
-          if (error.name !== 'AbortError') byId('invite-instructions').textContent = t('igCourseHelp');
-        }
-      }
-      byId('invite-instagram').onclick = () => {
-        byId('invite-dialog-status').textContent = '';
-        dialog.showModal();
-        byId('invite-dialog-title').focus();
-        if (imageFile) sendImage();
-      };
-      native.onclick = sendImage;
-      // Prepare the file before the tap; the OS share sheet needs fresh user activation.
-      if (typeof File === 'function' && mobileShareAvailable()) {
-        fetch(imageURL).then(async response => {
-          if (!response.ok) return;
-          const blob = await response.blob();
-          if (blob.type !== 'image/png') return;
-          const file = new File([blob],'egitim-' + lang + '.png',{type:'image/png'});
-          if (!mobilePhotoSharing(file)) return;
-          imageFile = file;
-          native.hidden = false;
-          byId('invite-instructions').textContent = t('igCourseNative');
-        }).catch(() => { /* The download link and caption stay available. */ });
-      }
+      });
     }
     setupCourseSharing();
     async function openXDraft(award,score,company,caption,link) {
@@ -1276,7 +1229,7 @@
       const award = attempt.award;
       const score = certificateScore(award);
       const verifiedURL = award.registered ? certificateLookupURL(award.id) : '';
-      const caption = platform==='x' ? t('photoSuccess',{score,total:questions.length})+'\n#BilgiGüvenliği #Microsoft365 @aykaninal' : photoCaption;
+      const caption = platform==='x' ? t('photoSuccess',{score,total:questions.length})+'\n' + t('certTags') + ' @aykaninal' : photoCaption;
       const link = byId('photo-open'), save = byId('photo-save');
       selectedPlatform = platform;
       byId('photo-title').textContent = t('photoTitle',{platform:name});

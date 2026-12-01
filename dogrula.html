@@ -21,7 +21,7 @@
   </style>
   <link rel="stylesheet" href="./languages.css?v=a0b5ecbe9c">
   <script>document.documentElement.setAttribute('data-language-pending','');</script>
-  <script src="./languages.js?v=99b5144d8a"></script>
+  <script src="./languages.js?v=c21841ad6d"></script>
 </head>
 <body>
   <dialog id="language-dialog" aria-labelledby="language-title" aria-describedby="language-subtitle">
@@ -64,10 +64,12 @@
   document.querySelectorAll('a[href="./#giris"]').forEach(a=>a.href='./?lang='+encodeURIComponent(lang)+'#giris');
   async function lookup() {
     status.textContent=t('s486');
+    const aborter=new AbortController();
+    const timeout=setTimeout(()=>aborter.abort(),20000);
     try {
       const api=new URL('https://aykaninal-sertifika-paylasim.aykaninal.chatgpt.site/api/verify');
       api.searchParams.set('id',id);
-      const response=await fetch(api,{referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
+      const response=await fetch(api,{referrerPolicy:'no-referrer',signal:aborter.signal});
       if(response.status===404) {
         status.textContent=t('s487');
         return;
@@ -81,7 +83,7 @@
       status.textContent=t('s488');record.hidden=false;
     } catch {
       status.textContent=t('s489');
-    }
+    } finally { clearTimeout(timeout); }
   }
   if(id) lookup();
 })();

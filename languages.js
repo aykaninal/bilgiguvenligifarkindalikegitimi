@@ -18,12 +18,10 @@ const CourseLanguage = (() => {
  "s492": "Eğitime devam et",
  "s493": "Modülleri gözden geçir",
  "s494": "Eğitimi paylaş",
- "s495": "Instagram gönderisi",
  "s496": "Görseli indir",
  "s497": "Kapat",
+ "certTags": "#BilgiGüvenliği #Microsoft365",
  "courseInvite": "Günlük işlerde yanlış kişiye gönderilen bir dosya ya da gerçek görünen bir kargo mesajı, kişisel bilgileri ve şirket verilerini riske atabilir. Bu nedenle ücretsiz Bilgi Güvenliği Farkındalık Eğitimi’ni tavsiye ediyorum.\n\n15 kısa modülde şüpheli mesajları nasıl kontrol edeceğinizi, hesaplarınızı nasıl koruyacağınızı ve dosyaları doğru kişilerle nasıl paylaşacağınızı günlük örneklerle öğrenebilirsiniz. Sınavı başarıyla tamamladığınızda QR kodla doğrulanabilen bir başarı sertifikası alabilir, bu alandaki gelişiminizi kariyer profilinizde gösterebilirsiniz.\n\n#BilgiGüvenliği #SiberGüvenlik #DijitalOkuryazarlık #MeslekiGelişim",
- "igCourseHelp": "Görseli indir, açıklamayı kopyala. Instagram’da yeni bir gönderi açıp görseli ekle ve açıklamayı yapıştır.",
- "igCourseNative": "Açıklamayı kopyalayabilirsin. Görseli paylaşırken cihazının menüsünden Instagram’ı, ardından varsa Gönderi’yi seç.",
  "igSendImage": "Görseli paylaş",
  "hintMonitor": "Monitörü kapatınca bilgisayar açık kalır. Yanından geçen birinin dosyalarını açmasını ne engeller?",
  "hintApproval": "Onay verirsen başka biri hesabına girebilir. Giriş yapan sen değilsen bildirimi nasıl yanıtlamalısın?",
@@ -49,9 +47,6 @@ const CourseLanguage = (() => {
  "hintPersonalCloud": "Kişisel buluttaki kopyayı iş yerin yönetemez. Dosyayı iş yerinin izin verdiği yoldan açmayı dene.",
  "s498": "Sosyal medya",
  "s499": "WhatsApp’tan yaz",
- "courseInviteShort": "Yanlış alıcıya giden bir dosya bilgi sızıntısına yol açabilir. Bu ücretsiz eğitimi öneriyorum. 15 modülde güvenli paylaşımı öğrenebilir, sınavı geçince doğrulanabilir sertifikanızı kariyer profilinize ekleyebilirsiniz.\n#BilgiGüvenliği #SiberGüvenlik",
- "recCopy": "Tavsiye metnini kopyala",
- "recCopied": "Tavsiye metni ve eğitim bağlantısı kopyalandı.",
  "recSelect": "Metni seçip kopyalayabilirsin.",
  "recLinkedIn": "Metin kopyalandı. LinkedIn’de gönderinin açıklamasına yapıştırabilirsin.",
  "s000": "Bilgi Güvenliği Farkındalık Eğitimleri · Aykan İnal",
@@ -664,7 +659,7 @@ const CourseLanguage = (() => {
     let messages = original;
     if (lang !== 'tr') {
       try {
-        const res = await fetch('./locale-'+lang+'.json?v=lesson-sharing-2');
+        const res = await fetch('./locale-'+lang+'.json?v=course-share-3');
         if (!res.ok) throw Error('language');
         messages = await res.json();
         if(Object.keys(original).some(key=>typeof messages[key]!=='string')) throw Error('language');
