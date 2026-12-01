@@ -557,7 +557,12 @@ const CourseLanguage = (() => {
  "moduleLine": "{count} / {total} modül tamamlandı.",
  "positionLine": "Soru {i} / {total}",
  "jumpLine": "Soru {i}",
- "finishLine": "Boş bırakılan soru sayısı: {n}. Bu sorulardan puan alamayacaksın.",
+ "finishLine": "{n} soruyu boş bıraktın.",
+ "finishWithBlanks": "Sınavı bu şekilde bitirmek istiyor musun?",
+ "returnToBlanks": "Boş sorulara dön",
+ "finishAllAnswered": "Tüm soruları yanıtladın.",
+ "finishSeeResult": "Sınavı bitirip sonucunu görmek istiyor musun?",
+ "returnToExam": "Sınava dön",
  "captionLine": "Bilgi Güvenliği Farkındalık Eğitimi sınavını {score}/{total} doğruyla tamamladım.",
  "certScore": "Sınav sonucu",
  "saveAs": "Sertifikayı {format} olarak kaydet",
@@ -659,7 +664,7 @@ const CourseLanguage = (() => {
     let messages = original;
     if (lang !== 'tr') {
       try {
-        const res = await fetch('./locale-'+lang+'.json?v=course-share-3');
+        const res = await fetch('./locale-'+lang+'.json?v=finish-dialog-1');
         if (!res.ok) throw Error('language');
         messages = await res.json();
         if(Object.keys(original).some(key=>typeof messages[key]!=='string')) throw Error('language');

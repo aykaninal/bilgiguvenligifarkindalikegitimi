@@ -705,7 +705,9 @@
       byId('meter').value = count;
       fields.forEach((field,i) => { field.hidden = i!==index; field.querySelectorAll('input').forEach(input => input.parentElement.classList.toggle('selected',input.checked)); });
       byId('prev').disabled = index===0;
-      byId('next').disabled = index===questions.length-1;
+      const lastQuestion = index === questions.length - 1;
+      byId('next').hidden = lastQuestion;
+      byId('finish-last').hidden = !lastQuestion;
       byId('mark').setAttribute('aria-pressed',String(attempt.flags.includes(index)));
       byId('mark').textContent = attempt.flags.includes(index) ? t('s456') : t('s326');
       jumpButtons.forEach((button,i) => {
@@ -935,11 +937,17 @@
     quiz.addEventListener('submit',event => {
       event.preventDefault();
       if (!attempt || attempt.phase!=='exam' || tick()) return;
-      const remaining=questions.length-Object.keys(attempt.answers).length;
-      const warning = byId('finish-remaining');
-      warning.hidden = !remaining;
-      warning.textContent = remaining ? t('finishLine',{n:remaining}) : '';
+      const remaining = questions.filter(q => attempt.answers[q.name] === undefined).length;
+      byId('finish-prompt').textContent = remaining ? t('finishLine',{n:remaining}) : t('finishAllAnswered');
+      byId('finish-detail').textContent = t(remaining ? 'finishWithBlanks' : 'finishSeeResult');
+      byId('return-to-exam').textContent = t(remaining ? 'returnToBlanks' : 'returnToExam');
       if (!finishDialog.open) finishDialog.showModal();
+    });
+    byId('return-to-exam').addEventListener('click',() => {
+      if (!finishDialog.open || tick()) return;
+      finishDialog.close();
+      const firstBlank = questions.findIndex(q => attempt.answers[q.name] === undefined);
+      if (firstBlank >= 0) move(firstBlank);
     });
     byId('confirm-finish').addEventListener('click',() => {
       if (finishDialog.open && !tick()) completeExam(false);

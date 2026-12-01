@@ -101,8 +101,10 @@
     #finish { width:100% }
     #finish-dialog { width:min(26rem,calc(100% - 2rem)); padding:1.5rem; color:var(--ink); border:1px solid var(--line); border-radius:1rem; box-shadow:0 .75rem 3rem #29151933 }
     #finish-dialog::backdrop { background:rgb(29 19 23 / 55%) }
-    #finish-dialog h2 { margin:0 0 1.5rem; font-size:1.25rem }
-    #finish-dialog form { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.75rem }
+    #finish-dialog h2 { margin:0; font-size:1.25rem }
+    #finish-dialog p { margin:.6rem 0 1.3rem }
+    #finish-dialog .dialog-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.75rem }
+    @media (max-width:28rem) { #finish-dialog .dialog-actions button { width:100% } }
     #answer-review { width:calc(100% - 2rem); max-width:var(--wide); margin:0 auto 1.5rem; padding:clamp(1.2rem,3vw,2.15rem); border:1px solid var(--line); border-radius:1rem; background:white }
     #answer-review h2 { margin-top:0 }
     #review article { padding:1rem 1.15rem; margin-top:1rem; border:1px solid var(--line); border-left:4px solid #a13c3f; border-radius:.7rem }
@@ -577,7 +579,7 @@ License: OFL-1.1
   </style>
   <link rel="stylesheet" href="./languages.css?v=a0b5ecbe9c">
   <script>document.documentElement.setAttribute('data-language-pending','');</script>
-  <script src="./languages.js?v=c21841ad6d"></script>
+  <script src="./languages.js?v=be76ee2bd8"></script>
 </head>
 <body>
   <dialog id="language-dialog" aria-labelledby="language-title" aria-describedby="language-subtitle">
@@ -1057,6 +1059,7 @@ License: OFL-1.1
           <button type="button" id="prev" class="subtle">← Önceki soru</button>
           <button type="button" id="mark" class="subtle" aria-pressed="false">⚐ İşaretle</button>
           <button type="button" id="next">Sonraki soru →</button>
+          <button type="submit" id="finish-last" hidden>Sınavı bitir</button>
         </div>
         <p id="exam-note" role="status"></p>
       </form></div>
@@ -1071,13 +1074,13 @@ License: OFL-1.1
         </ul>
         <button type="submit" form="quiz" id="finish">Sınavı bitir</button>
       </aside></div>
-      <dialog id="finish-dialog" aria-labelledby="finish-prompt">
-        <h2 id="finish-prompt">Sınavı bitirmek istiyor musunuz?</h2>
-        <p id="finish-remaining" hidden></p>
-        <form method="dialog">
-          <button type="button" id="confirm-finish">Tamam</button>
-          <button type="submit" class="subtle" autofocus>İptal</button>
-        </form>
+      <dialog id="finish-dialog" aria-labelledby="finish-prompt" aria-describedby="finish-detail">
+        <h2 id="finish-prompt"></h2>
+        <p id="finish-detail"></p>
+        <div class="dialog-actions">
+          <button type="button" id="return-to-exam" class="subtle" autofocus></button>
+          <button type="button" id="confirm-finish">Sınavı bitir</button>
+        </div>
       </dialog>
     </section>
     <section id="results-page" hidden aria-labelledby="results-title">
@@ -1166,6 +1169,6 @@ License: OFL-1.1
     </div>
   </footer>
   <script src="./qrcode.js"></script>
-  <script src="./course.js?v=a36341c93c"></script>
+  <script src="./course.js?v=1218633632"></script>
 </body>
 </html>
