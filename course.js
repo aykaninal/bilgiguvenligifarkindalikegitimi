@@ -228,7 +228,7 @@
     const allFields = Array.from(quiz.querySelectorAll('fieldset'));
     let fields = allFields;
     const instructor = 'Aykan İnal';
-    const personalIssuer = {name:null, logo:byId('personal-brand'), website:'www.aykaninal.com.tr'};
+    const personalIssuer = {name:null, logo:null, website:'www.aykaninal.com.tr'};
     const companyIssuer = {name:'Siontek Bilgi Teknolojileri Ltd. Şti.', logo:byId('siontek-brand'), website:'www.siontek.io'};
     function issuerFor(isEmployee) {
       return isEmployee ? companyIssuer : personalIssuer;
@@ -362,14 +362,14 @@
       const qr = qrcode(0,'M');
       qr.addData(url,'Byte');
       qr.make();
-      const modules = qr.getModuleCount(), quiet = 4, side = 328;
+      const modules = qr.getModuleCount(), quiet = 4, side = 211;
       // Use the full print area at every QR density. Shared pixel edges keep
       // adjacent modules sharp, including in downsampled PDF previews.
       const grid = Array.from({length:modules+1}, (_,i) =>
         Math.round((quiet+i)*side/(modules+2*quiet)));
       ctx.save();
       ctx.setTransform(1,0,0,1,0,0);
-      ctx.translate(1500,44);
+      ctx.translate(1590,88);
       ctx.fillStyle = '#fff';
       ctx.fillRect(0,0,side,side);
       ctx.fillStyle = '#000';
@@ -436,20 +436,20 @@
       label(id,82,86,14,sans,'400',ink,330,'left');
       if (lookupURL) {
         drawVerificationQR(ctx,lookupURL);
-        label(t('scan1'),739,93,12,sans,'400',ink,155,'right');
-        label(t('scan2'),739,110,12,sans,'400',ink,155,'right');
+        label(t('scan1'),783,91,12,sans,'400',ink,155,'right');
+        label(t('scan2'),783,108,12,sans,'400',ink,155,'right');
       }
 
-      label(t('certTitle').toLocaleUpperCase(lang),500,234,64,display,'700',burgundy,816);
-      const courseWidth = label(courseTitle,500,272,32,serif,'600',ink,710);
-      flanks(courseWidth,262,50,19);
-      const dearWidth = label(t('certDear'),500,306,26,serif,'italic',ink,390);
-      flanks(dearWidth,298,95,23);
+      label(t('certTitle').toLocaleUpperCase(lang),500,222,64,display,'700',burgundy,816);
+      const courseWidth = label(courseTitle,500,260,32,serif,'600',ink,710);
+      flanks(courseWidth,250,50,19);
+      const dearWidth = label(t('certDear'),500,314,20,serif,'italic',ink,390);
+      flanks(dearWidth,308,95,23);
 
       const words = name.trim().split(/\s+/u);
-      ctx.font = '700 60px '+display;
+      ctx.font = '700 56px '+display;
       if (ctx.measureText(name).width<=1270 || words.length<2) {
-        label(name,500,358,60,display,'700',burgundy,834);
+        label(name,500,376,56,display,'700',burgundy,834);
       } else {
         let split = 1, smallest = Infinity;
         for(let i=1;i<words.length;i++) {
@@ -457,26 +457,27 @@
                                  ctx.measureText(words.slice(i).join(' ')).width);
           if(width<smallest) { smallest=width; split=i; }
         }
-        label(words.slice(0,split).join(' '),500,338,28,display,'700',burgundy,834);
-        label(words.slice(split).join(' '),500,366,28,display,'700',burgundy,834);
+        label(words.slice(0,split).join(' '),500,354,27,display,'700',burgundy,834);
+        label(words.slice(split).join(' '),500,384,27,display,'700',burgundy,834);
       }
-      rule(278,722,374,burgundy);
+      rule(278,722,398,burgundy);
       ctx.font = '400 21px '+serif;
       const widestLine = Math.max(...statement.map(line=>ctx.measureText(line).width));
       const bodySize = 21*Math.min(1,822/Math.max(1,widestLine));
-      statement.forEach((line,index) => label(line,500,414+index*28,bodySize,serif,'400',ink,822));
+      statement.forEach((line,index) => label(line,500,427+index*27,bodySize,serif,'400',ink,822));
 
       if (issuer.name) {
         label(t('issuer'),216,520,14,serif,'italic',ink,260);
         logoAt(216,551,164,38);
         label(issuer.name,216,588,15,serif,'600',ink,265);
+        label(t('certScore')+' · '+score+'/'+questions.length,216,620,15,serif,'italic',ink,265);
       } else {
-        logoAt(216,560,223,52);
+        label(t('certScore'),216,534,18,serif,'italic',ink,230);
+        label(score+' / '+questions.length,216,574,29,display,'700',burgundy,230);
       }
-      label(issuer.website,216,620,15,sans,'400',ink,260);
       label(t('trainer'),782,534,18,serif,'italic',ink,220);
       label(instructor,782,574,29,display,'700',burgundy,248);
-      label(t('certScore')+' · '+score+'/'+questions.length,500,681,14,serif,'italic',ink,148);
+      label(issuer.website,500,689,16,sans,'400',burgundy,137);
       return canvas;
     }
     function certificatePDF(canvas) {
@@ -666,7 +667,7 @@
       if (lang==='zh-Hans') fonts.push('400 16px "Course Han"');
       const sample = attempt.name+' '+t('certTitle')+t('statement2');
       const fontsReady = document.fonts ? Promise.all(fonts.map(font => document.fonts.load(font,sample).catch(() => []))) : Promise.resolve();
-      const assets = [frame,brand].map(image => image.decode ? image.decode().catch(() => {}) : Promise.resolve());
+      const assets = [frame,brand].filter(Boolean).map(image => image.decode ? image.decode().catch(() => {}) : Promise.resolve());
       let assetTimeout;
       const limit = new Promise(resolve => { assetTimeout = setTimeout(resolve,8000); });
       Promise.race([Promise.all([...assets,fontsReady]),limit]).then(render).finally(() => clearTimeout(assetTimeout));
